@@ -78,12 +78,12 @@
       "_vendor-vue-BFQ6euZo.js"
     ]
   },
-  "_vendor-pdf-B6NbenQa.js": {
-    "file": "assets/vendor-pdf-B6NbenQa.js",
+  "_vendor-pdf-CXrgPYz4.js": {
+    "file": "assets/vendor-pdf-CXrgPYz4.js",
     "name": "vendor-pdf",
     "isDynamicEntry": true,
     "assets": [
-      "assets/pdf.worker.min-yatZIOMy.mjs"
+      "assets/pdf.worker.min-yatZIOMy.js"
     ]
   },
   "_vendor-utils-C1IEmc78.js": {
@@ -95,7 +95,7 @@
     "name": "vendor-vue"
   },
   "node_modules/pdfjs-dist/build/pdf.worker.min.mjs": {
-    "file": "assets/pdf.worker.min-yatZIOMy.mjs",
+    "file": "assets/pdf.worker.min-yatZIOMy.js",
     "src": "node_modules/pdfjs-dist/build/pdf.worker.min.mjs"
   },
   "resources/css/app.css": {
@@ -108,7 +108,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-DN8Rdy6N.js",
+    "file": "assets/app-B7Bolt46.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -203,7 +203,7 @@
     ]
   },
   "resources/js/components/StudentCalculatorsCatalog.vue": {
-    "file": "assets/StudentCalculatorsCatalog-StkygU_4.js",
+    "file": "assets/StudentCalculatorsCatalog-DiKRRAQt.js",
     "name": "StudentCalculatorsCatalog",
     "src": "resources/js/components/StudentCalculatorsCatalog.vue",
     "isDynamicEntry": true,
@@ -276,7 +276,7 @@
     ]
   },
   "resources/js/components/StudentToolsCatalog.vue": {
-    "file": "assets/StudentToolsCatalog-Cemz5Syk.js",
+    "file": "assets/StudentToolsCatalog-B9nJvODq.js",
     "name": "StudentToolsCatalog",
     "src": "resources/js/components/StudentToolsCatalog.vue",
     "isDynamicEntry": true,
@@ -353,7 +353,7 @@
     ]
   },
   "resources/js/components/books/BookCatalogManager.vue": {
-    "file": "assets/BookCatalogManager-DmDnUtgz.js",
+    "file": "assets/BookCatalogManager-BTTSndn8.js",
     "name": "BookCatalogManager",
     "src": "resources/js/components/books/BookCatalogManager.vue",
     "isDynamicEntry": true,
@@ -367,8 +367,8 @@
       "_vendor-icons-DRId6qQT.js"
     ],
     "dynamicImports": [
-      "_vendor-pdf-B6NbenQa.js",
-      "_vendor-pdf-B6NbenQa.js"
+      "_vendor-pdf-CXrgPYz4.js",
+      "_vendor-pdf-CXrgPYz4.js"
     ]
   },
   "resources/js/components/books/BookProtectionPanel.vue": {
