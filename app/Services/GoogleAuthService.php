@@ -41,9 +41,25 @@ class GoogleAuthService
     }
 
     /**
-     * Construye la URL de autorización OAuth 2.0 de Google con protección CSRF (state).
+     * Genera un code_verifier criptográficamente aleatorio conforme a RFC 7636.
      */
-    public function authorizationUrl(string $state): string
+    public function generateCodeVerifier(): string
+    {
+        return rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
+    }
+
+    /**
+     * Deriva el code_challenge S256 a partir del code_verifier.
+     */
+    public function codeChallenge(string $codeVerifier): string
+    {
+        return rtrim(strtr(base64_encode(hash('sha256', $codeVerifier, true)), '+/', '-_'), '=');
+    }
+
+    /**
+     * Construye la URL de autorización OAuth 2.0 de Google con protección CSRF (state) y PKCE (S256).
+     */
+    public function authorizationUrl(string $state, string $codeChallenge): string
     {
         $query = http_build_query([
             'client_id' => (string) config('services.google.client_id'),
@@ -51,6 +67,8 @@ class GoogleAuthService
             'response_type' => 'code',
             'scope' => 'openid email profile',
             'state' => $state,
+            'code_challenge' => $codeChallenge,
+            'code_challenge_method' => 'S256',
             'prompt' => 'select_account',
         ]);
 
@@ -58,11 +76,11 @@ class GoogleAuthService
     }
 
     /**
-     * Intercambia el código OAuth por un token y obtiene el perfil verificado de Google.
+     * Intercambia el código OAuth (con PKCE code_verifier) por un token y obtiene el perfil verificado de Google.
      *
      * @return array{google_id: string, email: string, name: string}
      */
-    public function fetchVerifiedProfile(string $code): array
+    public function fetchVerifiedProfile(string $code, string $codeVerifier): array
     {
         try {
             $tokenResponse = Http::asForm()
@@ -74,6 +92,7 @@ class GoogleAuthService
                     'client_secret' => (string) config('services.google.client_secret'),
                     'redirect_uri' => $this->redirectUri(),
                     'grant_type' => 'authorization_code',
+                    'code_verifier' => $codeVerifier,
                 ]);
         } catch (ConnectionException) {
             throw new GoogleAuthException('No se pudo conectar con Google. Inténtalo nuevamente en unos momentos.');
@@ -183,10 +202,24 @@ class GoogleAuthService
 
                 if (! $wasVerified) {
                     $updates['email_verified_at'] = now();
+                    // Mitigación de pre-hijacking: invalida contraseña, token "Recordarme" y sesiones previas de cuentas sin verificar.
+                    $updates['password'] = Hash::make(Str::random(64));
+                    $updates['has_password'] = false;
+                    $updates['remember_token'] = null;
                     $dispatchedEvent = new Verified($byEmail);
                 }
 
                 $byEmail->forceFill($updates)->save();
+
+                if (! $wasVerified) {
+                    DB::table(config('session.table', 'sessions'))
+                        ->where('user_id', $byEmail->id)
+                        ->delete();
+
+                    DB::table('password_reset_tokens')
+                        ->where('email', $byEmail->email)
+                        ->delete();
+                }
 
                 if ($byEmail->roles()->doesntExist()) {
                     Role::findOrCreate('User', 'web');

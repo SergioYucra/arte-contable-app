@@ -7,6 +7,7 @@ use Database\Seeders\CoreSecuritySeeder;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
@@ -16,6 +17,8 @@ use Tests\TestCase;
 class GoogleAuthTest extends TestCase
 {
     use RefreshDatabase;
+
+    private const TEST_VERIFIER = 'test-pkce-code-verifier-with-enough-entropy-0123456789';
 
     protected function setUp(): void
     {
@@ -42,7 +45,7 @@ class GoogleAuthTest extends TestCase
             ->assertSee(route('auth.google.redirect', ['from' => 'register']), false);
     }
 
-    public function test_redirect_sends_user_to_google_with_state_and_select_account(): void
+    public function test_redirect_sends_user_to_google_with_state_pkce_and_select_account(): void
     {
         $response = $this->get(route('auth.google.redirect', ['from' => 'register']));
 
@@ -51,8 +54,15 @@ class GoogleAuthTest extends TestCase
 
         $this->assertStringStartsWith('https://accounts.google.com/o/oauth2/v2/auth?', $target);
         $this->assertStringContainsString('client_id=test-google-client-id', $target);
+        $this->assertStringContainsString('code_challenge_method=S256', $target);
         $this->assertStringContainsString('prompt=select_account', $target);
+
+        $verifier = (string) session('google_oauth_code_verifier');
+        $expectedChallenge = rtrim(strtr(base64_encode(hash('sha256', $verifier, true)), '+/', '-_'), '=');
+
         $this->assertNotEmpty(session('google_oauth_state'));
+        $this->assertNotEmpty($verifier);
+        $this->assertStringContainsString('code_challenge='.urlencode($expectedChallenge), $target);
         $this->assertSame('register', session('google_oauth_origin'));
     }
 
@@ -70,10 +80,11 @@ class GoogleAuthTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_callback_rejects_invalid_state_and_cancelled_flow(): void
+    public function test_callback_rejects_invalid_state_missing_pkce_and_cancelled_flow(): void
     {
         $this->withSession([
             'google_oauth_state' => 'expected-state-token',
+            'google_oauth_code_verifier' => self::TEST_VERIFIER,
             'google_oauth_origin' => 'login',
         ])->get(route('auth.google.callback', [
             'state' => 'wrong-state',
@@ -84,6 +95,17 @@ class GoogleAuthTest extends TestCase
 
         $this->withSession([
             'google_oauth_state' => 'expected-state-token',
+            'google_oauth_origin' => 'login',
+        ])->get(route('auth.google.callback', [
+            'state' => 'expected-state-token',
+            'code' => 'auth-code',
+        ]))
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors('google');
+
+        $this->withSession([
+            'google_oauth_state' => 'expected-state-token',
+            'google_oauth_code_verifier' => self::TEST_VERIFIER,
             'google_oauth_origin' => 'register',
         ])->get(route('auth.google.callback', [
             'error' => 'access_denied',
@@ -103,7 +125,7 @@ class GoogleAuthTest extends TestCase
             'name' => 'Sin Verificar',
         ]);
 
-        $response = $this->withSession(['google_oauth_state' => 'valid-state'])
+        $response = $this->withSession($this->oauthSession('valid-state'))
             ->get(route('auth.google.callback', [
                 'state' => 'valid-state',
                 'code' => 'auth-code',
@@ -127,7 +149,7 @@ class GoogleAuthTest extends TestCase
             'name' => 'Ana Contable',
         ]);
 
-        $response = $this->withSession(['google_oauth_state' => 'state-123'])
+        $response = $this->withSession($this->oauthSession('state-123'))
             ->get(route('auth.google.callback', [
                 'state' => 'state-123',
                 'code' => 'valid-code',
@@ -135,6 +157,9 @@ class GoogleAuthTest extends TestCase
 
         $response->assertRedirect(route('dashboard', absolute: false));
         $this->assertAuthenticated();
+
+        Http::assertSent(fn ($request) => $request->url() === 'https://oauth2.googleapis.com/token'
+            && ($request['code_verifier'] ?? null) === self::TEST_VERIFIER);
 
         $user = User::where('email', 'nuevo.estudiante@gmail.com')->first();
         $this->assertNotNull($user);
@@ -153,7 +178,7 @@ class GoogleAuthTest extends TestCase
             ->assertOk();
     }
 
-    public function test_existing_unverified_user_becomes_verified_and_linked_when_signing_in_with_google(): void
+    public function test_existing_unverified_user_becomes_verified_and_invalidates_stale_credentials(): void
     {
         Event::fake([Verified::class]);
 
@@ -161,8 +186,24 @@ class GoogleAuthTest extends TestCase
             'name' => 'Carlos Manual',
             'email' => 'carlos@gmail.com',
             'password' => Hash::make('Password123!'),
+            'remember_token' => 'stale-remember-token',
         ]);
         $user->assignRole('User');
+
+        DB::table('sessions')->insert([
+            'id' => 'unverified-attacker-session',
+            'user_id' => $user->id,
+            'ip_address' => '127.0.0.1',
+            'user_agent' => 'PHPUnit',
+            'payload' => base64_encode('test'),
+            'last_activity' => now()->timestamp,
+        ]);
+
+        DB::table('password_reset_tokens')->insert([
+            'email' => 'carlos@gmail.com',
+            'token' => 'stale-reset-token',
+            'created_at' => now(),
+        ]);
 
         $this->fakeGoogleResponses([
             'sub' => 'google-sub-carlos',
@@ -171,7 +212,7 @@ class GoogleAuthTest extends TestCase
             'name' => 'Carlos Google',
         ]);
 
-        $response = $this->withSession(['google_oauth_state' => 'state-456'])
+        $response = $this->withSession($this->oauthSession('state-456'))
             ->get(route('auth.google.callback', [
                 'state' => 'state-456',
                 'code' => 'valid-code',
@@ -184,16 +225,21 @@ class GoogleAuthTest extends TestCase
         $this->assertTrue($user->hasVerifiedEmail());
         $this->assertSame('google-sub-carlos', $user->google_id);
         $this->assertSame('Carlos Manual', $user->name);
-        $this->assertTrue(Hash::check('Password123!', (string) $user->password));
+        $this->assertFalse($user->hasPassword());
+        $this->assertFalse(Hash::check('Password123!', (string) $user->password));
+        $this->assertNull($user->remember_token);
+        $this->assertDatabaseMissing('sessions', ['id' => 'unverified-attacker-session']);
+        $this->assertDatabaseMissing('password_reset_tokens', ['email' => 'carlos@gmail.com']);
 
         Event::assertDispatched(Verified::class);
     }
 
-    public function test_existing_verified_user_links_google_id_and_subsequent_login_works_directly(): void
+    public function test_existing_verified_user_links_google_id_keeps_password_and_subsequent_login_works(): void
     {
         $user = User::factory()->create([
             'name' => 'Elena Verificada',
             'email' => 'elena@gmail.com',
+            'password' => Hash::make('ElenaSecret123!'),
             'google_id' => null,
         ]);
         $user->assignRole('User');
@@ -206,7 +252,7 @@ class GoogleAuthTest extends TestCase
             'name' => 'Elena Otro Nombre',
         ]);
 
-        $this->withSession(['google_oauth_state' => 'state-789'])
+        $this->withSession($this->oauthSession('state-789'))
             ->get(route('auth.google.callback', [
                 'state' => 'state-789',
                 'code' => 'valid-code',
@@ -218,6 +264,8 @@ class GoogleAuthTest extends TestCase
         $this->assertSame('google-sub-elena', $user->google_id);
         $this->assertSame('Elena Verificada', $user->name);
         $this->assertSame($originalVerifiedAt, $user->email_verified_at?->toISOString());
+        $this->assertTrue($user->hasPassword());
+        $this->assertTrue(Hash::check('ElenaSecret123!', (string) $user->password));
 
         $this->post(route('logout'));
         $this->assertGuest();
@@ -230,7 +278,7 @@ class GoogleAuthTest extends TestCase
             'name' => 'Elena Otro Nombre',
         ]);
 
-        $this->withSession(['google_oauth_state' => 'state-790'])
+        $this->withSession($this->oauthSession('state-790'))
             ->get(route('auth.google.callback', [
                 'state' => 'state-790',
                 'code' => 'valid-code-2',
@@ -255,7 +303,7 @@ class GoogleAuthTest extends TestCase
             'name' => 'Usuario Desactivado',
         ]);
 
-        $response = $this->withSession(['google_oauth_state' => 'state-disabled'])
+        $response = $this->withSession($this->oauthSession('state-disabled'))
             ->get(route('auth.google.callback', [
                 'state' => 'state-disabled',
                 'code' => 'valid-code',
@@ -281,7 +329,7 @@ class GoogleAuthTest extends TestCase
             'name' => 'Otro Usuario',
         ]);
 
-        $response = $this->withSession(['google_oauth_state' => 'state-conflict'])
+        $response = $this->withSession($this->oauthSession('state-conflict'))
             ->get(route('auth.google.callback', [
                 'state' => 'state-conflict',
                 'code' => 'valid-code',
@@ -366,7 +414,7 @@ class GoogleAuthTest extends TestCase
             'name' => 'Usuario',
         ]);
 
-        $this->withSession(['google_oauth_state' => 'state-pending'])
+        $this->withSession($this->oauthSession('state-pending'))
             ->get(route('auth.google.callback', [
                 'state' => 'state-pending',
                 'code' => 'valid-code',
@@ -379,6 +427,18 @@ class GoogleAuthTest extends TestCase
         $this->actingAs($user->fresh())
             ->get(route('dashboard'))
             ->assertRedirect(route('verification.notice'));
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function oauthSession(string $state, string $origin = 'login'): array
+    {
+        return [
+            'google_oauth_state' => $state,
+            'google_oauth_code_verifier' => self::TEST_VERIFIER,
+            'google_oauth_origin' => $origin,
+        ];
     }
 
     /**

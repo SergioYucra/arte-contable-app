@@ -31,19 +31,27 @@ class GoogleAuthController extends Controller
         }
 
         $state = Str::random(40);
-        $request->session()->put('google_oauth_state', $state);
-        $request->session()->put('google_oauth_origin', $origin);
+        $codeVerifier = $this->googleAuth->generateCodeVerifier();
 
-        return redirect()->away($this->googleAuth->authorizationUrl($state));
+        $request->session()->put([
+            'google_oauth_state' => $state,
+            'google_oauth_code_verifier' => $codeVerifier,
+            'google_oauth_origin' => $origin,
+        ]);
+
+        return redirect()->away(
+            $this->googleAuth->authorizationUrl($state, $this->googleAuth->codeChallenge($codeVerifier))
+        );
     }
 
     /**
-     * Recibe el callback de Google, valida CSRF (state), resuelve la cuenta e inicia sesión.
+     * Recibe el callback de Google, valida CSRF (state) y PKCE, resuelve la cuenta e inicia sesión.
      */
     public function callback(Request $request): RedirectResponse
     {
         $origin = $request->session()->pull('google_oauth_origin') === 'register' ? 'register' : 'login';
         $expectedState = (string) $request->session()->pull('google_oauth_state', '');
+        $codeVerifier = (string) $request->session()->pull('google_oauth_code_verifier', '');
         $receivedState = (string) $request->query('state', '');
 
         if ($request->filled('error')) {
@@ -55,7 +63,13 @@ class GoogleAuthController extends Controller
         }
 
         $code = trim((string) $request->query('code', ''));
-        if ($expectedState === '' || $receivedState === '' || ! hash_equals($expectedState, $receivedState) || $code === '') {
+        if (
+            $expectedState === ''
+            || $receivedState === ''
+            || ! hash_equals($expectedState, $receivedState)
+            || $codeVerifier === ''
+            || $code === ''
+        ) {
             return redirect()->route($origin)->withErrors([
                 'google' => 'No se pudo validar la solicitud de Google. Inténtalo nuevamente.',
             ]);
@@ -68,7 +82,7 @@ class GoogleAuthController extends Controller
         }
 
         try {
-            $profile = $this->googleAuth->fetchVerifiedProfile($code);
+            $profile = $this->googleAuth->fetchVerifiedProfile($code, $codeVerifier);
             $user = $this->googleAuth->authenticateOrRegister($profile, $request->ip());
         } catch (GoogleAuthException $e) {
             return redirect()->route($origin)->withErrors(['google' => $e->getMessage()]);
