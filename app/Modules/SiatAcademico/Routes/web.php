@@ -25,29 +25,34 @@ Route::middleware(['web', SiatHeaders::class, 'auth', 'verified', EnsureSiatAcce
     ->name('siat.open');
 
 // Datos que el simulador guarda y pide mientras se usa.
-Route::middleware([
-    'web', SiatHeaders::class, 'auth', 'verified', EnsureSiatAccess::class.':'.EnsureSiatAccess::DATA, 'throttle:siat-datos',
-])
+Route::middleware(['web', SiatHeaders::class, 'auth', 'verified', EnsureSiatAccess::class.':'.EnsureSiatAccess::DATA])
     ->prefix('siat-academico/api')
     ->name('siat.api.')
     ->group(function () {
+        // Lecturas: sin límite de pedidos, como las demás páginas de la app. Al abrir, el simulador
+        // pide varias a la vez y contarlas eran escrituras simultáneas en la tabla de caché.
         Route::get('/sesion', [SiatDataController::class, 'session'])->name('session');
-        Route::put('/avance', [SiatDataController::class, 'saveProgress'])->name('progress');
-        Route::post('/salir', [SiatDataController::class, 'leave'])->name('leave');
-
         Route::get('/ejercicios', [SiatDataController::class, 'exercises'])->name('exercises.index');
-        Route::post('/ejercicios', [SiatDataController::class, 'storeExercise'])->name('exercises.store');
         Route::get('/ejercicios/{id}', [SiatDataController::class, 'showExercise'])->name('exercises.show');
-        Route::delete('/ejercicios/{id}', [SiatDataController::class, 'destroyExercise'])->name('exercises.destroy');
-
         Route::get('/buzon', [SiatDataController::class, 'mailbox'])->name('mailbox.index');
-        Route::post('/buzon', [SiatDataController::class, 'storeMailbox'])->name('mailbox.store');
+
+        // Escrituras: con límite. El simulador las manda de a una (espera la respuesta antes de la siguiente).
+        Route::middleware('throttle:siat-datos')->group(function () {
+            Route::put('/avance', [SiatDataController::class, 'saveProgress'])->name('progress');
+            Route::post('/salir', [SiatDataController::class, 'leave'])->name('leave');
+            Route::post('/ejercicios', [SiatDataController::class, 'storeExercise'])->name('exercises.store');
+            Route::delete('/ejercicios/{id}', [SiatDataController::class, 'destroyExercise'])->name('exercises.destroy');
+            Route::post('/buzon', [SiatDataController::class, 'storeMailbox'])->name('mailbox.store');
+        });
     });
 
 // Archivos de las pantallas (estilos, programas, imágenes y fuentes): solo los de la lista cerrada.
+// Sin límite de pedidos a propósito: abrir el simulador pide unos 35 archivos a la vez y cada
+// conteo es una escritura en la tabla de caché; con la caché en base de datos se pisaban entre sí
+// y algunos archivos fallaban. Son los mismos archivos para todos y ya exigen sesión y acceso.
 Route::middleware([
     'web', SiatHeaders::class.':'.EnsureSiatAccess::FILE, 'auth', 'verified',
-    EnsureSiatAccess::class.':'.EnsureSiatAccess::FILE, 'throttle:siat-archivos',
+    EnsureSiatAccess::class.':'.EnsureSiatAccess::FILE,
 ])
     ->get('/siat-academico/{file}', [SimulatorController::class, 'file'])
     ->where('file', '(?:fonts/|recursos/)?[A-Za-z0-9_.-]+')

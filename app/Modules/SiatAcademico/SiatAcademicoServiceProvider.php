@@ -32,15 +32,11 @@ class SiatAcademicoServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // Límites con nombre propio: no comparten contador con el resto de la app.
+        // Límite con nombre propio para los datos: no comparte contador con el resto de la app.
         // Al escribir, el simulador guarda como mucho unas dos veces por segundo.
         RateLimiter::for('siat-datos', fn (Request $request): Limit => Limit::perMinute(240)
             ->by('siat-datos:'.($request->user()?->id ?? $request->ip()))
             ->response(fn () => (new SiatRejection(429, 'Hay demasiados pedidos seguidos. Espera unos segundos.'))->render()));
-
-        // Abrir el simulador pide unos 35 archivos de una vez.
-        RateLimiter::for('siat-archivos', fn (Request $request): Limit => Limit::perMinute(900)
-            ->by('siat-archivos:'.($request->user()?->id ?? $request->ip())));
 
         $this->loadRoutesFrom(__DIR__.'/Routes/web.php');
 
