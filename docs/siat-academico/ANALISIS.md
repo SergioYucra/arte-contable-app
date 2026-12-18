@@ -302,7 +302,10 @@ navegador:
 
 ### Pruebas
 
-- `tests/Feature/SiatAcademico`: acceso, página, archivos, avance, banco, buzón e integridad.
+- Revisión completa del 18/12/2026 (QA, e2e, seguridad y MariaDB): [QA.md](QA.md).
+- `tests/Feature/SiatAcademico`: acceso (con la matriz completa de interruptor × cuenta × puerta),
+  página, archivos, avance, banco, buzón e integridad. 301 pruebas; pasan en SQLite y en MariaDB.
+- `tests/siat-academico/e2e`: 6 pruebas con navegador real. Cómo correrlas en su `README.md`.
 - `RulesParityTest`: compara la copia en PHP con lo que respondió el servidor original a 234 datos
   válidos e inválidos (`tests/Fixtures/siat-academico/validaciones.json`, generado con
   `capturar-validaciones.mjs`). Volver a generarlo cuando Max mande una versión nueva.
@@ -337,6 +340,15 @@ sin límite, como las demás páginas de la app, y siguen exigiendo sesión, acc
 
 El error se vio con SQLite en local, que no espera cuando la base está ocupada. MySQL sí espera,
 pero no conviene depender de eso.
+
+Las escrituras sí cuentan en la caché. Con SQLite y `CACHE_STORE=database`, un guardado que coincide
+con otra escritura (por ejemplo, la sesión de otro pedido) puede fallar con 500 de vez en cuando; el
+simulador avisa "No se pudo guardar" y no se pierde nada. En MariaDB no pasó ni con 260 escrituras en
+paralelo. **En local, usar `CACHE_STORE=file`.** (El `transaction_mode` de Laravel no lo resuelve:
+solo funciona desde PHP 8.4.)
+
+Las rutas del módulo llevan `SiatHeaders` antes de `web`: Laravel adelanta `auth`, el token CSRF y
+`throttle` por su prioridad de middleware, y así sus respuestas también llevan las cabeceras.
 
 ### Cuando Max mande una versión nueva
 

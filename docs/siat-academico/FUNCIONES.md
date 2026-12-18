@@ -12,9 +12,14 @@ Cómo se trae: **Tal cual** (viene igual) · **Se adapta** (ajustada a la app) �
 (estudiante con membresía, otro estudiante, cuenta gratuita, administrador como docente y celular)
 y con las pruebas automáticas. En ese recorrido no hubo ningún error del servidor.
 
+El mismo día se hizo una revisión completa, de cero: QA en el navegador, pruebas e2e, seguridad y la
+base de producción (MariaDB). Se arreglaron 6 fallas; ninguna exponía datos de otra persona. Detalle
+en [QA.md](QA.md).
+
 Quedan pendientes de Max:
 
-- **46. Cargar sus ejercicios propios.** El cargador está listo; falta que Max mande el archivo.
+- **46. Cargar sus ejercicios propios.** El cargador está listo y se probó con un archivo de ejemplo:
+  los ejercicios quedan como borradores y los estudiantes no los ven. Falta que Max mande el suyo.
 - **49. Logos oficiales.** Siguen los que mandó Max hasta que responda si tiene permiso para usarlos.
 
 Hechas, pero con algo que Max tiene que confirmar:
@@ -103,7 +108,7 @@ Hechas, pero con algo que Max tiene que confirmar:
 | [x] | [x] | 43 | **Mis ejercicios**. Cada estudiante crea, edita, duplica y borra sus propios ejercicios (hasta 50). | Tal cual | Crea "Caso de Ana": aparece en Mis ejercicios, con cupo 1 de 50. | C3, C41 |
 | [x] | [x] | 44 | **Pegar facturas desde Excel**. Al crear un ejercicio se pueden pegar filas copiadas de Excel, con validación. | Tal cual | Pega dos filas de Excel: se agregan. Una fecha inválida se rechaza. | C41, C42 |
 | [x] | [x] | 45 | **Ejercicios del docente**. Lo que publica el docente aparece a todos en "Del docente". Cada estudiante trabaja su propia copia. | Se adapta | Publica un caso como administrador: dos estudiantes lo resuelven distinto y cada uno ve lo suyo. | C5 |
-| [ ] | [ ] | 46 | **Cargar los ejercicios propios de Max**. El docente carga ejercicios desde un archivo. Quedan como borrador hasta que Max los revisa. | Depende de Max | Carga el archivo de Max: aparecen como borradores y los estudiantes no los ven. | — |
+| [x] | [ ] | 46 | **Cargar los ejercicios propios de Max**. El docente carga ejercicios desde un archivo. Quedan como borrador hasta que Max los revisa. | Depende de Max | Carga el archivo de Max: aparecen como borradores y los estudiantes no los ven. | — |
 
 ### H. Lo demás que viene con las pantallas
 
