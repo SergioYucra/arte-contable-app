@@ -9,6 +9,8 @@ trae Node y con un `playwright-core` que ya esté instalado en la máquina.
 
 ## Qué prueban
 
+Son dos archivos. `simulador.e2e.cjs` (6 pruebas):
+
 1. Quien no tiene membresía ve la invitación y no puede abrir la página, los archivos ni los datos.
 2. El circuito del mes: facturar, confirmar compras, consolidar, presentar los formularios 200 y
    400 y ver el extracto. Al volver desde otro navegador encuentra el mismo avance.
@@ -19,6 +21,12 @@ trae Node y con un `playwright-core` que ya esté instalado en la máquina.
    pestañas que no se pisan, "Salir" del simulador sin cerrar la app, y la sesión cerrada en otra
    pestaña que detiene el simulador.
 6. En el celular: la presentación no se sale del ancho y el simulador abre.
+
+`funciones-extra.e2e.cjs` (7 pruebas): las funciones 51 a 57 de `docs/siat-academico/FUNCIONES.md`,
+que aparecieron al comparar con el paquete original de Max. Mi Situación Tributaria, día de
+práctica, historial de procesos, campanas del buzón con su contador, avances archivados y
+"Retomar", direcciones directas y botón Atrás, y datos de usuario. Usa su propia cuenta
+(`siat.e2e.ceci`) para no cambiar lo que suponen las otras pruebas.
 
 Cada prueba falla también si hubo errores de la página, de la consola o respuestas 5xx del
 servidor (salvo los estados que la prueba provoca a propósito).
@@ -35,7 +43,7 @@ Contra una copia **local o de prueba** de la app, nunca contra producción.
    php tests/siat-academico/e2e/preparar-cuentas.php
    ```
 
-   Crea `siat.e2e.ana`, `siat.e2e.beto` (con membresía), `siat.e2e.gratis` (sin membresía) y
+   Crea `siat.e2e.ana`, `siat.e2e.beto`, `siat.e2e.ceci` (con membresía), `siat.e2e.gratis` (sin membresía) y
    `siat.e2e.docente` (Admin), todas `@arte-contable.test`, con la clave de `SIAT_E2E_CLAVE`
    (por defecto `Siat-E2e-2026!`).
 
@@ -50,7 +58,7 @@ Contra una copia **local o de prueba** de la app, nunca contra producción.
    Si `playwright-core` está instalado de forma global o en el proyecto, `PLAYWRIGHT_CORE` se
    puede omitir. Necesita su Chromium (`npx playwright install chromium` con la misma versión).
 
-Tarda unos 3 minutos. Volver a correr el paso 2 antes de cada vuelta.
+Tarda unos 4 minutos. Volver a correr el paso 2 antes de cada vuelta.
 
 ## Con SQLite en local
 

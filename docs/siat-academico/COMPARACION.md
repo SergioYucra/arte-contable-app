@@ -78,7 +78,9 @@ su demo con cuatro cuentas, su guía de instalación y su guion de aceptación d
 
 ## Funciones que no estaban en nuestra lista
 
-Vienen en las pantallas de Max. Se agregaron a [FUNCIONES.md](FUNCIONES.md) como 51 a 57.
+Vienen en las pantallas de Max. Se agregaron a [FUNCIONES.md](FUNCIONES.md) como 51 a 57, y quedan
+cubiertas por las pruebas e2e (`tests/siat-academico/e2e/funciones-extra.e2e.cjs`), para repetirlas
+cuando Max mande una versión nueva.
 
 | N.º | Función | Cómo se probó en la app | Resultado |
 | --- | --- | --- | --- |

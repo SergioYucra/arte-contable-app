@@ -305,7 +305,7 @@ navegador:
 - Revisión completa del 18/12/2026 (QA, e2e, seguridad y MariaDB): [QA.md](QA.md).
 - `tests/Feature/SiatAcademico`: acceso (con la matriz completa de interruptor × cuenta × puerta),
   página, archivos, avance, banco, buzón e integridad. 301 pruebas; pasan en SQLite y en MariaDB.
-- `tests/siat-academico/e2e`: 6 pruebas con navegador real. Cómo correrlas en su `README.md`.
+- `tests/siat-academico/e2e`: 13 pruebas con navegador real (6 del recorrido y 7 de las funciones 51 a 57). Cómo correrlas en su `README.md`.
 - `RulesParityTest`: compara la copia en PHP con lo que respondió el servidor original a 234 datos
   válidos e inválidos (`tests/Fixtures/siat-academico/validaciones.json`, generado con
   `capturar-validaciones.mjs`). Volver a generarlo cuando Max mande una versión nueva.

@@ -5,7 +5,7 @@
 |
 |   php tests/siat-academico/e2e/preparar-cuentas.php
 |
-| Crea (o reinicia) cuatro cuentas siat.e2e.*@arte-contable.test con la clave de SIAT_E2E_CLAVE
+| Crea (o reinicia) cinco cuentas siat.e2e.*@arte-contable.test con la clave de SIAT_E2E_CLAVE
 | (por defecto Siat-E2e-2026!). Por eso se niega a correr en producción: son cuentas con clave
 | conocida. No toca ninguna otra cuenta.
 */
@@ -32,6 +32,7 @@ $clave = getenv('SIAT_E2E_CLAVE') ?: 'Siat-E2e-2026!';
 $cuentas = [
     'siat.e2e.ana@arte-contable.test' => ['Ana E2E', 'User', true],
     'siat.e2e.beto@arte-contable.test' => ['Beto E2E', 'User', true],
+    'siat.e2e.ceci@arte-contable.test' => ['Ceci E2E', 'User', true],
     'siat.e2e.gratis@arte-contable.test' => ['Gabi E2E', 'User', false],
     'siat.e2e.docente@arte-contable.test' => ['Docente E2E', 'Admin', false],
 ];
