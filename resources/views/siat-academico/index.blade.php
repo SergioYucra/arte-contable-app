@@ -89,11 +89,11 @@
             @if ($isTeacher)
                 <section class="rounded-brand border border-primary/30 bg-primary/5 p-5" aria-labelledby="siat-teacher-title">
                     <h3 id="siat-teacher-title" class="text-sm font-semibold text-foreground">{{ __('Entras como docente') }}</h3>
-                    <p class="mt-1.5 max-w-[720px] text-sm leading-relaxed text-muted">
+                    <p class="mt-1.5 max-w-[720px] text-sm leading-relaxed text-foreground">
                         {{ __('Además de practicar, puedes publicar ejercicios y casos del buzón para todos los estudiantes. Mientras los guardes como borrador, solo los ves tú.') }}
                     </p>
                     @if ($onlyStaff)
-                        <p class="mt-2 max-w-[720px] text-sm leading-relaxed text-muted">
+                        <p class="mt-2 max-w-[720px] text-sm leading-relaxed text-foreground">
                             {{ __('Por ahora el simulador solo lo ve el equipo administrativo: los estudiantes todavía no lo tienen en su menú.') }}
                         </p>
                     @endif
