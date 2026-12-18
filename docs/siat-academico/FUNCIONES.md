@@ -8,9 +8,13 @@ Cómo se trae: **Tal cual** (viene igual) · **Se adapta** (ajustada a la app) �
 
 ## Estado al 18 de diciembre de 2026
 
-**48 de 50 funciones están hechas y verificadas** en la app local, con clics reales en el navegador
+**55 de 57 funciones están hechas y verificadas** en la app local, con clics reales en el navegador
 (estudiante con membresía, otro estudiante, cuenta gratuita, administrador como docente y celular)
 y con las pruebas automáticas. En ese recorrido no hubo ningún error del servidor.
+
+Al comparar con el paquete original de Max aparecieron **7 funciones de sus pantallas que no estaban
+en esta lista** (51 a 57, área I). Se probaron dentro de la app y funcionan. Detalle de la comparación
+en [COMPARACION.md](COMPARACION.md).
 
 El mismo día se hizo una revisión completa, de cero: QA en el navegador, pruebas e2e, seguridad y la
 base de producción (MariaDB). Se arreglaron 6 fallas; ninguna exponía datos de otra persona. Detalle
@@ -48,7 +52,7 @@ Hechas, pero con algo que Max tiene que confirmar:
 | --- | --- | --- | --- | --- | --- | --- |
 | [x] | [x] | 9 | **Portada tipo Oficina Virtual**. 11 módulos, buscador de aplicaciones y selector de período. | Tal cual | Abre el simulador: se ven los módulos y el buscador encuentra "Facturación". | C1 |
 | [x] | [x] | 10 | **Accesos rápidos**. Hasta 6 favoritos que el estudiante elige y ordena. | Tal cual | Pulsa "Personalizar favoritos", agrega uno y vuelve a entrar: sigue ahí. | C6 |
-| [x] | [x] | 11 | **Modo oscuro**. Cambia los colores de la pantalla y lo recuerda. | Tal cual | Pulsa la luna: la pantalla se oscurece y queda así al volver. | C7 |
+| [x] | [x] | 11 | **Modo oscuro**. Cambia los colores de la pantalla y lo recuerda. No se aplica en Compras y Ventas ni en Facturación, que imitan el SIAT antiguo (así lo hizo Max). | Tal cual | Pulsa la luna: la pantalla se oscurece y queda así al volver. | C7 |
 | [x] | [x] | 12 | **Contribuyentes ficticios**. 5 contribuyentes de práctica (3 sociedades, 1 empresa unipersonal y 1 profesional independiente), cada uno con sus datos, actividad y obligaciones. | Tal cual · Max confirma | En la guía aparecen los 5 y se puede pasar de uno a otro sin perder lo hecho. | C8 |
 | [x] | [x] | 13 | **Guía de práctica**. Elegir contribuyente y mes (octubre, noviembre o diciembre), leer la consigna y seguir 8 pasos que se marcan al cumplirlos. Reiniciar el ejercicio. | Tal cual | Abre la guía y elige diciembre: cambia la consigna. Cumple un paso: queda marcado. | C8, C9 |
 | [x] | [x] | 14 | **Ficha del contribuyente (RNC)**. Datos generales, actividades, obligaciones, direcciones y socios. | Tal cual | Abre "Registro Nacional de Contribuyentes" y luego "Información del Contribuyente". | C10 |
@@ -71,7 +75,7 @@ Hechas, pero con algo que Max tiene que confirmar:
 | Hecho | Verificado | N.º | Función | Cómo se trae | Cómo comprobarlo | Captura |
 | --- | --- | --- | --- | --- | --- | --- |
 | [x] | [x] | 23 | **Habilitar el portal de facturación**. Paso previo para poder facturar. | Tal cual | Sin habilitar, Facturación lleva a "Habilitación". Al guardar la solicitud ya se puede facturar. | C17 |
-| [x] | [x] | 24 | **Productos y servicios**. Registrar, editar y buscar productos con código, precio y unidad de medida. | Tal cual | Registra un producto sin unidad de medida: no lo deja. Completo, aparece en la lista. | C18 |
+| [x] | [x] | 24 | **Productos y servicios**. Registrar, editar, buscar y eliminar productos con código, precio y unidad de medida. | Tal cual | Registra un producto sin unidad de medida: no lo deja. Completo, aparece en la lista. | C18 |
 | [x] | [x] | 25 | **Clientes**. Buscar, registrar y modificar clientes por CI, NIT u otro documento. | Tal cual | Registra un cliente y búscalo desde la factura. | C19 |
 | [x] | [x] | 26 | **Emitir factura**. Sucursal, actividad, cliente, productos, descuentos, método de pago y casos especiales. No deja facturar en un mes ya consolidado. | Tal cual | Emite una factura de Bs 400: aparece "Factura emitida correctamente". | C20 |
 | [x] | [x] | 27 | **PDF de la factura**. Ver, acercar, descargar e imprimir la factura de práctica. | Tal cual | Descarga el PDF: muestra el total, el monto en letras y "sin validez tributaria". | C21 |
@@ -115,9 +119,23 @@ Hechas, pero con algo que Max tiene que confirmar:
 | Hecho | Verificado | N.º | Función | Cómo se trae | Cómo comprobarlo | Captura |
 | --- | --- | --- | --- | --- | --- | --- |
 | [x] | [x] | 47 | **Opciones "en desarrollo"**. Más de 30 opciones del menú solo muestran "Este módulo está en desarrollo". | Depende de Max | Quedan como Max decida: visibles con el aviso, o escondidas del menú. | C43 |
-| [x] | [x] | 48 | **Pantallas de solo consulta**. Modificar datos del RNC, suspensión, registro masivo y otras: se ven, pero los botones están apagados. | Depende de Max | Igual que la anterior. | C44, C45 |
+| [x] | [x] | 48 | **Pantallas de solo consulta**. Modificar datos del RNC, suspensión, registro masivo y otras: se ven, pero los botones están apagados. En el registro masivo del RCV, "Descargar Plantilla Registro" sí funciona (baja un Excel). | Depende de Max | Igual que la anterior. | C44, C45 |
 | [ ] | [ ] | 49 | **Logos oficiales**. Logos de Impuestos Nacionales, SIAT y Oficina Virtual en la portada y los menús. | Depende de Max | Si se cambian: no queda ningún logo oficial y arriba se ve "Simulador de práctica". | C1 |
 | [x] | [x] | 50 | **Uso en celular**. Se adapta a pantallas chicas. Las tablas anchas se desplazan de lado. | Tal cual | Abre el simulador en un celular y registra una compra. | C46, C47 |
+
+### I. Otras funciones de las pantallas (encontradas al comparar con el original)
+
+No estaban en la lista original. Vienen con las pantallas de Max, tal cual, y se probaron dentro de la app el 18/12/2026.
+
+| Hecho | Verificado | N.º | Función | Cómo se trae | Cómo comprobarlo | Captura |
+| --- | --- | --- | --- | --- | --- | --- |
+| [x] | [x] | 51 | **Mi Situación Tributaria**. Resumen de lo que el contribuyente tiene que presentar y pagar, con pestañas, el aviso "Alivio tributario" y el estado de cumplimiento. | Tal cual | En la portada, el ícono de cuadrícula: se abre con el aviso y el estado de cumplimiento. | — |
+| [x] | [x] | 52 | **Historial de Procesos Tributarios**. Lo hecho en el mes: consolidación, presentaciones y pagos, cada uno con "Consultar". | Tal cual | Consolida y presenta el 200: aparecen los dos procesos. | — |
+| [x] | [x] | 53 | **Campanas del buzón con contador**. En la cabecera, cuántas notificaciones, avisos y mensajes hay sin leer, con los últimos y "Ver todas". No aparecen en el celular. | Tal cual | El docente publica un aviso: la campana sube; al abrir el aviso, baja. | — |
+| [x] | [x] | 54 | **Avances archivados**. Al cambiar de ejercicio, lo hecho queda guardado aparte: "Retomar" lo recupera y "Quitar avance" lo borra. Los ejercicios iniciales recuperan lo suyo solos. | Tal cual | Trabaja un ejercicio del banco, vuelve al inicial y luego "Retomar": vuelve tal cual, también al recargar. | — |
+| [x] | [x] | 55 | **Día de práctica**. En Facturación, el botón "Día" fija la fecha de emisión dentro del mes. | Tal cual | Elige el día 15: queda guardado al recargar. | — |
+| [x] | [x] | 56 | **Direcciones directas y botón Atrás**. Cada pantalla tiene su dirección (por ejemplo, la guía) y Atrás vuelve a la pantalla anterior sin salir del simulador. | Tal cual | Abre el simulador con la dirección de la guía; ve a Extracto y pulsa Atrás. | — |
+| [x] | [x] | 57 | **Datos de Usuario**. Al pulsar el círculo con las iniciales: NIT, correo y razón social del contribuyente de práctica. | Tal cual | Pulsa las iniciales arriba a la derecha. | — |
 
 ### Capturas
 
@@ -191,7 +209,7 @@ No hay nada que traer. Si Max lo quiere, es trabajo nuevo y se conversa aparte.
 | --- | --- | --- |
 | 1 | Ver o calificar el trabajo de cada estudianteTampoco hay una lista de estudiantes. | Solo el estudiante ve su trabajo. |
 | 2 | Facturas con QR, CUF y código de control reales | El QR es decorativo y los códigos son de práctica. |
-| 3 | Cargar archivos Excel (carga masiva) | Solo se puede pegar desde Excel al crear un ejercicio. |
+| 3 | Subir archivos Excel (.xlsx) | Se puede pegar desde Excel al crear un ejercicio, en el registro masivo del anexo 110 y en el cuadro de detalle de un caso del buzón. El RCV trae una plantilla Excel para descargar. |
 | 4 | Rectificar o modificar declaraciones presentadas | Solo muestra un aviso. |
 | 5 | RC-IVA de dependientes | Solo existe el de contribuyente directo (formulario 610). |
 | 6 | Borrar casos del buzón | Solo se retiran. |

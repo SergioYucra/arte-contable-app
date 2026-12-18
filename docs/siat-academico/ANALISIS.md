@@ -291,7 +291,7 @@ Lista completa para ir marcando. Las tareas de "Contenido" dependen de lo que re
 ### Prueba en el navegador (18/12/2026)
 
 Se recorrió la app local con clics reales: estudiante A, estudiante B, cuenta gratuita, administrador
-como docente y celular. Quedaron verificadas 48 de las 50 funciones de [FUNCIONES.md](FUNCIONES.md)
+como docente y celular. Quedaron verificadas 48 de las 50 funciones de [FUNCIONES.md](FUNCIONES.md) (después, al comparar con el original, la lista pasó a 57 y quedaron 55 verificadas: [COMPARACION.md](COMPARACION.md))
 (las otras dos dependen de Max), sin errores de JavaScript ni del servidor. Además se comprobó en el
 navegador:
 
