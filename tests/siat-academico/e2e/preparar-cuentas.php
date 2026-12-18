@@ -10,15 +10,16 @@
 | conocida. No toca ninguna otra cuenta.
 */
 
-require __DIR__.'/../../../vendor/autoload.php';
-$app = require __DIR__.'/../../../bootstrap/app.php';
-$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
-
 use App\Models\Subscription;
 use App\Models\User;
+use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
+
+require __DIR__.'/../../../vendor/autoload.php';
+$app = require __DIR__.'/../../../bootstrap/app.php';
+$app->make(Kernel::class)->bootstrap();
 
 if (app()->environment('production')) {
     fwrite(STDERR, "No se preparan cuentas de prueba en producción (APP_ENV=production).\n");
