@@ -20,6 +20,8 @@
   **quién entra** y la **confirmación de los ejercicios**. Ver
   [PREGUNTAS-CLIENTE.md](PREGUNTAS-CLIENTE.md).
 - Lo que hay que traer y la lista completa de tareas están en las secciones 6 y 7.
+- **Estado al 18/12/2026:** el equipo dio el visto bueno y el módulo ya está hecho en la rama
+  `propuesta/siat-academico`. Cómo quedó, cómo se despliega y cómo se actualiza: sección 9.
 
 ## 1. Qué mandó el cliente
 
@@ -149,7 +151,7 @@ moverlas a otra base después sin tocar código.
 | Simulador | En nuestra app |
 | --- | --- |
 | Estudiante con acceso | Membresía vigente (`User::hasActiveSubscription()`, `app/Models/User.php:142`) o personal administrativo |
-| Docente | Permiso nuevo `manage-siat` para SuperAdmin y Admin. El administrador ve lo de estudiante y lo de docente; el estudiante solo lo suyo. |
+| Docente | El personal administrativo (`manage-users`: SuperAdmin y Admin). El administrador ve lo de estudiante y lo de docente; el estudiante solo lo suyo. Se descartó el permiso nuevo `manage-siat`: ver sección 9. |
 | Cuenta gratuita | Página que explica el módulo y lleva a la membresía |
 
 ## 6. Qué se debe traer
@@ -198,28 +200,28 @@ verificando, está en [FUNCIONES.md](FUNCIONES.md). Esta sección es el detalle 
 Lista completa para ir marcando. Las tareas de "Contenido" dependen de lo que responda Max.
 
 **A. Antes de programar**
-- [ ] 1. Confirmar con el equipo los cuatro puntos de la sección 8. *Lista cuando hay respuesta escrita de cada uno.*
+- [x] 1. Confirmar con el equipo los cuatro puntos de la sección 8. *Visto bueno del 18/12/2026.*
 - [ ] 2. Recibir las respuestas obligatorias de Max. *Lista cuando están respondidas al menos las de acceso, logos y ejercicios.*
 
 **B. Módulo y acceso**
-- [ ] 3. Crear `app/Modules/SiatAcademico` con su proveedor (rutas, migraciones y límite de pedidos), igual que el de protección de libros, y registrarlo en `bootstrap/providers.php`. *Las rutas aparecen en `php artisan route:list`.*
-- [ ] 4. Copiar las pantallas a `resources/siat-academico/` sin cambios, con `SHA256SUMS.txt`, `VERSION` y `PARCHES.md`. *Las sumas coinciden, salvo lo anotado en `PARCHES.md`.*
-- [ ] 5. Parchar `cuenta.js`: prefijo `/siat-academico`, token CSRF de Laravel en cada pedido y enlace para volver a la biblioteca. *Guardar funciona y un pedido sin token recibe 419.*
-- [ ] 6. Permiso `manage-siat` en el seeder de seguridad, para SuperAdmin y Admin, con una migración que lo cree en producción. *Un administrador entra como docente y un estudiante no.*
-- [ ] 7. Middleware de acceso: membresía vigente o personal administrativo; docente con `manage-siat`. *Sin membresía no se sirve la página, ni los archivos, ni los datos.*
-- [ ] 8. Página de entrada `/siat-academico` con el diseño de la app; para quien no tiene membresía, explicación y enlace a la membresía. *Se ve bien en escritorio y celular, en lenguaje llano.*
-- [ ] 9. Ruta `/siat-academico/abrir`: arma `lab.html` con el estado inicial del usuario, escapado igual que el original. *Abre con el avance guardado del usuario.*
-- [ ] 10. Ruta de archivos `/siat-academico/{archivo}`: lista cerrada, sin caché. *Un archivo fuera de la lista devuelve 404.*
-- [ ] 11. Cabeceras de seguridad del original (CSP, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors`) y la marca por pestaña `X-SIAT-Vista`. *Lo comprueba una prueba.*
-- [ ] 12. Entrada en el menú lateral y título en la barra superior. *Según lo que decida el equipo.*
+- [x] 3. Crear `app/Modules/SiatAcademico` con su proveedor (rutas, migraciones y límite de pedidos), igual que el de protección de libros, y registrarlo en `bootstrap/providers.php`. *Las rutas aparecen en `php artisan route:list`.*
+- [x] 4. Copiar las pantallas a `resources/siat-academico/` sin cambios, con `SHA256SUMS.txt`, `VERSION` y `PARCHES.md`. *Las sumas coinciden, salvo lo anotado en `PARCHES.md`.*
+- [x] 5. Parchar `cuenta.js`: prefijo `/siat-academico`, token CSRF de Laravel en cada pedido y enlace para volver a la biblioteca. *Guardar funciona y un pedido sin token recibe 419.*
+- [x] 6. ~~Permiso `manage-siat`~~ Descartado: el docente es quien ya tiene `manage-users`. *Un administrador entra como docente y un estudiante no.*
+- [x] 7. Middleware de acceso: membresía vigente o personal administrativo; docente con `manage-siat`. *Sin membresía no se sirve la página, ni los archivos, ni los datos.*
+- [x] 8. Página de entrada `/siat-academico` con el diseño de la app; para quien no tiene membresía, explicación y enlace a la membresía. *Se ve bien en escritorio y celular, en lenguaje llano.*
+- [x] 9. Ruta `/siat-academico/abrir`: arma `lab.html` con el estado inicial del usuario, escapado igual que el original. *Abre con el avance guardado del usuario.*
+- [x] 10. Ruta de archivos `/siat-academico/{archivo}`: lista cerrada, sin caché. *Un archivo fuera de la lista devuelve 404.*
+- [x] 11. Cabeceras de seguridad del original (CSP, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors`) y la marca por pestaña `X-SIAT-Vista`. *Lo comprueba una prueba.*
+- [x] 12. Entrada en el menú lateral y título en la barra superior. *Según lo que decida el equipo.*
 
 **C. Datos**
-- [ ] 13. Migraciones `siat_contents` y `siat_progress`, compatibles con MySQL de Hostinger (sin triggers, avance en texto largo). *Corren en SQLite y en MySQL.*
-- [ ] 14. Servicio que replica `datos.mjs`: lista con búsqueda y 10 por página, detalle, guardar con control de versión, cupos de 50, 200 y 100, borrar, buzón, leer y guardar avance (hasta 4 MB). *Devuelve lo mismo que el original.*
-- [ ] 15. FormRequests con las validaciones copiadas una por una (contribuyentes 1 a 5, meses 10 a 12, tipos y estados de aviso, fechas, largos, formatos, sin facturas repetidas, día válido según el mes). *Cada regla tiene su prueba de rechazo.*
-- [ ] 16. Rutas `/siat-academico/api/…` (`sesion`, `avance`, `ejercicios`, `ejercicios/{id}`, `buzon`, `salir`) con límite de pedidos con nombre propio. *Las pantallas funcionan sin más cambios que el parche.*
-- [ ] 17. Bitácora cuando el docente publica, edita o retira algo. *Aparece en la bitácora del SuperAdmin.*
-- [ ] 18. Membresía vencida: bloquear el acceso y conservar el avance, o lo que decida Max.
+- [x] 13. Migraciones `siat_contents` y `siat_progress`, compatibles con MySQL de Hostinger (sin triggers, avance en texto largo). *Corren en SQLite y en MySQL.*
+- [x] 14. Servicio que replica `datos.mjs`: lista con búsqueda y 10 por página, detalle, guardar con control de versión, cupos de 50, 200 y 100, borrar, buzón, leer y guardar avance (hasta 4 MB). *Devuelve lo mismo que el original.*
+- [x] 15. FormRequests con las validaciones copiadas una por una (contribuyentes 1 a 5, meses 10 a 12, tipos y estados de aviso, fechas, largos, formatos, sin facturas repetidas, día válido según el mes). *Cada regla tiene su prueba de rechazo.*
+- [x] 16. Rutas `/siat-academico/api/…` (`sesion`, `avance`, `ejercicios`, `ejercicios/{id}`, `buzon`, `salir`) con límite de pedidos con nombre propio. *Las pantallas funcionan sin más cambios que el parche.*
+- [x] 17. Bitácora cuando el docente publica, edita o retira algo. *Aparece en la bitácora del SuperAdmin.*
+- [x] 18. Membresía vencida: se bloquea el acceso y se conserva el avance. Si Max decide otra cosa, se cambia.
 
 **D. Contenido (según lo que responda Max)**
 - [ ] 19. Logos: si no hay permiso, reemplazar `sin.png`, `portal.png`, `ovt*.png`, `declaracion.png` y `mod*.png`, y poner arriba un aviso fijo "Simulador de práctica".
@@ -229,10 +231,10 @@ Lista completa para ir marcando. Las tareas de "Contenido" dependen de lo que re
 - [ ] 23. Cálculos: corregir lo que observe el contador (610, 500, sucursales, vencimientos). *Las pruebas de cálculo pasan con los valores corregidos.*
 
 **E. Pruebas**
-- [ ] 24. PHPUnit traducido de `tests/integracion.test.mjs`. *Pasa en el contenedor PHP 8.3 del proyecto.*
-- [ ] 25. Pruebas de acceso: visitante, correo sin verificar, sin membresía, membresía vencida, administrador y docente, contra página, archivos y datos.
-- [ ] 26. Pruebas de cálculo del cliente (`tests/*.cjs`) contra la copia del repo, con un script de npm. *`npm run test:siat` pasa.*
-- [ ] 27. Comando de integridad que avisa si alguien cambió las pantallas fuera de `PARCHES.md`.
+- [x] 24. PHPUnit traducido de `tests/integracion.test.mjs`. *Pasa en el contenedor PHP 8.3 del proyecto.*
+- [x] 25. Pruebas de acceso: visitante, correo sin verificar, sin membresía, membresía vencida, administrador y docente, contra página, archivos y datos.
+- [x] 26. Pruebas de cálculo del cliente (`tests/*.cjs`) contra la copia del repo. *Pasan; cómo correrlas: `tests/siat-academico/README.md`. Sin script de npm para no tocar `package.json`.*
+- [x] 27. Comando de integridad que avisa si alguien cambió las pantallas fuera de `PARCHES.md`.
 
 **F. Navegador, revisión y entrega**
 - [ ] 28. Recorrido con Playwright sobre la app local con las 16 comprobaciones de `docs/PRUEBAS.md`. *Sin errores en la consola.*
@@ -250,3 +252,95 @@ Lista completa para ir marcando. Las tareas de "Contenido" dependen de lo que re
 - ¿De acuerdo con `/siat-academico` dentro de la app en lugar de un subdominio?
 - ¿El docente como permiso nuevo para los administradores, sin crear un rol aparte?
 - ¿Entrada propia en el menú lateral, o dentro de "Herramientas"?
+
+## 9. Cómo quedó implementado
+
+### Decisiones
+
+| Tema | Decisión | Por qué |
+| --- | --- | --- |
+| Dónde vive | Módulo `app/Modules/SiatAcademico`, en `/siat-academico` | El hosting no corre Node; así usa la sesión, la membresía y los roles de la app. |
+| Pantallas | Las de Max, sin cambios, en `resources/siat-academico/` (fuera de la carpeta pública) | Max puede seguir mandando versiones nuevas. Solo se entregan a quien tiene acceso. |
+| Quién entra | Membresía vigente o personal administrativo | Respuesta por defecto a la pregunta 1 de Max. |
+| Docente | Quien tiene `manage-users` (SuperAdmin y Admin). Sin permiso nuevo. | Hay un solo administrador, y un permiso nuevo obligaba a tocar `CoreSecuritySeeder`, que modifica la rama `fix/revision-3`. Si hacen falta docentes que no sean administradores, se cambia en `SiatAccess::isTeacher()`. |
+| Estreno | Interruptor `SIAT_ACADEMICO_ACCESO`: `nadie`, `personal` o `miembros` | Por defecto `personal`: Max lo revisa en producción antes de abrirlo a los estudiantes. |
+| Logos y opciones "en desarrollo" | Como los mandó Max | Pedido del equipo: integrarlo igual. Queda pendiente lo que responda Max. |
+
+### Qué hace cada parte
+
+- `Services/SiatAccess`: quién entra y quién es docente. Es el único lugar donde se decide.
+- `Middleware/EnsureSiatAccess`: candado de la página, los archivos y los datos. Se revisa en cada
+  pedido: si la membresía vence con el simulador abierto, el siguiente pedido ya no pasa.
+- `Middleware/SiatHeaders`: las cabeceras de seguridad del servidor original.
+- `Services/SiatScreens`: arma la página con el avance del estudiante y resuelve la lista cerrada
+  de archivos. También la marca que une cada pestaña con la sesión y la cuenta que la abrió.
+- `Services/SiatRules`: las validaciones, copiadas una por una de `servidor/datos.mjs`.
+- `Services/SiatStore`: guardar y devolver avance, banco y buzón, con control de versión.
+- `Services/SiatIntegrity` y `php artisan siat:verificar`: comprueban que las pantallas son las
+  de Max más el parche anotado.
+- Tablas `siat_progress` (una fila por estudiante) y `siat_contents` (ejercicios y casos del buzón).
+
+### Diferencias con el servidor original, a propósito
+
+- No hay pase de un solo uso ni sesión propia: se usa la sesión de la app.
+- "Cerrar sesión" dentro del simulador cierra el simulador, no la sesión de la app.
+- `frame-ancestors 'none'`: se abre a pantalla completa, no dentro de un marco.
+- Los archivos (no la página ni los datos) se revalidan con ETag en lugar de bajarse enteros cada vez.
+- Lo que publica, cambia o retira el docente queda en la bitácora de actividad (módulo "siat").
+
+### Prueba en el navegador (18/12/2026)
+
+Se recorrió la app local con clics reales: estudiante A, estudiante B, cuenta gratuita, administrador
+como docente y celular. Quedaron verificadas 48 de las 50 funciones de [FUNCIONES.md](FUNCIONES.md)
+(las otras dos dependen de Max), sin errores de JavaScript ni del servidor. Además se comprobó en el
+navegador:
+
+- un guardado sin token CSRF recibe 419;
+- dos pestañas no se pisan: la vieja avisa "Otra pestaña guardó cambios";
+- al cerrar la sesión de la app en otra pestaña, el simulador avisa "La sesión terminó…";
+- "Salir" muestra la pantalla de cierre con el enlace para volver a la app.
+
+### Pruebas
+
+- `tests/Feature/SiatAcademico`: acceso, página, archivos, avance, banco, buzón e integridad.
+- `RulesParityTest`: compara la copia en PHP con lo que respondió el servidor original a 234 datos
+  válidos e inválidos (`tests/Fixtures/siat-academico/validaciones.json`, generado con
+  `capturar-validaciones.mjs`). Volver a generarlo cuando Max mande una versión nueva.
+- `tests/siat-academico/*.cjs`: las pruebas de cálculo de Max, contra la copia del repo.
+- El token CSRF no se puede probar con PHPUnit (Laravel lo salta en pruebas): se comprobó en el
+  navegador que un guardado sin token recibe 419.
+
+### Para desplegar
+
+1. `php artisan migrate`: crea las dos tablas `siat_`. No toca tablas existentes.
+2. Variable `SIAT_ACADEMICO_ACCESO` en el `.env`. Sin ella queda en `personal` (solo
+   administradores). Para abrirlo a los estudiantes con membresía: `miembros`. Para apagarlo: `nadie`.
+3. Regenerar la compilación (`npm run build`) por los estilos de la página de presentación.
+4. `php artisan siat:verificar` tiene que decir que las pantallas coinciden.
+5. Revisar en el hosting:
+   - `max_allowed_packet` de MySQL de 8 MB o más: un avance puede pesar hasta 4 MiB.
+   - `post_max_size` de PHP de 8 MB o más, y `memory_limit` de 256 MB si se puede.
+   - Que las direcciones que terminan en `.js`, `.css`, `.png` o `.ttf` bajo `/siat-academico/`
+     lleguen a Laravel. Con el `.htaccess` normal llegan, porque esos archivos no existen en la
+     carpeta pública. Si el hosting los atiende por su cuenta, el simulador abre en blanco.
+6. Vuelta atrás: `SIAT_ACADEMICO_ACCESO=nadie` lo esconde sin borrar nada. Los avances se conservan.
+
+### Rendimiento
+
+Abrir el simulador pide unos 35 archivos y cada uno pasa por Laravel para comprobar el acceso.
+Por eso la ruta de archivos **no lleva límite de pedidos**: con la caché en base de datos, contar
+35 pedidos simultáneos son 35 escrituras a la misma fila, y en la prueba con navegador algunos
+archivos fallaban con error 500. Pasaba lo mismo con las lecturas de datos que el simulador pide
+juntas al abrir (sesión, banco, buzón). Por eso solo las **escrituras** llevan límite
+(`siat-datos`, 240 por minuto por persona); el simulador las manda de a una. Las lecturas quedan
+sin límite, como las demás páginas de la app, y siguen exigiendo sesión, acceso y la marca de la vista.
+
+El error se vio con SQLite en local, que no espera cuando la base está ocupada. MySQL sí espera,
+pero no conviene depender de eso.
+
+### Cuando Max mande una versión nueva
+
+Pasos en `resources/siat-academico/PARCHES.md`. En resumen: reemplazar `app/`, `public/` y
+`SHA256SUMS.txt`, volver a aplicar el parche de `cuenta.js`, actualizar `PARCHES.sha256`, correr
+`siat:verificar`, las pruebas de cálculo y las del módulo, y regenerar los casos de paridad si
+cambió `servidor/datos.mjs`.
