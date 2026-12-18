@@ -16,12 +16,16 @@ const cuenta=(()=>{
   termino=true;clearTimeout(espera);document.title='SIAT Académico';
   document.body.innerHTML='<main class="fin"><section><h1>SIAT Académico</h1><p></p><p>Para continuar, vuelve a entrar desde tu biblioteca.</p></section></main>';
   document.querySelector('.fin p').textContent=motivo;
+  // [Parche de la app] Enlace para volver. Ver PARCHES.md.
+  if(inicial.volver){const a=document.createElement('a');a.className='btn';a.href=inicial.volver;a.textContent='Volver a El Arte de la Contabilidad';document.querySelector('.fin section').append(a)}
  }
  async function pedir(url,opciones={}){
   if(termino)throw Error('La sesión terminó.');
-  const r=await fetch(url,{...opciones,credentials:'same-origin',redirect:'error',cache:'no-store',
-   headers:{...opciones.headers,'X-SIAT-Vista':inicial.vista}});
-  if(r.status===401){terminar('La sesión terminó, la suscripción cambió o se abrió otra cuenta.');throw Error('Vuelve a ingresar.')}
+  // [Parche de la app] Dirección dentro de la app, token CSRF de Laravel y respuestas en JSON;
+  // 419 es la sesión vencida de Laravel. Ver PARCHES.md.
+  const r=await fetch((inicial.base||'')+url,{...opciones,credentials:'same-origin',redirect:'error',cache:'no-store',
+   headers:{Accept:'application/json',...opciones.headers,'X-SIAT-Vista':inicial.vista,'X-CSRF-TOKEN':inicial.csrf||''}});
+  if(r.status===401||r.status===419){terminar('La sesión terminó, la suscripción cambió o se abrió otra cuenta.');throw Error('Vuelve a ingresar.')}
   return r
  }
  function guardar(id,perfil){
