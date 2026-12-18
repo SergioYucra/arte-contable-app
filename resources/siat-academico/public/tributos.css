@@ -1,0 +1,125 @@
+/* Declaraciones juradas y anexo trimestral */
+.ddlayout:has(.txArea,.fullform,.ddlist){--navy:#002637;--mint:#00dcb1}
+.ddlayout:has(.txArea) .ddtitle{line-height:1.23}
+.txArea{display:grid;gap:15px;min-width:0;color:var(--ink)}
+.txArea>*,.txPanel>*,.txSplit>*{min-width:0}
+.txArea h1,.txArea h2,.txArea h3,.txArea h4,.txArea p{margin:0}
+.txArea .btn,.txPreview .btn{border-radius:6px}
+.txArea .btn.txOk,.btn.txOk{background:#008c76;border-color:#008c76;color:#fff}
+.btn.txOk:hover{background:#006957}
+.txArea .btn:disabled,.txPreview .btn:disabled,.uploadCard .btn:disabled{opacity:.58;filter:grayscale(.4);cursor:not-allowed}
+.txBack{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.txBack b{display:block;font-size:clamp(20px,1.8vw,28px);line-height:1.15;letter-spacing:-.45px}
+.txBack small,.txFacts small,.txArea p,.txFront span,.txArea section>small,.txFoot,.txGuide p{color:var(--muted);font-size:13px;line-height:1.5}
+.txBack button{border-radius:9px;background:var(--paper);border:1px solid var(--line);width:38px;height:38px;flex-shrink:0}
+.txFront>img{display:block;width:185px;margin:4px auto 25px}
+.txFront h1{text-align:center;font-size:clamp(21px,2vw,30px);margin-bottom:26px}
+.txFront h2{font-size:21px;margin:20px 0 10px}
+.txFront>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:19px}
+.txFront button,.txID,.txRegister,.txPanel{background:var(--paper);border:1px solid var(--line);box-shadow:0 4px 14px #00304212,0 1px 3px #0030420c;border-radius:14px;overflow:hidden}
+.txFront button{display:grid;align-content:start;gap:10px;padding:25px;text-align:left;min-height:175px;color:var(--ink)}
+.txFront button:hover,.txFront button:focus-visible{border-color:var(--teal);box-shadow:0 5px 17px #00877521}
+.txFront button svg,.txID svg{height:38px;width:38px;border-radius:8px;padding:8px;background:var(--light);color:var(--teal);flex-shrink:0}
+.txFront button b{font-size:16px;margin-top:4px}
+.txPanel>h3{font-weight:700;font-size:16px;background:#dfecee;color:#133645;padding:15px 23px}
+.night .txPanel>h3{background:var(--lite);color:var(--ink)}
+.txPanel>div{padding:20px 22px}
+.txPanel p{margin-block:6px 15px}
+.txControls,.txTools{margin:0 0 18px}
+.txControls label{min-width:195px}
+.txTools,.txFoot,.txButtons,.txPrior{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px}
+.txTable{min-width:860px;text-align:center}
+.txTable :is(td,th),.txMatrix :is(td,th){text-align:center;padding:11px 9px;font-size:13px;border:1px solid var(--line)}
+.txTable .num,.txMatrix .num{text-align:right;white-space:nowrap}
+.txTable thead th,.txMatrix thead th{background:var(--lite);color:var(--ink2);font-size:12px}
+.txTable .picked{background:var(--light)}
+.txTable input{accent-color:#008675;vertical-align:middle}
+.txTable td:nth-child(5){max-width:180px;overflow-wrap:anywhere}
+.txTable td .ghost{border-radius:50%;background:var(--lite)}
+.txFoot{margin:15px 0;font-size:13px}
+.txFoot select{width:75px}
+.txPanel .stats{margin-block:16px}
+.txInfo{border:1px solid var(--line);border-radius:9px;background:var(--paper);overflow:hidden}
+.txInfo>summary,.txOther>summary{display:flex;align-items:center;gap:9px;padding:12px 16px;color:var(--teal);font-weight:700;font-size:14px;cursor:pointer}
+.txInfo>summary svg:last-child,.txOther>summary svg{margin-left:auto}
+.txInfo[open]>summary svg:last-child,.txOther[open]>summary svg{transform:rotate(180deg)}
+.txInfo>div{padding:2px 18px 15px;font-size:14px;line-height:1.5}
+.txInfo p+p{margin-top:9px}
+.txSplit{display:grid;grid-template-columns:minmax(235px,26%) minmax(0,1fr);gap:22px;align-items:start}
+.txID,.txRegister{padding:24px}
+.txID h3,.txRegister h3{font-weight:500;font-size:18px}
+.txID>div{display:flex;align-items:center;gap:12px;font-size:13px;margin-top:20px;overflow-wrap:anywhere}
+.txID>div b{display:block;font-size:14px;margin-bottom:3px}
+.txGrid,.txDates{display:grid;gap:14px 18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.txRegister h4{font-size:16px;margin:20px 0 13px}
+.txRegister p{margin-bottom:10px}
+.txGrid input[readonly]{color:var(--muted);background:var(--lite)}
+.txButtons{margin-top:20px}
+.txSteps,.txFacts,#txResult,.txDates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.txSteps>span{display:flex;align-items:center;justify-content:center;gap:8px;border-bottom:3px solid var(--line);padding:9px 5px;font-size:14px;color:var(--muted)}
+.txSteps b{border-radius:50%;background:var(--line);min-width:23px;line-height:23px;text-align:center}
+.txSteps .active,.txSteps .ready{border-color:#00b99d;color:var(--teal);font-weight:700}
+.txSteps .active b,.txSteps .ready b{background:#008772;color:#fff}
+.txFacts{background:var(--paper);border:1px solid var(--line);padding:13px 22px;border-radius:9px}
+.txFacts b,.txFacts small{display:block}
+.txFacts b{font-size:14px}
+.txGuide{padding:13px 16px;border:1px solid var(--line);border-left:4px solid #00ad93;background:var(--lite);border-radius:9px;margin:12px 0}
+.txGuide>div{display:flex;align-items:center;gap:8px}
+.txGuide p{margin:7px 0}
+.txDates,#txResult,.txForm .txButtons,.txPrior,.txPreview{padding:15px 20px}
+.txDates output{font-size:16px;font-weight:700;display:block;padding:10px 6px;color:var(--teal)}
+.txForm .head{font-size:15px;font-weight:700;line-height:1.5}
+.txForm h3,.ddbody .fullform .rfields h3,.txOther summary{background:var(--light);color:var(--teal);font:700 14px/1.45 DM,Arial,sans-serif;text-transform:uppercase;padding:13px 17px}
+.txForm h3,.ddbody .fullform .rfields h3{border-left:4px solid #00b596}
+.fullform .rfields h3{margin:12px 0 5px}
+.txOther summary{background:var(--lite);color:var(--ink2);border-top:1px solid var(--line)}
+.txOther summary small{color:var(--muted);font-weight:400;text-transform:none}
+.txRows,.txForm>.scroll,.txPrior{font-family:Roboto,Arial,sans-serif}
+.txRow{display:grid;grid-template-columns:minmax(0,1fr) 72px clamp(154px,19%,255px);align-items:stretch;border-bottom:1px solid var(--line);font-size:14px;line-height:1.25}
+.txRow>span{padding:10px 16px;align-self:center}
+.txRow b,.txRow output{border-left:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.txRow b{font-weight:500;color:var(--muted)}
+.txRow output{justify-content:flex-end;padding:8px 13px}
+.txRow small{font-size:12px;color:var(--muted);display:inline-block;margin-left:8px}
+.txKey{font-weight:700;background:var(--lite)}
+.txArea input.txMoney,.ddbody .fullform .rfields td.free input:not(.bad){width:100%;border:1px solid #9bdbbc;background:#caf5df;color:#12352f;text-align:right;font:500 14px Roboto,sans-serif;font-variant-numeric:tabular-nums;border-radius:4px;padding:6px 10px;min-width:0;min-height:32px}
+.txArea input.txMoney:focus{background:#eafff6;outline:2px solid #009c87;outline-offset:-1px}
+.txArea .txRow input.txMoney{height:34px;width:calc(100% - 6px);margin:3px;align-self:center}
+.txArea input.txMoney[aria-invalid="true"]{outline:2px solid #da4646;background:#fff0e9}
+.txPrior{font-size:14px;justify-content:flex-start}
+.txPrior input{max-width:170px}
+.txMatrix{min-width:790px}
+.txMatrix td:first-child{width:30%;text-align:left;padding-left:16px}
+.txMatrix td:has(input){padding:4px;width:16%}
+.txMatrix td:last-child{min-width:110px}
+.txForm .txButtons{margin:0;border-top:1px solid var(--line)}
+.txPreview{text-align:center;display:grid;justify-items:center;gap:15px}
+.txPreview>label{max-width:100%;width:470px}
+@media(max-width:1040px){
+ .txSteps>span{font-size:12px}
+ .txSplit{grid-template-columns:minmax(0,1fr)}
+ .txID{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+ .txID>div{margin:0}.txID>small,.txID>h3{display:none}
+}
+@media(max-width:690px){
+ .txArea{gap:11px}
+ .txGrid,.txDates{grid-template-columns:minmax(0,1fr);gap:10px}
+ .txPanel>div,.txID,.txRegister,.txDates,#txResult,.txForm .txButtons,.txPrior{padding:12px}
+ .txSteps{gap:3px}.txSteps>span{flex-direction:column;text-align:center;line-height:1.2}
+ .txFacts{grid-template-columns:1fr 1fr;padding:12px}
+ .txRow{grid-template-columns:minmax(0,1fr) 42px 111px;font-size:12px}
+ .txRow>span,.txRow output{padding:7px}
+ .txRow small{display:block;margin:4px 0 0;font-size:11px}
+ .txArea input.txMoney{padding:4px;font-size:13px}
+ #txResult{grid-template-columns:1fr}
+ .txPanel .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .txForm .head,.txForm h3,.txOther summary{font-size:12px;padding:10px}
+ .txArea .btn{font-size:13px}
+ .txID>div{font-size:12px}
+ .ddlayout:has(.txArea) .ddtitle{font-size:11px;max-height:43px;overflow:hidden}
+}
+
+#txBatch{min-height:150px;resize:vertical}
+.txArea .txMatrix input.txMoney{height:36px}
+.txForm input[type=date]{background-color:#caf5df;color:#12352f;color-scheme:light}
+.txArea .txPrior input.txMoney{width:155px}
