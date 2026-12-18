@@ -49,6 +49,33 @@ class SimulatorPageTest extends SiatTestCase
         $this->assertStringNotContainsString('unsafe-eval', SiatHeaders::CONTENT_POLICY);
     }
 
+    /**
+     * Laravel corre el inicio de sesión y el límite de pedidos antes que los candados propios
+     * de la ruta (prioridad de middleware). Las cabeceras tienen que estar igual en lo que esos
+     * candados responden: el visitante, la sesión vencida y el exceso de pedidos.
+     */
+    public function test_the_answers_the_app_gives_before_the_simulator_also_carry_the_headers(): void
+    {
+        $visitorFile = $this->get('/siat-academico/app.js')->assertRedirect(route('login'));
+        $visitorData = $this->api('GET', 'sesion')->assertUnauthorized();
+
+        $member = $this->student();
+        $this->open($member);
+
+        for ($i = 0; $i < 240; $i++) {
+            $this->api('PUT', 'avance', new \stdClass)->assertUnprocessable();
+        }
+
+        $tooMany = $this->api('PUT', 'avance', new \stdClass)->assertTooManyRequests()->assertJsonStructure(['error']);
+
+        foreach (['visitante, archivo' => $visitorFile, 'visitante, datos' => $visitorData, 'exceso de pedidos' => $tooMany] as $case => $response) {
+            $this->assertSame(SiatHeaders::CONTENT_POLICY, $response->headers->get('Content-Security-Policy'), $case);
+            $this->assertSame('nosniff', $response->headers->get('X-Content-Type-Options'), $case);
+            $this->assertSame('same-origin', $response->headers->get('Cross-Origin-Resource-Policy'), $case);
+            $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'), $case);
+        }
+    }
+
     public function test_saved_text_cannot_break_out_of_the_page(): void
     {
         $member = $this->student();

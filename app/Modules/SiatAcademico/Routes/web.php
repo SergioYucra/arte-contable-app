@@ -12,6 +12,10 @@ use Illuminate\Support\Facades\Route;
 |
 | El orden importa: la página y los datos van antes que la ruta de archivos, que atrapa
 | cualquier nombre suelto.
+|
+| SiatHeaders va primero, antes de 'web': Laravel adelanta el inicio de sesión, el token CSRF
+| y el límite de pedidos por su prioridad de middleware, y así sus respuestas (visitante,
+| sesión vencida, 419, 429) también llevan las cabeceras de seguridad.
 */
 
 // Presentación dentro de la app: abre el simulador o invita a la membresía.
@@ -20,13 +24,13 @@ Route::middleware(['web', 'auth', 'verified'])
     ->name('siat.index');
 
 // El simulador a pantalla completa.
-Route::middleware(['web', SiatHeaders::class, 'auth', 'verified', EnsureSiatAccess::class.':'.EnsureSiatAccess::PAGE])
+Route::middleware([SiatHeaders::class, 'web', 'auth', 'verified', EnsureSiatAccess::class.':'.EnsureSiatAccess::PAGE])
     ->get('/siat-academico/abrir', [SimulatorController::class, 'open'])
     ->name('siat.open');
 
 // Datos que el simulador guarda y pide mientras se usa. El candado va antes de `verified` para
 // que una cuenta que perdió la verificación reciba el 401 que el simulador entiende (ver EnsureSiatAccess).
-Route::middleware(['web', SiatHeaders::class, 'auth', EnsureSiatAccess::class.':'.EnsureSiatAccess::DATA, 'verified'])
+Route::middleware([SiatHeaders::class, 'web', 'auth', EnsureSiatAccess::class.':'.EnsureSiatAccess::DATA, 'verified'])
     ->prefix('siat-academico/api')
     ->name('siat.api.')
     ->group(function () {
@@ -52,7 +56,7 @@ Route::middleware(['web', SiatHeaders::class, 'auth', EnsureSiatAccess::class.':
 // conteo es una escritura en la tabla de caché; con la caché en base de datos se pisaban entre sí
 // y algunos archivos fallaban. Son los mismos archivos para todos y ya exigen sesión y acceso.
 Route::middleware([
-    'web', SiatHeaders::class.':'.EnsureSiatAccess::FILE, 'auth', 'verified',
+    SiatHeaders::class.':'.EnsureSiatAccess::FILE, 'web', 'auth', 'verified',
     EnsureSiatAccess::class.':'.EnsureSiatAccess::FILE,
 ])
     ->get('/siat-academico/{file}', [SimulatorController::class, 'file'])
