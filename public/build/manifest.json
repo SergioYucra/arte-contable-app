@@ -1,4 +1,8 @@
 {
+  "../node_modules/pdfjs-dist/build/pdf.worker.min.mjs": {
+    "file": "assets/pdf.worker.min-yatZIOMy.mjs",
+    "src": "../node_modules/pdfjs-dist/build/pdf.worker.min.mjs"
+  },
   "_BalancePrintSheet-CQtlhyF7.css": {
     "file": "assets/BalancePrintSheet-CQtlhyF7.css",
     "src": "_BalancePrintSheet-CQtlhyF7.css"
@@ -94,12 +98,8 @@
     "file": "assets/vendor-vue-BFQ6euZo.js",
     "name": "vendor-vue"
   },
-  "node_modules/pdfjs-dist/build/pdf.worker.min.mjs": {
-    "file": "assets/pdf.worker.min-yatZIOMy.mjs",
-    "src": "node_modules/pdfjs-dist/build/pdf.worker.min.mjs"
-  },
   "resources/css/app.css": {
-    "file": "assets/app-n9kq0vNv.css",
+    "file": "assets/app-B4WNklMd.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
