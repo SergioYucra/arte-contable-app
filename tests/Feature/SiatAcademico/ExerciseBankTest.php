@@ -3,7 +3,6 @@
 namespace Tests\Feature\SiatAcademico;
 
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Spatie\Activitylog\Models\Activity;
 
 /**
@@ -241,7 +240,7 @@ class ExerciseBankTest extends SiatTestCase
 
         $otherTab = false;
         DB::connection()->beforeExecuting(function (string $query) use (&$otherTab, $saved): void {
-            if (! $otherTab && str_starts_with(strtolower($query), 'delete from "siat_contents"')) {
+            if (! $otherTab && preg_match('/^delete from [`"]?siat_contents\b/i', $query) === 1) {
                 $otherTab = true;
                 DB::table('siat_contents')->where('id', $saved['id'])->update(['version' => 2]);
             }
@@ -258,7 +257,8 @@ class ExerciseBankTest extends SiatTestCase
     public function test_what_is_published_and_its_log_entry_are_saved_together(): void
     {
         $this->open($this->teacher());
-        Schema::drop('activity_log');
+        // Sin borrar la tabla: en MySQL eso cerraría por su cuenta la transacción de la prueba.
+        config()->set('activitylog.table_name', 'bitacora_que_no_existe');
 
         $this->saveExercise($this->exercise(['title' => 'Caso sin bitácora']), shared: true)->assertServerError();
 
