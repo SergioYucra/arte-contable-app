@@ -232,12 +232,15 @@ class SiatStore
             'data' => SiatRules::encode($data),
         ];
 
-        $wasShared = $this->connection()->transaction(function () use ($user, $teacher, $kind, $editing, $id, $version, $quota, $columns): bool {
+        $this->connection()->transaction(function () use ($user, $teacher, $kind, $editing, $id, $version, $quota, $columns, $shared): void {
             $owned = fn (): Builder => $this->table('siat_contents')->where('kind', $kind)->where('user_id', $user->id);
+            $wasShared = false;
 
             if (! $editing) {
+                // Con MySQL, el conteo bloquea las filas de esta persona hasta terminar: dos altas
+                // simultáneas no pueden pasar juntas el cupo. (SQLite ya escribe de a una.)
                 SiatRules::require(
-                    $owned()->count() < $quota,
+                    $owned()->lockForUpdate()->count() < $quota,
                     'Alcanzaste el límite de '.$quota.' registros. Edita uno existente para continuar.',
                     409,
                 );
@@ -247,38 +250,38 @@ class SiatStore
                     'user_id' => $user->id,
                     'version' => 1,
                 ]);
+            } else {
+                $row = $owned()->where('id', $id)->first(['version', 'shared']);
 
-                return false;
+                if ($row === null || (! $teacher && $row->shared)) {
+                    throw SiatRejection::missing();
+                }
+
+                if ((int) $row->version !== $version) {
+                    throw SiatRejection::conflict();
+                }
+
+                $changed = $owned()->where('id', $id)->where('version', $version)
+                    ->update($columns + ['version' => $version + 1]);
+
+                if ($changed === 0) {
+                    throw SiatRejection::conflict();
+                }
+
+                $wasShared = (bool) $row->shared;
             }
 
-            $row = $owned()->where('id', $id)->first(['version', 'shared']);
-
-            if ($row === null || (! $teacher && $row->shared)) {
-                throw SiatRejection::missing();
+            // Lo que ven todos los estudiantes queda en la bitácora: publicar, cambiar o retirar.
+            // Dentro de la transacción: si no se puede anotar, el cambio tampoco queda, y el
+            // simulador puede reintentar con la misma versión.
+            if ($shared || $wasShared) {
+                $this->log($user, $kind, $id, $columns['title'], match (true) {
+                    ! $shared => 'retirado',
+                    $wasShared => 'actualizado',
+                    default => 'publicado',
+                });
             }
-
-            if ((int) $row->version !== $version) {
-                throw SiatRejection::conflict();
-            }
-
-            $changed = $owned()->where('id', $id)->where('version', $version)
-                ->update($columns + ['version' => $version + 1]);
-
-            if ($changed === 0) {
-                throw SiatRejection::conflict();
-            }
-
-            return (bool) $row->shared;
         });
-
-        // Lo que ven todos los estudiantes queda en la bitácora: publicar, cambiar o retirar.
-        if ($shared || $wasShared) {
-            $this->log($user, $kind, $id, $columns['title'], match (true) {
-                ! $shared => 'retirado',
-                $wasShared => 'actualizado',
-                default => 'publicado',
-            });
-        }
 
         return [
             'id' => $id,
@@ -300,7 +303,7 @@ class SiatStore
         SiatRules::require(SiatRules::isValidId($id));
         $version = SiatRules::integer($version, 1);
 
-        $deleted = $this->connection()->transaction(function () use ($user, $teacher, $id, $version): stdClass {
+        $this->connection()->transaction(function () use ($user, $teacher, $id, $version): void {
             $owned = fn (): Builder => $this->table('siat_contents')
                 ->where('kind', self::EXERCISE)
                 ->where('user_id', $user->id)
@@ -316,14 +319,15 @@ class SiatStore
                 throw SiatRejection::conflict();
             }
 
-            $owned()->where('version', $version)->delete();
+            // Otra pestaña pudo guardar entre la lectura y el borrado: entonces no se borró nada.
+            if ($owned()->where('version', $version)->delete() === 0) {
+                throw SiatRejection::conflict();
+            }
 
-            return $row;
+            if ($row->shared) {
+                $this->log($user, self::EXERCISE, $id, (string) $row->title, 'borrado');
+            }
         });
-
-        if ($deleted->shared) {
-            $this->log($user, self::EXERCISE, $id, (string) $deleted->title, 'borrado');
-        }
 
         return ['ok' => true];
     }

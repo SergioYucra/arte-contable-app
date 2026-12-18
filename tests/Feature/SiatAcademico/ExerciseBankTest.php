@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\SiatAcademico;
 
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Spatie\Activitylog\Models\Activity;
 
 /**
@@ -225,5 +227,41 @@ class ExerciseBankTest extends SiatTestCase
             "SIAT Académico: ejercicio 'Caso corregido' retirado",
         ], $log->pluck('description')->all());
         $this->assertTrue($log->every(fn (Activity $entry): bool => (int) $entry->causer_id === $teacher->id));
+    }
+
+    /**
+     * Otra pestaña guarda justo entre la lectura y el borrado: no se borra nada, así que la
+     * respuesta tiene que ser el 409 de siempre y la bitácora no puede decir "borrado".
+     */
+    public function test_a_delete_that_loses_against_another_tab_is_a_conflict(): void
+    {
+        $this->open($this->teacher());
+        $saved = $this->saveExercise($this->exercise(['title' => 'Caso publicado']), shared: true)->assertOk()->json();
+        $logged = Activity::where('log_name', 'siat')->count();
+
+        $otherTab = false;
+        DB::connection()->beforeExecuting(function (string $query) use (&$otherTab, $saved): void {
+            if (! $otherTab && str_starts_with(strtolower($query), 'delete from "siat_contents"')) {
+                $otherTab = true;
+                DB::table('siat_contents')->where('id', $saved['id'])->update(['version' => 2]);
+            }
+        });
+
+        $this->api('DELETE', 'ejercicios/'.$saved['id'], ['version' => 1])->assertStatus(409);
+
+        $this->assertTrue($otherTab);
+        $this->assertDatabaseHas('siat_contents', ['id' => $saved['id'], 'shared' => true]);
+        $this->assertSame($logged, Activity::where('log_name', 'siat')->count(), 'No se anota un borrado que no pasó.');
+    }
+
+    /** Si la bitácora no se puede escribir, el cambio tampoco queda: así reintentar funciona. */
+    public function test_what_is_published_and_its_log_entry_are_saved_together(): void
+    {
+        $this->open($this->teacher());
+        Schema::drop('activity_log');
+
+        $this->saveExercise($this->exercise(['title' => 'Caso sin bitácora']), shared: true)->assertServerError();
+
+        $this->assertDatabaseCount('siat_contents', 0);
     }
 }
