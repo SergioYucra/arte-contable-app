@@ -6,6 +6,7 @@ use App\Modules\SiatAcademico\Exceptions\SiatRejection;
 use App\Modules\SiatAcademico\Services\SiatAccess;
 use App\Modules\SiatAcademico\Services\SiatScreens;
 use Closure;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -16,8 +17,12 @@ use Symfony\Component\HttpFoundation\Response;
  *
  *   pagina  : sin acceso, vuelve a la página de presentación.
  *   archivo : sin acceso, 403.
- *   datos   : sin acceso o con la marca de la vista equivocada, 401. Con ese estado el
- *             simulador muestra su pantalla de "vuelve a entrar".
+ *   datos   : sin acceso, sin el correo verificado o con la marca de la vista equivocada, 401.
+ *             Con ese estado el simulador muestra su pantalla de "vuelve a entrar".
+ *
+ * En los datos este candado va antes de `verified`: quien cambia su correo en el perfil con el
+ * simulador abierto pierde la verificación, y el 403 de `verified` el simulador lo mostraba
+ * como "Revisa la conexión". Con 401 se detiene y ofrece volver a la app, que le pide verificar.
  */
 class EnsureSiatAccess
 {
@@ -37,7 +42,9 @@ class EnsureSiatAccess
         $allowed = $user !== null && $this->access->canEnter($user);
 
         if ($kind === self::DATA) {
-            if (! $allowed || ! $this->screens->matchesView($request, $user)) {
+            $verified = ! $user instanceof MustVerifyEmail || $user->hasVerifiedEmail();
+
+            if (! $allowed || ! $verified || ! $this->screens->matchesView($request, $user)) {
                 throw SiatRejection::sessionClosed();
             }
 

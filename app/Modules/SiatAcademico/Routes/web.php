@@ -24,8 +24,9 @@ Route::middleware(['web', SiatHeaders::class, 'auth', 'verified', EnsureSiatAcce
     ->get('/siat-academico/abrir', [SimulatorController::class, 'open'])
     ->name('siat.open');
 
-// Datos que el simulador guarda y pide mientras se usa.
-Route::middleware(['web', SiatHeaders::class, 'auth', 'verified', EnsureSiatAccess::class.':'.EnsureSiatAccess::DATA])
+// Datos que el simulador guarda y pide mientras se usa. El candado va antes de `verified` para
+// que una cuenta que perdió la verificación reciba el 401 que el simulador entiende (ver EnsureSiatAccess).
+Route::middleware(['web', SiatHeaders::class, 'auth', EnsureSiatAccess::class.':'.EnsureSiatAccess::DATA, 'verified'])
     ->prefix('siat-academico/api')
     ->name('siat.api.')
     ->group(function () {
