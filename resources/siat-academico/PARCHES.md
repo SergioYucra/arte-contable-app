@@ -28,6 +28,38 @@ Es el archivo que habla con el servidor. Tres cambios, marcados en el código co
 Los tres usan un valor por defecto cuando el dato no viene, así que las pruebas de cálculo de
 Max siguen pasando sin cambios.
 
+## Ajustes de diseño de la app (no cambian ningún archivo de Max)
+
+`ajustes/ajustes-app.css` es una hoja de estilos de la app. `SiatScreens` la agrega al final del
+`<head>` cuando arma la página, después de las hojas de Max, y la entrega como un archivo más
+del simulador. Está fuera de `app/` y `public/`, así que la comparación con `SHA256SUMS.txt` no
+cambia.
+
+Nació de la revisión de diseño del 18/12/2026: se recorrieron todas las pantallas y ventanas en
+1440, 1024, 768 y 360 px de ancho, midiendo la distancia entre botones y lo que se salía de la
+pantalla. Solo cambia separaciones y anchos:
+
+| Dónde | Qué pasaba | Ajuste |
+| --- | --- | --- |
+| Guía de práctica, tarjeta "IUE anual · Formulario 500" | "Gestión 2025" y "Gestión 2026" uno encima del otro, sin espacio | Lado a lado, a 10 px |
+| Pie de todas las ventanas | Botones a 10 px (4 px en Facturación, 7 px en el celular) | 16 px; 12 px en el celular |
+| Facturación: filas de botones | Registrar, Actualizar, Dar Baja, Salir; Buscar y Limpiar; Generar Reporte, a 3 px | 12 px |
+| Facturación: botones debajo de las casillas | "Adicionar" en la factura; "Buscar" y "Limpiar" en Facturas emitidas, a 5 px | 12 px |
+| Facturación, Gestión de Productos | El buscador a 5 px de "Añadir Producto" | 14 px |
+| Facturación, Gestión Masiva de Productos | "Adjuntar archivo" a 5 px de la fila de botones | 14 px |
+| Compras y Ventas, carga masiva | Importar, Procesar y Cancelar a 4 px | 12 px |
+| Banco de ejercicios y buzón del docente | Abrir, Editar, Duplicar y Publicar a 7 px | 10 px |
+| RC-IVA, pantallas de referencia, en el celular | La lista de opciones se salía por la derecha | Se ajusta al ancho |
+| Compras y Ventas en el celular | Botones apilados a 7 px, también entre la última lista del filtro y "Buscar" o "Verificar" | 10 a 11 px |
+| Guía de práctica en el celular | Los cinco contribuyentes a 5 px | 8 px |
+
+Se dejaron como estaban, a propósito: las pestañas y los números de página, que van juntos como
+en el SIAT; los renglones de los menús laterales; y las tablas anchas, que en el celular se
+desplazan de lado dentro de su recuadro.
+
+Cuando Max mande una versión nueva, conviene pasarle esta hoja para que la incorpore. Si lo hace,
+se borran las reglas que ya traiga.
+
 ## Cómo comprobar que nadie cambió nada más
 
 ```

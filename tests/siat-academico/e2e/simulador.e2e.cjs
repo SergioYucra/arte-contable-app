@@ -218,6 +218,46 @@ test('seguridad en el navegador: token, marca de la vista, dos pestañas, salir 
   await a.ctx.close();
 });
 
+// Revisión de diseño del 18/12/2026 (resources/siat-academico/PARCHES.md): botones que quedaban pegados.
+test('botones separados y nada fuera de la pantalla, en computadora y en celular', LARGO, async () => {
+  for (const [ancho, alto, movil] of [[1440, 900, false], [390, 844, true]]) {
+    const s = await entrar('beto', {viewport: {width: ancho, height: alto}, isMobile: movil, hasTouch: movil});
+    await abrir(s);
+    // Menor espacio libre entre dos de los elementos (en px). Negativo si se montan.
+    const separacion = selector => s.page.evaluate(q => {
+      const r = [...document.querySelectorAll(q)].map(e => e.getBoundingClientRect()).filter(b => b.width > 0);
+      let menor = Infinity;
+      for (let i = 0; i < r.length; i++) {
+        for (let j = i + 1; j < r.length; j++) {
+          const [a, b] = [r[i], r[j]];
+          menor = Math.min(menor, Math.max(b.left - a.right, a.left - b.right, b.top - a.bottom, a.top - b.bottom));
+        }
+      }
+      return menor;
+    }, selector);
+
+    await s.page.evaluate(() => guide());
+    await espera(500);
+    const gestiones = await separacion('#modal .txGuide > .btn');
+    assert.ok(gestiones >= 8, `${ancho} px: "Gestión 2025" y "Gestión 2026" a ${gestiones} px.`);
+    const pieGuia = await separacion('#modal .modfoot .btn');
+    assert.ok(pieGuia >= 10, `${ancho} px: botones del pie de la guía a ${pieGuia} px.`);
+
+    await s.page.evaluate(() => nonRecurring());
+    await espera(400);
+    const pie = await separacion('#modal .modfoot .btn');
+    assert.ok(pie >= 10, `${ancho} px: "Recordar más tarde" y "Continuar" a ${pie} px.`);
+    await cerrarModal(s.page);
+
+    await ir(s.page, 'anticipo');
+    const sobra = await s.page.evaluate(() => { const p = document.querySelector('.txPreview'); return p ? p.scrollWidth - p.clientWidth : -1; });
+    assert.ok(sobra >= 0 && sobra <= 1, `${ancho} px: la pantalla de pagos anticipados se sale ${sobra} px por la derecha.`);
+
+    sinErrores(s);
+    await s.ctx.close();
+  }
+});
+
 test('en el celular', LARGO, async () => {
   const m = await entrar('beto', {viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, deviceScaleFactor: 2});
   await m.page.goto(BASE + '/siat-academico');

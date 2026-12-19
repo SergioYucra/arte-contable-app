@@ -9,7 +9,7 @@ trae Node y con un `playwright-core` que ya esté instalado en la máquina.
 
 ## Qué prueban
 
-Son dos archivos. `simulador.e2e.cjs` (6 pruebas):
+Son dos archivos. `simulador.e2e.cjs` (7 pruebas):
 
 1. Quien no tiene membresía ve la invitación y no puede abrir la página, los archivos ni los datos.
 2. El circuito del mes: facturar, confirmar compras, consolidar, presentar los formularios 200 y
@@ -20,7 +20,10 @@ Son dos archivos. `simulador.e2e.cjs` (6 pruebas):
 5. Seguridad en el navegador: guardado sin token CSRF (419) y sin la marca de la vista (401), dos
    pestañas que no se pisan, "Salir" del simulador sin cerrar la app, y la sesión cerrada en otra
    pestaña que detiene el simulador.
-6. En el celular: la presentación no se sale del ancho y el simulador abre.
+6. Diseño, en computadora (1440 px) y en celular (390 px): "Gestión 2025" y "Gestión 2026" de la
+   guía y los botones del pie de las ventanas no quedan pegados, y la pantalla de pagos anticipados
+   no se sale por la derecha (ajustes de `resources/siat-academico/PARCHES.md`).
+7. En el celular: la presentación no se sale del ancho y el simulador abre.
 
 `funciones-extra.e2e.cjs` (7 pruebas): las funciones 51 a 57 de `docs/siat-academico/FUNCIONES.md`,
 que aparecieron al comparar con el paquete original de Max. Mi Situación Tributaria, día de

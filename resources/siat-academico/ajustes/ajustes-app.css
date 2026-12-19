@@ -1,0 +1,104 @@
+/*
+ * Ajustes de diseño de la app sobre las pantallas del SIAT Académico.
+ *
+ * Las pantallas son las que entregó Max y no se tocan. Esta hoja se carga después de las
+ * suyas (la agrega SiatScreens al armar la página) y solo cambia separaciones y anchos que
+ * dejaban botones pegados o cosas fuera de la pantalla. Cada regla dice dónde se ve.
+ * Revisión de diseño del 18/12/2026 en 1440, 1024, 768 y 360 px de ancho (PARCHES.md).
+ *
+ * Solo en pantalla: la impresión de constancias y formularios queda como la hizo Max.
+ */
+
+@media screen {
+	/* Guía de práctica, tarjeta "IUE anual · Formulario 500": "Gestión 2025" y "Gestión 2026"
+	   quedaban uno encima del otro sin espacio. Van lado a lado, separados. */
+	.txGuide > .btn {
+		display: inline-flex;
+		vertical-align: middle;
+		margin: 5px 10px 5px 0;
+	}
+
+	/* Pie de todas las ventanas (por ejemplo "Recordar más tarde" y "Continuar" en Formularios
+	   no recurrentes, "Cancelar" y "Guardar" en Día de práctica, los de Facturación). Max
+	   usaba 10 px, y 4 px en las ventanas de Facturación. */
+	#modal .modfoot {
+		gap: 12px 16px;
+	}
+
+	#modal .modfoot #guideBank {
+		gap: 12px;
+	}
+
+	/* Facturación: filas de botones (Registrar, Actualizar, Dar Baja, Salir; Buscar y Limpiar;
+	   Limpiar o Actualizar y Generar Reporte; Descargar plantilla y códigos). Estaban a 3 px. */
+	.fcActions {
+		gap: 10px 12px;
+	}
+
+	.billing .fcActions.fcLeft {
+		gap: 10px 14px;
+	}
+
+	/* Facturación: los botones quedaban a 5 px de la última casilla de arriba ("Adicionar" en la
+	   factura, "Buscar" y "Limpiar" en Facturas emitidas). */
+	.fcGrid + .fcActions {
+		margin-top: 12px;
+	}
+
+	/* Facturación, Gestión de Productos: el buscador quedaba a 5 px de "Añadir Producto". */
+	.fcActions + .fcSearch {
+		margin-top: 14px;
+	}
+
+	/* Facturación, Gestión Masiva de Productos: "Adjuntar archivo" quedaba a 5 px de la fila
+	   Registrar, Actualizar, Dar Baja y Salir. */
+	.billing .btn + .fcActions {
+		margin-top: 14px;
+	}
+
+	/* Registro de Compras y Ventas, carga masiva: "Importar Archivo(s)", "Procesar" y "Cancelar"
+	   estaban a 4 px. */
+	.uploadCard .lrow {
+		gap: 10px 12px;
+	}
+
+	/* Banco de ejercicios y buzón del docente: los botones de cada fila (Abrir, Editar,
+	   Duplicar, Publicar) estaban a 7 px. */
+	.bkRow .row {
+		gap: 10px;
+	}
+
+	/* RC-IVA, pantallas de referencia (pagos anticipados, retenciones, enajenación de bienes):
+	   en el celular la lista de opciones se salía por la derecha. */
+	.txPreview {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media screen and (max-width: 740px) {
+	/* Registro de Compras y Ventas en el celular: botones apilados (Buscar y Limpiar,
+	   Descargar CSV y Xlsx, Descargar y Confirmar) a 7 px. */
+	.legacy .lrow {
+		gap: 10px 12px;
+	}
+
+	/* Mismas pantallas: en los filtros, "Buscar", "Limpiar", "Verificar" y "Descargar Plantilla"
+	   quedaban a 7 px de la lista de arriba y entre sí. */
+	.legacy .lgrid > .btn {
+		margin-top: 4px;
+	}
+}
+
+@media screen and (max-width: 690px) {
+	/* Guía de práctica en el celular: los cinco contribuyentes estaban a 5 px. */
+	.gdLayout aside {
+		gap: 8px;
+	}
+}
+
+@media screen and (max-width: 620px) {
+	/* En el celular los botones del pie se apilan: 12 px entre uno y otro (Max: 7 px). */
+	#modal .modfoot {
+		gap: 12px;
+	}
+}

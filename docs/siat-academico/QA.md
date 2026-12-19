@@ -115,6 +115,28 @@ guardar. Pulsa para reintentar." y no se pierde nada.
   - La segunda vez 41 de los 46 archivos no se bajan de nuevo.
   - El ETag cuesta poco: 0,37 s en total para los 51 archivos.
 
+## Diseño de las pantallas del simulador: botones pegados y celular
+
+En el manual de uso aparecieron "Gestión 2025" y "Gestión 2026" pegados, y "Recordar más tarde" y
+"Continuar" muy juntos. Se buscaron casos parecidos en todo el simulador.
+
+- **Cómo:** un recorrido automático abrió cada pantalla, cada botón de la pantalla y cada botón de
+  cada ventana. En cada estado midió la distancia entre botones vecinos, lo que se sale de la
+  pantalla y los textos cortados. Corrió en 1440, 1024, 768 y 360 px, con dos contribuyentes
+  (Perrito Contador e Irlanda Apaza) y con la cuenta del docente: unos 1.270 estados.
+- **Qué se encontró:** 57 pares de botones a 0–7 px, en unas 25 pantallas y ventanas. Los más
+  juntos, en Facturación, a 3 px. Además, las tres pantallas de referencia de RC-IVA se salían por
+  la derecha en el celular. Ninguna pantalla entera se corre de lado.
+- **Cómo quedó:** una hoja de estilos de la app, `resources/siat-academico/ajustes/ajustes-app.css`,
+  que se carga después de las de Max. Sus archivos no cambian. El detalle está en
+  `resources/siat-academico/PARCHES.md`.
+- **Comprobado:** se repitió el recorrido con los arreglos y no quedó ningún caso a menos de 8 px.
+  Lo que sigue apareciendo es normal: números de página y pestañas, que van juntos como en el SIAT;
+  el buscador con su botón pegado; renglones de tablas; y menús que se abren encima de la pantalla.
+- **Pruebas:** 3 en PHPUnit (la hoja se carga después de las de Max, se entrega como estilo y no
+  trae código) y una e2e que mide la guía, el pie de las ventanas y la pantalla de pagos
+  anticipados en 1440 y 390 px. Sin los arreglos, la e2e falla: "Gestión 2025 y Gestión 2026 a 0 px".
+
 ## Lo que queda anotado, sin arreglar
 
 - **"Salir" con un pedido en curso:** si una revisión de la cuenta termina justo después de "Salir",

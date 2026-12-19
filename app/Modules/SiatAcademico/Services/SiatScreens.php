@@ -29,6 +29,13 @@ class SiatScreens
     /** Carpetas de donde salen los archivos, igual que el original (servidor/http.mjs:13). */
     private const FOLDERS = ['', 'fonts/', 'recursos/'];
 
+    /**
+     * Hoja de estilos propia de la app con los arreglos de diseño (botones pegados y otros,
+     * anotados en PARCHES.md). No es parte de la entrega de Max: vive en `ajustes/`, fuera de
+     * `app/` y `public/`, y se carga después de sus hojas para que gane.
+     */
+    public const ADJUSTMENTS = 'ajustes-app.css';
+
     /** @var array<string, array{path: string, type: string}>|null */
     private ?array $files = null;
 
@@ -63,6 +70,12 @@ class SiatScreens
                     $files[$folder.$name] = ['path' => $dir.$name, 'type' => $type];
                 }
             }
+        }
+
+        $adjustments = self::root().'/ajustes/'.self::ADJUSTMENTS;
+
+        if (is_file($adjustments)) {
+            $files[self::ADJUSTMENTS] = ['path' => $adjustments, 'type' => self::TYPES['css']];
         }
 
         return $this->files = $files;
@@ -120,9 +133,18 @@ class SiatScreens
     {
         $template = file_get_contents(self::root().'/app/lab.html');
 
-        if ($template === false || ! str_contains($template, '<!--ESTADO-->')) {
+        if ($template === false || ! str_contains($template, '<!--ESTADO-->') || ! str_contains($template, '</head>')) {
             throw new RuntimeException('Falta la página del simulador SIAT Académico (resources/siat-academico/app/lab.html).');
         }
+
+        // Los arreglos de diseño de la app van al final del <head>, después de las hojas de Max.
+        // Se agregan a la plantilla antes de poner el estado, que es texto de los estudiantes.
+        $template = (string) preg_replace(
+            '#</head>#',
+            '<link rel="stylesheet" href="./'.self::ADJUSTMENTS.'">'."\n".'</head>',
+            $template,
+            1,
+        );
 
         $progress = $this->store->readProgress($user);
         $base = rtrim((string) parse_url(route('siat.index'), PHP_URL_PATH), '/');

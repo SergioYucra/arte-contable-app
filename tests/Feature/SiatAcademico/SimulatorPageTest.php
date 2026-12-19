@@ -204,6 +204,42 @@ class SimulatorPageTest extends SiatTestCase
         }
     }
 
+    public function test_the_design_adjustments_of_the_app_load_after_the_stylesheets_of_max(): void
+    {
+        $html = $this->actingAs($this->student())->get('/siat-academico/abrir')->assertOk()->getContent();
+
+        $link = '<link rel="stylesheet" href="./'.SiatScreens::ADJUSTMENTS.'">';
+        $this->assertSame(1, substr_count($html, $link));
+        $this->assertGreaterThan(strrpos($html, 'href="./tributos.css"'), strpos($html, $link));
+        $this->assertLessThan(strpos($html, '</head>'), strpos($html, $link));
+    }
+
+    public function test_the_design_adjustments_are_served_as_a_stylesheet_from_outside_the_delivery_of_max(): void
+    {
+        $this->actingAs($this->student());
+
+        $response = $this->get('/siat-academico/'.SiatScreens::ADJUSTMENTS)->assertOk();
+        $this->assertSame('text/css; charset=utf-8', $response->headers->get('Content-Type'));
+        $this->assertSame(SiatHeaders::CONTENT_POLICY, $response->headers->get('Content-Security-Policy'));
+        $this->assertSame(
+            realpath(SiatScreens::root().'/ajustes/'.SiatScreens::ADJUSTMENTS),
+            realpath($response->baseResponse->getFile()->getPathname()),
+        );
+
+        // Solo esa hoja: el resto de la carpeta de ajustes no se entrega.
+        $this->get('/siat-academico/ajustes/'.SiatScreens::ADJUSTMENTS)->assertNotFound();
+        $this->get('/siat-academico/LEEME.md')->assertNotFound();
+    }
+
+    public function test_the_design_adjustments_are_only_styles_for_the_screen(): void
+    {
+        $css = (string) file_get_contents(SiatScreens::root().'/ajustes/'.SiatScreens::ADJUSTMENTS);
+
+        // Sin pedidos a otros sitios ni código: solo reglas de diseño.
+        $this->assertDoesNotMatchRegularExpression('/@import|url\s*\(|expression\s*\(|javascript:/i', $css);
+        $this->assertStringContainsString('@media screen', $css);
+    }
+
     public function test_the_screens_are_the_ones_max_delivered_plus_the_noted_patch(): void
     {
         $this->assertSame([], app(SiatIntegrity::class)->problems());
