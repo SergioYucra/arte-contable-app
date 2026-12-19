@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08273e">
+<meta name="description" content="Simulador educativo independiente. Practica compras, ventas, IVA, IT, IUE y RC-IVA con cinco contribuyentes de práctica en Bolivia.">
+<title>SIAT Académico · Oficina Virtual Tributaria</title>
+<link rel="icon" href="./marca.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/ttf" href="./fonts/DMSans_700Bold.ttf" crossorigin>
+<link rel="stylesheet" href="./app.css">
+<link rel="stylesheet" href="./interfaz.css">
+<link rel="stylesheet" href="./cuenta.css">
+<script type="application/json" id="estado-inicial"><!--ESTADO--></script>
+<script defer src="./cuenta.js"></script>
+<script defer src="./icons.js"></script>
+<script defer src="./motor.js"></script>
+<script defer src="./xlsx.js"></script>
+<link rel="stylesheet" href="./rnc.css">
+<script defer src="./casos.js"></script>
+<script defer src="./rnc.js"></script>
+<script defer src="./banco.js"></script>
+<script defer src="./guia.js"></script>
+<link rel="stylesheet" href="./buzon.css">
+<script defer src="./buzon-casos.js"></script>
+<script defer src="./buzon-pdf.js"></script>
+<script defer src="./buzon.js"></script>
+<script defer src="./buzon-docente.js"></script>
+<link rel="stylesheet" href="./facturacion.css">
+<script defer src="./factura-pdf.js"></script>
+<script defer src="./facturacion.js"></script>
+<link rel="stylesheet" href="./tributos.css">
+<script defer src="./tributos.js"></script>
+<script defer src="./tributos-pdf.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="modal" aria-labelledby="modtitle"></dialog>
+<button type="button" id="estado-guardado" role="status" hidden></button>
+<dialog id="verifica-cuenta" aria-labelledby="titulo-verificacion">
+<h2 id="titulo-verificacion">Verificando tu cuenta…</h2>
+<button type="button" class="btn" id="verifica-reintento" hidden>Volver a intentar</button>
+</dialog>
+<div id="live" aria-live="polite"></div>
+<noscript>Activa JavaScript para practicar en SIAT Académico.</noscript>
+</body></html>

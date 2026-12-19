@@ -1,0 +1,178 @@
+/* Portal web en línea */
+.legacy.billing,.fcModal{--legacy:#0065a4;--navy:#0065a4;--side:#cfd4dc;--bg:#e9eef3}
+.billing .ancienthead{background:#0363a4}
+.billing .legacylogo{background:#04578d}
+.billing .lnav>div{background:#c7ccd6;font-weight:700;color:#273139}
+.billing .lnav .expanded>div{background:#e8eef3}
+.billing .lnav button{padding-inline:13px 7px;gap:6px;color:#17364f}
+.billing .lnav .expanded>button{box-shadow:none;background:#c3c9d2;color:#171d22}
+.billing .lnav .expanded>div button{padding-block:7px;font-size:13px}
+.billing .lnav .here{color:#171d22}
+.billing .workarea h1{padding-top:9px}
+.billing .legacybody{border:0;background:none;padding:0}
+.billing .lbox{border-top:2px solid #2275b6;margin-bottom:2px;box-shadow:0 1px 2px #0002}
+.billing .lhead{padding:11px 14px;min-height:52px}
+.billing .lhead h2{font-size:21px;letter-spacing:-.15px}
+.billing .lcontent{padding:14px 13px 13px;color:#414448;font-size:13px}
+.billing .lcontent p{margin:0 0 16px;font-size:14px}
+.billing .lcontent>.lbox,.billing #fcBuyer>.lbox{margin:4px -4px 0}
+.billing .legacybody:has(.fcTitle){background:white;border:1px solid #d7dde3;padding:8px 9px}
+.fcTitle{padding:5px 0 21px 3px;font-size:21px;font-weight:500}
+.fcStart .link{padding:14px 10px;font-size:14px;color:var(--legacy)}
+.fcDay{white-space:nowrap;font-size:13px;padding:6px}
+.fcDay:hover{text-decoration:underline}
+.fcTax{padding:7px 9px}
+.fcCont{margin:8px 6px;display:flex;align-items:center;gap:6px;color:#636b73;font-size:12.5px}
+.fcGrid,.fcLookup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 22px;align-items:center}
+.fcGrid>*{min-width:0}
+.fcGrid.fcOne,.fcGrid.fcFullRow,.fcGrid.fcProductForm{grid-template-columns:minmax(0,1fr)}
+.fcGrid.fcThree{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 19px}
+.fcGrid.fcThree .control{grid-template-columns:30% minmax(0,1fr)}
+.fcGrid .fcFull{grid-column:1/-1}
+.fcGrid.fcThree .control.fcFull{grid-template-columns:10% minmax(0,1fr)}
+.fcDatum{display:grid;grid-template-columns:1fr 1fr;align-items:baseline;gap:12px;min-height:21px;color:#454a50;font:13px/1.45 Roboto,Arial,sans-serif}
+.fcDatum span{font-weight:400;color:#63676b;overflow-wrap:anywhere}
+.fcGrid :is(input,select,textarea,span),.fcLookup :is(select,input){min-width:0;max-width:100%}
+.fcGrid textarea{width:100%;border:1px solid #c7ccd1;border-radius:3px;resize:vertical;padding:5px 8px;font:400 13px/1.4 Roboto,sans-serif;color:#30373e}
+.fcGrid small{font:400 12px/1.5 Roboto,sans-serif;color:#656b72}
+.billing .fcFullRow .control,.fcFullRow .fcDatum{grid-template-columns:calc(25% - 5px) minmax(0,1fr)}
+.fcGrid.fcBuyer{margin-top:6px}
+.fcRadios{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px;padding:2px 0}
+.fcRadios label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.billing .fcRadios input{margin:0;min-width:16px;width:16px;height:16px;accent-color:var(--legacy)}
+#fcClientBtn{grid-column:3}
+.fcGrid.fcBuyer{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 20px}
+.fcBuyer :is(.control,.fcDatum){grid-column:span 2}
+.fcBuyer .btn{width:100%;min-height:26px;padding-block:3px}
+.fcEntry{align-items:start}
+.billing .fcEntry .control,.fcEntry .fcDatum{grid-template-columns:28% minmax(0,1fr);align-items:start;line-height:1.75}
+.fcEntry input,.fcPay input{text-align:right}
+.fcEntry span{display:block}
+.fcPay{width:315px;max-width:100%;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;text-align:right;gap:8px 14px;margin:20px 20px 2px auto;font:700 13px/1.6 Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.billing .fcPay .control{display:contents}
+.billing .fcPay .btn.soft{min-height:27px;background:#f5f5f5;color:#3b4245}
+.fcActions{display:flex;align-items:center;justify-content:flex-end;gap:3px;flex-wrap:wrap;margin:5px 0}
+.fcActions .btn{min-width:128px;padding-inline:16px}
+.fcActions .btn svg{width:15px}
+.fcActions.fcEnd{border-top:1px solid #e7e7e7;margin:16px -5px -6px;padding:13px 5px 2px}
+.fcActions.fcLeft{justify-content:flex-start;margin-bottom:34px;gap:14px}
+.fcActions.fcCenter{justify-content:center;margin:19px 0 0}
+.fcActions.fcFinish .btn,.fcEntry+.fcActions .btn{width:19%;min-width:125px}
+.fcActions.fcVertical{display:grid;grid-template-columns:100%}
+.fcLookup{grid-template-columns:1.35fr 1fr .72fr 1.05fr;gap:18px}
+.fcLookup .control{grid-template-columns:33% minmax(0,1fr)}
+.fcLookup .control:nth-child(3){grid-template-columns:55% minmax(0,1fr)}
+.fcLookup .fcActions{display:grid;grid-template-columns:1fr 1fr}
+.fcLookup .btn{min-width:0;padding-inline:6px}
+.fcLookup+hr{border:0;border-top:1px solid #c6cbd1;margin:14px 0 20px}
+#fcContact .fcActions{margin:22px 0 2px}
+.billing input:disabled,.fcModal input:disabled{background:#f4f5f6;color:#737980}
+.billing input[aria-invalid=true],.billing select[aria-invalid=true]{border-color:#bd3e38}
+.fcInfo{display:flex;align-items:center;gap:8px;padding:10px 12px;margin:5px 0 12px;border-left:3px solid #167abb;background:#ebf5fc;color:#174265;font:13px/1.5 Roboto,sans-serif}
+.fcInfo .link{display:inline-flex;font-size:inherit;color:#005e99;gap:5px;vertical-align:middle}
+.fcInfo .ic{width:16px}
+.fcSuccess{display:flex;align-items:center;gap:8px;color:#00784b;margin-right:auto;font-size:14px}
+.fcSuccess:before{content:'✓';font-weight:bold}
+.fcError.toast{background:#af4f05}
+body:has(.billing) #live{right:14px;top:62px;left:auto;bottom:auto;transform:none;width:min(345px,90vw)}
+body:has(.billing) .toast{font:14px/1.5 Roboto,sans-serif;border-radius:4px}
+body:has(.billing) .toast:not(.fcError){background:#008c54}
+body:has(.billing) .toast .ic{color:white}
+.fcSearch{display:flex;align-items:center;justify-content:flex-end;margin:4px 0 17px;font-weight:bold;font-size:13px}
+.fcSearch label{margin-right:13px}
+.fcSearch input[type=search]:not([type=checkbox]){width:165px;height:30px}
+.fcSearch .btn{min-height:30px;width:49px}
+.fcSmall,.fcReports .btn:disabled{display:inline-flex;align-items:center;padding:6px;color:var(--navy);background:#f0f2f2;border:1px solid #ced2d4;border-radius:3px}
+.fcSmall:hover{background:#dde9f1}
+.fcSmall .ic,.fcReports .btn .ic{width:15px;height:15px}
+.billing .fcSectors td{text-align:left;background:linear-gradient(#0083c4,#0066a2);color:white;border-color:#a4cee3;padding:6px}
+.billing .fcSectors td:first-child{width:42px}
+.billing .lbox:has(.fcSectors) h2{font-size:15px;font-weight:bold}
+.fcReports,.fcCatalog{min-width:800px}
+.billing :is(.fcReports,.fcCatalog,.fcLines) td{font-size:12px;color:#54595c}
+.billing .fcCatalog :is(td,th):is(:nth-child(4),:nth-child(6)){width:24%}
+.billing .fcCatalog td:is(:nth-child(6),:nth-child(4)),.billing .fcLines td:first-child{text-align:left}
+.billing .fcLines td:first-child{width:31%}
+.billing .fcLines td:nth-child(7),.billing .fcCatalog td:nth-child(9){padding:0;width:26px}
+.billing .fcReports th{width:8%;font-weight:bold}
+.billing .fcReports th:nth-child(2),.billing .fcReports th:nth-child(4){width:14%}
+.billing .fcReports :is(td,th):first-child{width:6%}
+.fcReports td:has(.btn:not(.soft)){width:11%}
+.fcLimit{display:block;font-size:13px}
+.legacy table td.fcCancelled{color:#ad311b;font-weight:700}
+.legacy .fcSales{min-width:1080px}
+.legacy .fcSales :is(th,td){padding:7px 4px;font-size:11px}
+.legacy .fcSales th{word-break:normal;overflow-wrap:normal}
+.legacy .fcSales td:nth-child(7){width:10%}
+.legacy .fcSales td:nth-child(4){width:9%}
+.legacy .fcSales td:is(:nth-child(8),:nth-child(9),:nth-child(10),:nth-child(11),:nth-child(12)){white-space:nowrap}
+.fcModal{width:min(590px,95vw);font:14px/1.4 Roboto,sans-serif;color:#373a3e}
+.fcModal.fcChooser{width:min(750px,95vw)}
+.fcModal.fcWide{width:min(995px,95vw)}
+.fcModal.fcDoc{width:min(1170px,95vw)}
+.fcModal::backdrop{background:#0007;backdrop-filter:none}
+.fcModal .modhead{background:white;color:#242424;padding:14px 18px}
+.fcModal .modhead h2{font:500 18px/1.3 Roboto,sans-serif}
+.fcModal .modhead button{color:#454545}
+.fcModal .modbody{padding:15px 18px}
+.fcModal .modbody>.stack{display:block}
+.fcModal .modfoot{gap:4px;padding:12px 17px}
+.fcModal .modfoot .btn{min-width:110px}
+.fcModal .fcOne,.fcModal .fcProductForm{gap:10px;margin:10px 0}
+.fcProductForm .control,.fcProductForm .fcDatum{grid-template-columns:40% minmax(0,1fr);align-items:baseline}
+.fcProductForm small{margin-left:calc(40% + 12px)}
+.fcRequired{display:block;border-top:1px solid #ddd;margin:16px 0 0;padding:9px 0 0;color:#aa332a;font-size:12px;text-align:right}
+.fcPick :is(td,th){color:#333;font-size:12px;border:1px solid #e1e6eb;background:white;padding:7px}
+.fcPick th{text-align:center}
+.fcPick td:nth-child(4){width:48%}
+.fcPick .btn{min-width:115px}
+.fcModal .fcThree{margin-bottom:27px}
+.fcModal .fcVertical .btn{width:100%}
+.fcModal .fcDoc .modfoot{justify-content:flex-start}
+.billing .lpager>select,.fcModal .lpager>select{width:66px}
+.fcDoc .bzCanvas{height:min(59vh,620px)}
+@media(max-width:1200px){
+ .fcLookup{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fcGrid.fcBuyer{gap:5px 10px}
+ .fcGrid.fcThree{gap:8px}
+ .billing .fcActions.fcLeft{gap:5px}
+ .billing .fcEntry .control,.fcEntry .fcDatum{grid-template-columns:38% minmax(0,1fr)}
+}
+@media(max-width:740px){
+ .billing .ancienthead{padding-right:4px;gap:2px}
+ .billing .fcDay{font-size:11px;padding:4px}
+ .billing .lhead h2,.fcTitle{font-size:17px}
+ .billing .lcontent{padding:8px}
+ .fcModal .modbody,.fcModal .modhead,.fcModal .modfoot{padding:9px 10px}
+ .billing .legacybody:has(.fcTitle){padding:3px}
+ .fcTax{padding:2px}
+ .fcGrid,.fcLookup,.fcGrid.fcThree{grid-template-columns:100%;gap:8px}
+ .fcGrid.fcBuyer{grid-template-columns:1fr 1fr}
+ #fcClientBtn{grid-column:1}
+ .billing .fcGrid :is(.control,.fcDatum),.billing .fcLookup .control,.fcModal .fcGrid :is(.control,.fcDatum){grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:6px;font-size:12px}
+ .fcGrid .fcFull{grid-column:1}
+ .fcRadios{display:grid}
+ .fcActions .btn{min-width:85px;padding-inline:8px}
+ .fcLines,.fcPick{min-width:620px}
+ .fcPay{margin-right:0}
+ .fcModal .modfoot .btn{min-width:77px}
+ .fcSuccess{width:100%;font-size:13px}
+ .billing .lpager,.fcModal .lpager{flex-wrap:wrap}
+ .fcChooser .modhead h2{font-size:15px}
+}
+@media print{
+ body:has(dialog.fcDoc[open]) #app,dialog.fcDoc .modhead{display:none!important}
+ dialog.fcDoc[open] .modbody{padding:0!important}
+}
+
+.billing .lnav>div{font-size:11.5px;padding-inline:10px}
+.billing .fcCatalog th,.billing .fcReports th{overflow-wrap:normal}
+.billing .fcCatalog :is(td,th):first-child{width:30px;white-space:nowrap}
+.billing .fcCatalog td:nth-child(7){min-width:76px;white-space:nowrap}
+.billing .fcCatalog :is(td,th):nth-child(8){min-width:98px}
+.fcGuide{border:1px solid var(--line);border-radius:9px;margin:0 0 10px;padding:10px 14px;font-size:.9rem}
+.fcGuide summary{color:var(--teal);font-weight:700;cursor:pointer}
+.fcGuide ol{padding-left:20px}
+.fcGuide li+li{margin-top:6px}
+.fcGuide .link{display:inline;color:var(--teal);font-size:inherit;text-decoration:underline;text-underline-offset:2px}
+
