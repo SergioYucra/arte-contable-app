@@ -26,7 +26,7 @@ class DiagnoseCommand extends Command
         $this->newLine();
 
         $reason = $watermarker->unavailableReason();
-        $failed = $this->report('PHP GD con WebP y FreeType, y la fuente de la marca', $reason === null, $reason) || $failed;
+        $failed = $this->report('PHP GD con WebP y FreeType, fuente e imagen de la marca', $reason === null, $reason) || $failed;
 
         $font = (string) config('library.protection.watermark.font');
         $expected = (string) config('library.protection.watermark.font_sha256');
@@ -93,7 +93,7 @@ class DiagnoseCommand extends Command
             imagewebp($image, null, 80);
             $page = (string) ob_get_clean();
 
-            $stamped = $watermarker->stamp($page, new WatermarkStamp('Prueba', 'p***a@ejemplo.com', 'TEST-0000', date('d/m/Y')));
+            $stamped = $watermarker->stamp($page, new WatermarkStamp('Prueba', 'TEST-0000', date('d/m/Y')));
 
             return @imagecreatefromstring($stamped) !== false;
         } catch (WatermarkUnavailable|Throwable) {

@@ -171,11 +171,31 @@ class PageWatermarkTest extends ProtectionTestCase
         $this->assertDatabaseMissing('book_page_views', ['user_id' => $this->student->id, 'page' => 5]);
     }
 
+    public function test_the_center_mark_includes_the_brand_logo_alongside_the_code(): void
+    {
+        $withLogo = imagecreatefromstring((string) $this->readPage($this->student, 1)->assertOk()->getContent());
+
+        config()->set('library.protection.watermark.logo', null);
+        $this->onDevice('b');
+        $other = $this->makeStudent();
+        $withoutLogo = imagecreatefromstring((string) $this->readPage($other, 1)->assertOk()->getContent());
+
+        $this->assertGreaterThan(
+            $this->markedPixels($withoutLogo, 40, 130, 200, 185),
+            $this->markedPixels($withLogo, 40, 130, 200, 185),
+            'La marca central no incluyó la imagen de portada junto al código.',
+        );
+    }
+
     public function test_diagnose_command_reports_what_the_server_needs(): void
     {
         $this->artisan('libros:diagnostico')->assertSuccessful();
 
         config()->set('library.protection.watermark.font', '/no/existe.ttf');
+        $this->artisan('libros:diagnostico')->assertFailed();
+
+        config()->set('library.protection.watermark.font', resource_path('fonts/watermark/Niramit-SemiBold.ttf'));
+        config()->set('library.protection.watermark.logo', '/no/existe.webp');
         $this->artisan('libros:diagnostico')->assertFailed();
     }
 

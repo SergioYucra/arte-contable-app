@@ -39,6 +39,11 @@ final class PageWatermarker
             return 'No se encuentra la fuente de la marca de agua ('.basename($this->font()).').';
         }
 
+        $logo = $this->logo();
+        if ($logo !== '' && ! is_readable($logo)) {
+            return 'No se encuentra la imagen de la marca de agua ('.basename($logo).').';
+        }
+
         return null;
     }
 
@@ -100,8 +105,8 @@ final class PageWatermarker
     }
 
     /**
-     * "Código: …" pequeño y tenue cerca del centro, en el hueco en blanco más cercano (entre
-     * párrafos, junto a un título corto…): encima del texto no se leería y estorbaría.
+     * Logo de la marca y "Código: …" pequeños y tenues cerca del centro, en el hueco en blanco más
+     * cercano (entre párrafos, junto a un título corto…): encima del texto estorbarían.
      */
     private function drawCenterCode(GdImage $image, int $width, int $height, string $text): void
     {
@@ -116,9 +121,83 @@ final class PageWatermarker
 
         $textWidth = abs($box[2] - $box[0]);
         $textHeight = abs($box[7] - $box[1]);
-        [$left, $top] = $this->quietSpotNearCenter($image, $width, $height, $textWidth, $textHeight, (int) ceil($size * 0.6));
 
-        imagettftext($image, $size, 0, $left - min($box[0], $box[6]), $top - min($box[5], $box[7]), $color, $this->font(), $text);
+        $logo = $this->prepareLogo($width);
+        $logoWidth = $logo instanceof GdImage ? imagesx($logo) : 0;
+        $logoHeight = $logo instanceof GdImage ? imagesy($logo) : 0;
+        $gap = $logo instanceof GdImage ? max(2, (int) round($size * 0.35)) : 0;
+
+        $boxWidth = max($textWidth, $logoWidth);
+        $boxHeight = $textHeight + ($logo instanceof GdImage ? $logoHeight + $gap : 0);
+
+        [$left, $top] = $this->quietSpotNearCenter($image, $width, $height, $boxWidth, $boxHeight, (int) ceil($size * 0.6));
+
+        if ($logo instanceof GdImage) {
+            $logoLeft = $left + intdiv($boxWidth - $logoWidth, 2);
+            imagecopy($image, $logo, $logoLeft, $top, 0, 0, $logoWidth, $logoHeight);
+            unset($logo);
+        }
+
+        $textLeft = $left + intdiv($boxWidth - $textWidth, 2);
+        $textTop = $top + ($logoHeight > 0 ? $logoHeight + $gap : 0);
+        imagettftext($image, $size, 0, $textLeft - min($box[0], $box[6]), $textTop - min($box[5], $box[7]), $color, $this->font(), $text);
+    }
+
+    /**
+     * Escala y atenúa el logo de la marca de agua para estamparlo junto al código central.
+     *
+     * @throws WatermarkUnavailable
+     */
+    private function prepareLogo(int $pageWidth): ?GdImage
+    {
+        $path = $this->logo();
+        if ($path === '') {
+            return null;
+        }
+
+        $bytes = @file_get_contents($path);
+        $src = $bytes === false ? false : @imagecreatefromstring($bytes);
+        if (! $src instanceof GdImage) {
+            throw new WatermarkUnavailable('No se pudo abrir la imagen de la marca de agua.');
+        }
+
+        $srcW = max(1, imagesx($src));
+        $srcH = max(1, imagesy($src));
+        $dstW = max(24, (int) round($pageWidth * $this->logoWidthRatio()));
+        $dstH = max(12, (int) round($dstW * $srcH / $srcW));
+
+        $scaled = imagecreatetruecolor($dstW, $dstH);
+        if (! $scaled instanceof GdImage) {
+            unset($src);
+            throw new WatermarkUnavailable('No se pudo preparar la imagen de la marca de agua.');
+        }
+
+        imagealphablending($scaled, false);
+        imagesavealpha($scaled, true);
+        imagefill($scaled, 0, 0, imagecolorallocatealpha($scaled, 0, 0, 0, 127));
+        imagecopyresampled($scaled, $src, 0, 0, 0, 0, $dstW, $dstH, $srcW, $srcH);
+        unset($src);
+
+        $this->applyAlphaOpacity($scaled, $dstW, $dstH, $this->logoOpacity());
+
+        return $scaled;
+    }
+
+    /** Reduce la opacidad respetando el canal alfa original del WebP. */
+    private function applyAlphaOpacity(GdImage $image, int $width, int $height, float $opacity): void
+    {
+        for ($y = 0; $y < $height; $y++) {
+            for ($x = 0; $x < $width; $x++) {
+                $rgba = imagecolorat($image, $x, $y);
+                $alpha = ($rgba >> 24) & 0x7F;
+                if ($alpha === 127) {
+                    continue;
+                }
+
+                $newAlpha = max(0, min(127, 127 - (int) round((127 - $alpha) * $opacity)));
+                imagesetpixel($image, $x, $y, ($newAlpha << 24) | ($rgba & 0xFFFFFF));
+            }
+        }
     }
 
     /**
@@ -223,6 +302,21 @@ final class PageWatermarker
     private function font(): string
     {
         return (string) config('library.protection.watermark.font');
+    }
+
+    private function logo(): string
+    {
+        return trim((string) config('library.protection.watermark.logo', ''));
+    }
+
+    private function logoOpacity(): float
+    {
+        return max(0.05, min(1.0, (float) config('library.protection.watermark.logo_opacity', 0.18)));
+    }
+
+    private function logoWidthRatio(): float
+    {
+        return max(0.05, min(0.5, (float) config('library.protection.watermark.logo_width_ratio', 0.16)));
     }
 
     private function quality(): int

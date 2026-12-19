@@ -84,6 +84,9 @@ return [
             'font' => resource_path('fonts/watermark/Niramit-SemiBold.ttf'),
             // SHA-256 de la fuente descargada de google/fonts (commit cc5661d4).
             'font_sha256' => 'b37c5e9d01592e3c1d8e381917fe6e2e96aabfa1064cd05e4f1b3ad349ee8e7c',
+            'logo' => public_path('images/libro/portada.webp'),
+            'logo_width_ratio' => 0.16,
+            'logo_opacity' => 0.18,
             'quality' => 80,
         ],
     ],
