@@ -29,6 +29,14 @@ export default defineConfig({
     build: {
         rollupOptions: {
             output: {
+                assetFileNames(assetInfo) {
+                    const isMjs = assetInfo.names?.some((name) => name.endsWith('.mjs'))
+                        || assetInfo.originalFileNames?.some((name) => name.endsWith('.mjs'));
+
+                    return isMjs
+                        ? 'assets/[name]-[hash].js'
+                        : 'assets/[name]-[hash].[ext]';
+                },
                 manualChunks(id) {
                     if (!id.includes('node_modules')) {
                         return undefined;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full scroll-smooth scroll-pt-24">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full overflow-x-clip scroll-smooth scroll-pt-24">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -79,7 +79,7 @@
         {{-- Estilos y Scripts compilados con Tailwind Dual Tokens --}}
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="min-h-full overflow-x-hidden bg-background font-sans text-foreground antialiased selection:bg-accent/25 selection:text-foreground">
+    <body class="min-h-full overflow-x-clip bg-background font-sans text-foreground antialiased selection:bg-accent/25 selection:text-foreground">
 
         {{-- ============ BARRA DE NAVEGACIÓN SUPERIOR ============ --}}
         <header
@@ -89,14 +89,14 @@
             class="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-lg transition-colors"
             data-purpose="site-navigation"
         >
-            <div class="mx-auto flex h-[76px] max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+            <div class="mx-auto flex h-[76px] max-w-[1320px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
                 {{-- Logo y Marca --}}
-                <a href="{{ url('/') }}" class="group flex min-w-0 shrink-0 items-center gap-3 rounded-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="{{ $brandName }}, inicio">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border border-border bg-surface p-1.5 text-primary shadow-xs transition-transform group-hover:scale-105">
+                <a href="{{ url('/') }}" class="group flex min-w-0 flex-1 items-center gap-2 rounded-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:gap-3 md:flex-initial" aria-label="{{ $brandName }}, inicio">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] border border-border bg-surface p-1.5 text-primary shadow-xs transition-transform group-hover:scale-105 sm:h-10 sm:w-10">
                         <x-application-logo class="h-full w-full text-primary" />
                     </span>
-                    <div class="flex flex-col truncate">
-                        <span class="truncate font-serif text-[16px] font-medium leading-tight tracking-tight text-foreground sm:text-[17px]">
+                    <div class="flex min-w-0 flex-col">
+                        <span class="truncate font-serif text-[14px] font-medium leading-tight tracking-tight text-foreground sm:text-[17px]">
                             {{ $brandName }}
                         </span>
                         <span class="hidden truncate text-[10px] tracking-wide text-muted sm:block">
@@ -114,7 +114,7 @@
                 </nav>
 
                 {{-- Acciones Derecha --}}
-                <div class="flex shrink-0 items-center gap-2.5 sm:gap-4">
+                <div class="flex shrink-0 items-center gap-1.5 sm:gap-4">
                     <x-theme-toggle />
 
                     @auth
@@ -147,7 +147,7 @@
                         :aria-expanded="mobileOpen"
                         aria-controls="mobile-drawer"
                         aria-label="Abrir menú"
-                        class="rounded-md p-2 text-foreground transition-colors hover:bg-surface md:hidden"
+                        class="inline-flex h-10 w-10 items-center justify-center rounded-md text-foreground transition-colors hover:bg-surface md:hidden"
                     >
                         <svg x-show="!mobileOpen" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -198,9 +198,9 @@
 
         <main>
             {{-- ============ 1. HERO CENTRADO EDITORIAL ============ --}}
-            <section id="inicio" class="mx-auto flex max-w-[1180px] flex-col items-center px-4 pb-16 pt-16 text-center sm:px-8 sm:pt-20 lg:pt-24" data-purpose="hero-landing">
+            <section id="inicio" class="mx-auto flex max-w-[1180px] flex-col items-center overflow-x-clip px-4 pb-16 pt-16 text-center sm:px-8 sm:pt-20 lg:pt-24" data-purpose="hero-landing">
                 <div class="mx-auto flex max-w-[780px] flex-col items-center animate-fade-up">
-                    <h1 class="font-serif text-[44px] font-normal leading-[0.99] tracking-[-0.035em] text-foreground sm:text-6xl lg:text-[78px]">
+                    <h1 class="font-serif text-[40px] font-normal leading-[0.99] tracking-[-0.035em] text-foreground sm:text-6xl lg:text-[78px]">
                         Un espacio para aprender contabilidad <em class="font-normal italic text-primary">desde cero.</em>
                     </h1>
 
@@ -236,8 +236,8 @@
                         </a>
                     </div>
 
-                    <div class="mt-5 flex items-center justify-center gap-2 text-xs text-muted">
-                        <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">✓</span>
+                    <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs text-muted">
+                        <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">✓</span>
                         <span>Crea tu cuenta gratis. Avanza a tu ritmo.</span>
                     </div>
                 </div>
@@ -245,11 +245,11 @@
                 {{-- Composición Visual Editorial Centrada --}}
                 <div class="relative mx-auto mt-8 h-[420px] w-full max-w-[650px] sm:mt-10 sm:h-[465px]" aria-label="Un libro, un cuaderno y una práctica contable para estudiar">
                     {{-- Halo radial suave --}}
-                    <div class="pointer-events-none absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-3xl sm:h-[440px] sm:w-[440px]" aria-hidden="true"></div>
+                    <div class="pointer-events-none absolute left-1/2 top-1/2 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-3xl sm:h-[440px] sm:w-[440px]" aria-hidden="true"></div>
 
                     {{-- Órbitas elípticas sutiles --}}
-                    <div class="pointer-events-none absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 -rotate-[26deg] scale-y-[0.63] rounded-full border border-primary/15 sm:h-[410px] sm:w-[410px]" aria-hidden="true"></div>
-                    <div class="pointer-events-none absolute left-1/2 top-1/2 h-[390px] w-[390px] -translate-x-1/2 -translate-y-1/2 rotate-[24deg] scale-y-[0.62] rounded-full border border-primary/15 sm:h-[470px] sm:w-[470px]" aria-hidden="true"></div>
+                    <div class="pointer-events-none absolute left-1/2 top-1/2 h-[240px] w-[240px] -translate-x-1/2 -translate-y-1/2 -rotate-[26deg] scale-y-[0.63] rounded-full border border-primary/15 sm:h-[410px] sm:w-[410px]" aria-hidden="true"></div>
+                    <div class="pointer-events-none absolute left-1/2 top-1/2 h-[268px] w-[268px] -translate-x-1/2 -translate-y-1/2 rotate-[24deg] scale-y-[0.62] rounded-full border border-primary/15 sm:h-[470px] sm:w-[470px]" aria-hidden="true"></div>
 
                     {{-- Eslogan vertical --}}
                     <div class="vertical-rl absolute right-1 top-6 hidden font-mono text-[9px] tracking-[0.28em] text-muted sm:block" aria-hidden="true">
@@ -257,7 +257,7 @@
                     </div>
 
                     {{-- 1. Libro Principal (Portada azul editorial) --}}
-                    <div class="absolute left-6 top-8 z-20 -rotate-[5deg] transition-transform duration-300 hover:-rotate-2 sm:left-[22%] sm:top-10" style="filter: drop-shadow(15px 19px 18px rgb(15 35 53 / 0.22));">
+                    <div class="absolute left-3 top-8 z-20 -rotate-[5deg] transition-transform duration-300 hover:-rotate-2 sm:left-[22%] sm:top-10" style="filter: drop-shadow(15px 19px 18px rgb(15 35 53 / 0.22));">
                         <div class="relative flex h-[248px] w-[176px] flex-col items-center overflow-hidden rounded-r-sm bg-gradient-to-br from-[#246e8a] via-[#124568] to-[#0d3049] px-4 py-6 text-white shadow-[inset_7px_0_9px_rgba(8,31,41,0.25),inset_8px_0_0_rgba(255,255,255,0.08)] sm:h-[288px] sm:w-[206px] sm:px-5">
                             <span class="font-mono text-[8px] tracking-[0.2em] text-white/90">EL ARTE DE LA</span>
                             <div class="my-3 h-px w-10 bg-gold"></div>
@@ -279,7 +279,7 @@
                     </div>
 
                     {{-- 2. Tarjeta "MI CUADERNO" --}}
-                    <div class="sheet-shadow absolute right-3 top-20 z-30 h-[142px] w-[168px] rotate-[5deg] rounded-sm border border-gold/30 bg-paper p-4 text-left text-foreground sm:right-[6%] sm:top-24 sm:h-[155px] sm:w-[190px]">
+                    <div class="sheet-shadow absolute right-2 top-20 z-30 h-[142px] w-[164px] rotate-[5deg] rounded-sm border border-gold/30 bg-paper p-4 text-left text-foreground sm:right-[6%] sm:top-24 sm:h-[155px] sm:w-[190px]">
                         <div class="flex items-center gap-1.5 font-mono text-[9px] tracking-wider text-primary">
                             <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
@@ -295,7 +295,7 @@
                     </div>
 
                     {{-- 3. Hoja de Cálculo Flotante --}}
-                    <div class="sheet-shadow absolute bottom-6 right-4 z-40 w-[212px] rotate-[2deg] rounded-lg border border-border bg-surface p-3.5 text-left text-foreground sm:bottom-10 sm:right-[9%] sm:w-[238px]">
+                    <div class="sheet-shadow absolute bottom-6 right-2 z-40 w-[204px] rotate-[2deg] rounded-lg border border-border bg-surface p-3.5 text-left text-foreground sm:bottom-10 sm:right-[9%] sm:w-[238px]">
                         <div class="flex items-center justify-between font-mono text-[8px] tracking-wider text-muted">
                             <span>MI PRIMERA PRÁCTICA</span>
                             <span class="tracking-[2px]">•••</span>
@@ -323,7 +323,7 @@
                     </div>
 
                     {{-- 4. Sello Circular "DESDE 0 CON CALMA" --}}
-                    <div class="absolute bottom-14 left-3 z-10 flex h-[68px] w-[68px] -rotate-[14deg] flex-col items-center justify-center rounded-full border border-gold/70 font-mono text-[8px] tracking-widest text-muted sm:bottom-16 sm:left-[9%] sm:h-[74px] sm:w-[74px]" aria-hidden="true">
+                    <div class="absolute bottom-14 left-2 z-10 flex h-[68px] w-[68px] -rotate-[14deg] flex-col items-center justify-center rounded-full border border-gold/70 font-mono text-[8px] tracking-widest text-muted sm:bottom-16 sm:left-[9%] sm:h-[74px] sm:w-[74px]" aria-hidden="true">
                         <span>DESDE</span>
                         <strong class="font-serif text-[28px] leading-none text-foreground">0</strong>
                         <span>CON CALMA</span>
@@ -523,14 +523,14 @@
                     {{-- Ventana Mockup del Espacio de Estudio --}}
                     <div class="sheet-shadow mx-auto mt-8 max-w-[850px] overflow-hidden rounded-xl border border-border bg-surface text-left">
                         {{-- Barra superior de ventana --}}
-                        <div class="flex h-10 items-center justify-between border-b border-border bg-background/60 px-4 font-mono text-[10px] tracking-widest text-muted">
-                            <div class="flex items-center gap-1.5">
+                        <div class="flex h-10 items-center justify-between gap-2 border-b border-border bg-background/60 px-3 font-mono text-[10px] tracking-wider text-muted sm:px-4 sm:tracking-widest">
+                            <div class="flex shrink-0 items-center gap-1.5">
                                 <span class="h-2 w-2 rounded-full bg-[#d6b39c]"></span>
                                 <span class="h-2 w-2 rounded-full bg-[#dfca91]"></span>
                                 <span class="h-2 w-2 rounded-full bg-[#a8c7ab]"></span>
                             </div>
-                            <span>MI ESPACIO DE ESTUDIO</span>
-                            <svg class="h-4 w-4 text-muted" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                            <span class="truncate">MI ESPACIO DE ESTUDIO</span>
+                            <svg class="h-4 w-4 shrink-0 text-muted" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
                         </div>
@@ -700,7 +700,7 @@
                                 loading="lazy"
                             />
                         </div>
-                        <div class="flex justify-between pt-3 font-mono text-[10px] tracking-wider text-muted">
+                        <div class="flex flex-wrap justify-between gap-x-3 gap-y-1 pt-3 font-mono text-[10px] tracking-wider text-muted">
                             <span>CONTABILIDAD QUE SE COMPRENDE</span>
                             <span>01 — 26</span>
                         </div>
@@ -796,7 +796,7 @@
                         </div>
                         <a
                             href="{{ auth()->check() ? route('membership.index') : $registerOrLoginUrl }}"
-                            class="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-sm transition hover:bg-primary-hover"
+                            class="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-center text-xs font-semibold text-primary-foreground shadow-sm transition hover:bg-primary-hover"
                         >
                             <span>{{ auth()->check() ? 'Ver planes y membresía' : 'Empezar gratis y activar luego' }}</span>
                             <span aria-hidden="true">→</span>
@@ -827,9 +827,9 @@
                             />
                         </div>
                         <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                                 <h4 class="font-serif text-lg font-medium leading-none text-foreground transition-colors group-hover:text-primary">Dexidi</h4>
-                                <span class="inline-flex items-center gap-1 font-mono text-[10px] tracking-wider text-emerald-700 dark:text-emerald-400">
+                                <span class="inline-flex items-center gap-1 whitespace-nowrap font-mono text-[10px] tracking-wider text-emerald-700 dark:text-emerald-400">
                                     <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
                                     EN PRODUCCIÓN
                                 </span>
@@ -854,9 +854,9 @@
                             />
                         </div>
                         <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                                 <h4 class="font-serif text-lg font-medium leading-none text-foreground transition-colors group-hover:text-primary">ContaMax</h4>
-                                <span class="inline-flex items-center gap-1 font-mono text-[10px] tracking-wider text-emerald-700 dark:text-emerald-400">
+                                <span class="inline-flex items-center gap-1 whitespace-nowrap font-mono text-[10px] tracking-wider text-emerald-700 dark:text-emerald-400">
                                     <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
                                     EN PRODUCCIÓN
                                 </span>
