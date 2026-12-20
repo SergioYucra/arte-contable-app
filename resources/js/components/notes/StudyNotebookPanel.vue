@@ -1267,7 +1267,7 @@ onBeforeUnmount(() => {
                 role="dialog"
                 aria-modal="true"
                 aria-label="Cuaderno de estudio en pantalla completa"
-                @keydown.esc="isFullscreenOpen = false"
+                @keydown.esc.stop="isFullscreenOpen = false"
             >
                 <!-- Cabecera amplia -->
                 <header

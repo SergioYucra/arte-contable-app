@@ -892,14 +892,28 @@ function handleReaderKeydown(event) {
         return;
     }
 
-    if (event.target?.tagName === 'INPUT') return;
+    if (event.defaultPrevented) return;
+
+    const target = event.target;
+    const tagName = target?.tagName;
+    if (
+        tagName === 'INPUT' ||
+        tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' ||
+        target?.isContentEditable ||
+        target?.closest?.('[contenteditable="true"], [aria-label="Cuaderno de estudio en pantalla completa"]')
+    ) {
+        return;
+    }
 
     if (event.key === 'Escape') {
         closeReader();
-    } else if (event.key === 'ArrowRight') {
-        goToReaderPage(currentPage.value + 1);
-    } else if (event.key === 'ArrowLeft') {
-        goToReaderPage(currentPage.value - 1);
+    } else if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+        if (event.key === 'ArrowRight') {
+            goToReaderPage(currentPage.value + 1);
+        } else if (event.key === 'ArrowLeft') {
+            goToReaderPage(currentPage.value - 1);
+        }
     }
 }
 
