@@ -31,7 +31,7 @@ const questions = [
     },
     {
         q: '¿Dónde encuentro mi código de acceso?',
-        a: 'Viene en tu libro impreso o te lo entrega la administración. Toca «Tengo un código» y escríbelo: da igual si usas mayúsculas, minúsculas o guiones. Cada código sirve una sola vez.',
+        a: 'Los códigos de canje se distribuyen a través de promociones, sorteos, recompensas y beneficios especiales. Si has recibido uno, puedes activarlo desde la opción <<Tengo un código>>. Cada código es de un solo uso.',
     },
     {
         q: 'Si mi membresía vence, ¿pierdo mis apuntes?',
