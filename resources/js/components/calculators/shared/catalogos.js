@@ -19,7 +19,7 @@ export const ACTIVOS_INTANGIBLES = [
     { nombre: 'Marca de Fabrica', vidaUtil: 5, coeficiente: 1 / 5 },
     { nombre: 'Patentes', vidaUtil: 5, coeficiente: 1 / 5 },
     { nombre: 'Derechos de Autor', vidaUtil: 5, coeficiente: 1 / 5 },
-    { nombre: 'Licencias y Software', vidaUtil: 10, coeficiente: 1 / 10 },
+    { nombre: 'Licencias y Software', vidaUtil: 5, coeficiente: 1 / 5 },
 ];
 
 export const CUENTAS_PATRIMONIALES = [

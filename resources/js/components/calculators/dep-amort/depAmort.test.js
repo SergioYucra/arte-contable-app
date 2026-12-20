@@ -126,4 +126,18 @@ describe('useDepAmort - Amortización de Activos Intangibles', () => {
         expect(res.asiento.totalDebe).toBe(res.asiento.totalHaber);
         expect(res.asiento.cuadrado).toBe(true);
     });
+
+    it('calcula Licencias y Software a 5 años (coeficiente 20%)', () => {
+        const res = calcularAmortizacionIntangible({
+            nombre: 'Licencias y Software',
+            valorLibros: 10000,
+            meses: 12,
+            fechaCalculo: '2025-12-31',
+        });
+
+        expect(res.calculable).toBe(true);
+        expect(res.vidaUtil).toBe(5);
+        expect(res.coeficiente).toBe(0.2);
+        expect(res.periodo).toBe(2000);
+    });
 });
