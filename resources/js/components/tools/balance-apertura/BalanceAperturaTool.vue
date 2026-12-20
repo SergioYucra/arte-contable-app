@@ -480,17 +480,6 @@ const addBtn =
                     <h3 class="mb-3 text-[15px] font-bold text-[#16305A]">Balance de apertura</h3>
                     <BalanceDocument :empresa="empresa" :balance="result" />
                 </div>
-
-                <p class="text-xs leading-relaxed text-muted">
-                    Usamos el mismo cálculo que el
-                    <a
-                        href="https://boliviaimpuestos.com/maletin/balance-apertura.php"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="rounded font-medium text-primary underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                    >balance de apertura de boliviaimpuestos.com</a>.
-                    Nada de lo que escribes sale de tu navegador.
-                </p>
             </div>
         </section>
     </div>
