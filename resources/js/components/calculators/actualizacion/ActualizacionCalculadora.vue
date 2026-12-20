@@ -420,6 +420,9 @@ function formatFechaDisplay(iso) {
                         <p v-if="selectedPatrimonialRef" class="text-[11px] text-muted">
                             Cuenta de ajuste en asiento:
                             <span class="font-semibold text-foreground">{{ selectedPatrimonialRef.cuentaAjuste }}</span>
+                            <span v-if="selectedPatrimonialRef.invertirAsiento" class="text-muted">
+                                (al Debe contra REI en el Haber)
+                            </span>
                         </p>
                     </div>
 

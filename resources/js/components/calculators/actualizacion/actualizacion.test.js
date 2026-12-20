@@ -76,6 +76,42 @@ describe('useActualizacion - cálculo NC 3', () => {
         expect(res.asiento.glosa).toBe('POR ACTUALIZACION DEL RUBRO PATRIMONIAL');
     });
 
+    it('mantiene el asiento normal para Resultados Acumulados (Utilidad)', () => {
+        const res = calcularRubroPatrimonial({
+            cuenta: 'Resultados Acumulados (Utilidad)',
+            valorLibros: 1000,
+            ufvInicial: 2.5,
+            ufvFinal: 2.5011,
+            fechaInicial: '2025-01-01',
+            fechaAjuste: '2025-12-31',
+        });
+
+        expect(res.calculable).toBe(true);
+        expect(res.asiento.cuadrado).toBe(true);
+        expect(res.asiento.lineas).toEqual([
+            { detalle: 'Resultados por Exposicion a la Inflacion', debe: 0.44, haber: null },
+            { detalle: 'Resultados Acumulados', debe: null, haber: 0.44 },
+        ]);
+    });
+
+    it('invierte el asiento (Debe/Haber y orden) para Resultados Acumulados (Pérdida)', () => {
+        const res = calcularRubroPatrimonial({
+            cuenta: 'Resultados Acumulados (Pérdida)',
+            valorLibros: 1000,
+            ufvInicial: 2.5,
+            ufvFinal: 2.5011,
+            fechaInicial: '2025-01-01',
+            fechaAjuste: '2025-12-31',
+        });
+
+        expect(res.calculable).toBe(true);
+        expect(res.asiento.cuadrado).toBe(true);
+        expect(res.asiento.lineas).toEqual([
+            { detalle: 'Resultados Acumulados', debe: 0.44, haber: null },
+            { detalle: 'Resultados por Exposicion a la Inflacion', debe: null, haber: 0.44 },
+        ]);
+    });
+
     it('evita división por cero si UFV inicial es 0, vacío o null', () => {
         for (const ui of [0, '', null]) {
             const res = calcularActivoConAcumulada({

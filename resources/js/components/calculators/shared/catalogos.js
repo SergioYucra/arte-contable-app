@@ -30,5 +30,6 @@ export const CUENTAS_PATRIMONIALES = [
     { cuenta: 'Reserva Estatutaria', cuentaAjuste: 'Ajuste de Reservas Patrimoniales' },
     { cuenta: 'Reserva por Revaluo Tecnico', cuentaAjuste: 'Ajuste de Reservas Patrimoniales' },
     { cuenta: 'Ajuste de Reservas Patrimoniales', cuentaAjuste: 'Ajuste de Reservas Patrimoniales' },
-    { cuenta: 'Resultados Acumulados', cuentaAjuste: 'Resultados Acumulados' },
+    { cuenta: 'Resultados Acumulados (Utilidad)', cuentaAjuste: 'Resultados Acumulados', invertirAsiento: false },
+    { cuenta: 'Resultados Acumulados (Pérdida)', cuentaAjuste: 'Resultados Acumulados', invertirAsiento: true },
 ];

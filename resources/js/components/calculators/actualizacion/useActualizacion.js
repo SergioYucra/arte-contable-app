@@ -231,6 +231,7 @@ export function calcularRubroPatrimonial({
 
     const catalogoItem = CUENTAS_PATRIMONIALES.find((c) => c.cuenta === cuenta);
     const cuentaAjuste = catalogoItem?.cuentaAjuste || cuenta;
+    const invertirAsiento = Boolean(catalogoItem?.invertirAsiento);
 
     const filas = [
         {
@@ -243,10 +244,15 @@ export function calcularRubroPatrimonial({
         },
     ];
 
-    const lineasAsiento = [
-        { detalle: 'Resultados por Exposicion a la Inflacion', debe: incremento, haber: null },
-        { detalle: cuentaAjuste, debe: null, haber: incremento },
-    ];
+    const lineasAsiento = invertirAsiento
+        ? [
+              { detalle: cuentaAjuste, debe: incremento, haber: null },
+              { detalle: 'Resultados por Exposicion a la Inflacion', debe: null, haber: incremento },
+          ]
+        : [
+              { detalle: 'Resultados por Exposicion a la Inflacion', debe: incremento, haber: null },
+              { detalle: cuentaAjuste, debe: null, haber: incremento },
+          ];
 
     const totalDebe = round2(lineasAsiento.reduce((sum, l) => sum + (l.debe || 0), 0));
     const totalHaber = round2(lineasAsiento.reduce((sum, l) => sum + (l.haber || 0), 0));
