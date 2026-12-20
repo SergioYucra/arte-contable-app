@@ -25,7 +25,6 @@ import {
     RefreshCw,
     Search,
     Sparkles,
-    Table2,
     Trash2,
     X,
 } from 'lucide-vue-next';
@@ -384,18 +383,6 @@ function insertLinePrefix(prefix, placeholder) {
     const nextText = text.slice(0, start) + insertion + text.slice(end);
     const cursorStart = start + needsNewline.length + prefix.length;
     applyBodyEdit(nextText, cursorStart, cursorStart + selected.length);
-}
-
-function insertAccountingTable() {
-    if (editorMode.value === 'preview') editorMode.value = 'write';
-    const el = bodyTextareaRef.value;
-    const text = draftBody.value || '';
-    const start = el ? el.selectionStart : text.length;
-    const needsNewline = start > 0 && text[start - 1] !== '\n' ? '\n\n' : '';
-    const tableSnippet = `${needsNewline}| Cuenta | Debe | Haber |\n| --- | ---: | ---: |\n| Caja / Banco | 0.00 | 0.00 |\n`;
-    const nextText = text.slice(0, start) + tableSnippet + text.slice(start);
-    const cursorPos = start + tableSnippet.length;
-    applyBodyEdit(nextText, cursorPos, cursorPos);
 }
 
 function handleEditorKeydown(event) {
@@ -1192,16 +1179,6 @@ onBeforeUnmount(() => {
                         >
                             <List class="h-3.5 w-3.5" />
                         </button>
-                        <button
-                            type="button"
-                            title="Insertar tabla contable (Debe / Haber)"
-                            class="inline-flex items-center gap-1 px-1.5 py-1 rounded-lg text-[10px] font-semibold transition-colors"
-                            :class="ui.iconBtn"
-                            @click="insertAccountingTable"
-                        >
-                            <Table2 class="h-3.5 w-3.5" />
-                            <span>Asiento</span>
-                        </button>
                     </div>
 
                     <button
@@ -1237,7 +1214,7 @@ onBeforeUnmount(() => {
                     ref="bodyTextareaRef"
                     v-model="draftBody"
                     maxlength="10000"
-                    placeholder="Escribe tus apuntes, asientos contables, fórmulas o recordatorios aquí... (usa **negrita**, ==resaltado== o el botón Asiento)"
+                    placeholder="Escribe tus apuntes, ideas clave, fórmulas o recordatorios aquí... (usa **negrita**, ==resaltado== o listas)"
                     aria-label="Contenido del apunte"
                     class="flex-1 w-full min-h-[200px] resize-none bg-transparent text-xs leading-relaxed focus:outline-none"
                     :class="ui.editorBody"
