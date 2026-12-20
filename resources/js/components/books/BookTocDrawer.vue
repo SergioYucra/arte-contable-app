@@ -3,12 +3,12 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import {
     BookOpen,
     CheckCircle2,
+    ChevronDown,
     ChevronRight,
     FileText,
     Layers,
     ListTree,
     Lock,
-    Play,
     Search,
     Sparkles,
     StickyNote,
@@ -48,6 +48,7 @@ const emit = defineEmits(['update:modelValue', 'open-reader', 'notes-count-chang
 
 const tocSearch = ref('');
 const activeTab = ref('toc');
+const collapsedTopicKeys = ref([]);
 
 const hasNotesAccess = computed(() => {
     if (typeof props.edition?.can_access_notes === 'boolean') {
@@ -80,6 +81,7 @@ watch(
     (isOpen) => {
         if (isOpen) {
             tocSearch.value = '';
+            collapsedTopicKeys.value = [];
             activeTab.value = props.initialTab === 'notes' ? 'notes' : 'toc';
             document.body.classList.add('overflow-hidden');
         } else {
@@ -105,18 +107,35 @@ const normalizedTocItems = computed(() => {
     }
 
     const flattened = [];
+    let topicCounter = 0;
+    let currentTopicKey = null;
+    let currentTopicTitle = '';
+
     const traverse = (nodes, depth = 1) => {
         nodes.forEach((node, idx) => {
             if (!node || typeof node !== 'object') return;
             const title = String(node.title || node.label || `Sección ${idx + 1}`).trim();
             const page = Math.max(1, Number(node.page || node.start_page || 1));
-            const level = Number(node.level || depth);
+            const level = Math.min(3, Math.max(1, Number(node.level || depth)));
+            const id = `${page}-${title}-${idx}-${depth}-${flattened.length}`;
+
+            if (level === 1 || currentTopicKey === null) {
+                if (level === 1) {
+                    topicCounter += 1;
+                }
+                currentTopicKey = id;
+                currentTopicTitle = title;
+            }
 
             flattened.push({
-                id: `${page}-${title}-${idx}-${depth}`,
+                id,
                 title,
                 page,
-                level: Math.min(3, Math.max(1, level)),
+                level,
+                topicKey: currentTopicKey,
+                topicNumber: level === 1 ? topicCounter : null,
+                parentTopicTitle: level > 1 ? currentTopicTitle : '',
+                hasChildren: false,
             });
 
             const children = node.children || node.subtopics || node.items || [];
@@ -127,13 +146,50 @@ const normalizedTocItems = computed(() => {
     };
 
     traverse(rawToc, 1);
+
+    for (let i = 0; i < flattened.length; i += 1) {
+        if (flattened[i].level === 1 && flattened[i + 1] && flattened[i + 1].level > 1) {
+            flattened[i].hasChildren = true;
+        }
+    }
+
     return flattened;
 });
+
+const hasHierarchy = computed(() => normalizedTocItems.value.some((item) => item.level > 1));
+
+const collapsibleTopicKeys = computed(() =>
+    normalizedTocItems.value.filter((item) => item.level === 1 && item.hasChildren).map((item) => item.topicKey)
+);
+
+const allTopicsCollapsed = computed(
+    () =>
+        collapsibleTopicKeys.value.length > 0 &&
+        collapsibleTopicKeys.value.every((key) => collapsedTopicKeys.value.includes(key))
+);
+
+function isTopicCollapsed(topicKey) {
+    return collapsedTopicKeys.value.includes(topicKey);
+}
+
+function toggleTopicCollapse(topicKey) {
+    if (isTopicCollapsed(topicKey)) {
+        collapsedTopicKeys.value = collapsedTopicKeys.value.filter((key) => key !== topicKey);
+    } else {
+        collapsedTopicKeys.value = [...collapsedTopicKeys.value, topicKey];
+    }
+}
+
+function toggleAllTopics() {
+    collapsedTopicKeys.value = allTopicsCollapsed.value ? [] : [...collapsibleTopicKeys.value];
+}
 
 const filteredTocItems = computed(() => {
     const query = tocSearch.value.trim().toLowerCase();
     if (!query) {
-        return normalizedTocItems.value;
+        return normalizedTocItems.value.filter(
+            (item) => item.level === 1 || !isTopicCollapsed(item.topicKey)
+        );
     }
     return normalizedTocItems.value.filter(
         (item) =>
@@ -188,14 +244,14 @@ function handleSelectChapter(item) {
                     appear
                 >
                     <aside
-                        class="w-full max-w-lg h-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col"
+                        class="w-full max-w-lg h-full bg-surface border-l border-border shadow-2xl flex flex-col text-foreground"
                     >
                         <!-- Cabecera del Slide-over -->
-                        <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4 bg-slate-50/70 dark:bg-slate-950/50">
+                        <div class="p-5 sm:p-6 border-b border-border flex items-start justify-between gap-4 bg-background/70">
                             <div class="flex items-start gap-3.5 min-w-0">
                                 <div
                                     v-if="book.cover_url"
-                                    class="h-16 w-12 shrink-0 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm bg-slate-800"
+                                    class="h-16 w-12 shrink-0 rounded-lg overflow-hidden border border-border shadow-sm bg-secondary"
                                 >
                                     <img
                                         :src="book.cover_url"
@@ -205,29 +261,29 @@ function handleSelectChapter(item) {
                                 </div>
                                 <div
                                     v-else
-                                    class="h-16 w-12 shrink-0 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400"
+                                    class="h-16 w-12 shrink-0 rounded-lg border border-border bg-background flex items-center justify-center text-muted"
                                 >
                                     <BookOpen class="h-5 w-5" />
                                 </div>
 
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-2 flex-wrap">
-                                        <span class="inline-flex items-center gap-1 rounded-md bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 text-[11px] font-semibold text-sky-600 dark:text-sky-400">
+                                        <span class="inline-flex items-center gap-1 rounded-md bg-primary/10 border border-primary/20 px-2 py-0.5 text-[11px] font-semibold text-primary">
                                             <ListTree class="h-3 w-3" />
                                             Índice Temático
                                         </span>
                                         <span
                                             v-if="edition"
-                                            class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300"
+                                            class="inline-flex items-center gap-1 rounded-md bg-background border border-border px-2 py-0.5 text-[11px] font-medium text-muted"
                                         >
                                             <Layers class="h-3 w-3" />
                                             {{ edition.edition_name || edition.name || '1ra Edición' }}
                                         </span>
                                     </div>
-                                    <h3 class="mt-1.5 text-base font-bold text-slate-900 dark:text-slate-100 truncate">
+                                    <h3 class="mt-1.5 font-serif text-lg font-semibold text-foreground truncate leading-snug">
                                         {{ book.title }}
                                     </h3>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                                    <p class="text-xs text-muted truncate">
                                         {{ book.author_name || 'Editorial El Arte de la Contabilidad' }}
                                         <template v-if="totalPages > 0">
                                             · {{ totalPages }} págs.
@@ -238,7 +294,7 @@ function handleSelectChapter(item) {
 
                             <button
                                 type="button"
-                                class="rounded-xl p-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                                class="rounded-xl p-2 text-muted hover:text-foreground hover:bg-background transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 aria-label="Cerrar índice de contenidos"
                                 @click="closeDrawer"
                             >
@@ -248,7 +304,7 @@ function handleSelectChapter(item) {
 
                         <!-- Pestañas: Índice Temático | Mi cuaderno -->
                         <div
-                            class="px-5 pt-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 bg-slate-50/40 dark:bg-slate-950/30 shrink-0"
+                            class="px-5 pt-2.5 border-b border-border flex items-center gap-2 bg-background/40 shrink-0"
                             role="tablist"
                         >
                             <button
@@ -258,8 +314,8 @@ function handleSelectChapter(item) {
                                 class="inline-flex items-center gap-1.5 border-b-2 px-3 pb-2.5 text-xs font-semibold transition-colors"
                                 :class="
                                     activeTab === 'toc'
-                                        ? 'border-sky-500 text-sky-600 dark:text-sky-400'
-                                        : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                                        ? 'border-primary text-primary'
+                                        : 'border-transparent text-muted hover:text-foreground'
                                 "
                                 @click="activeTab = 'toc'"
                             >
@@ -274,8 +330,8 @@ function handleSelectChapter(item) {
                                 class="inline-flex items-center gap-1.5 border-b-2 px-3 pb-2.5 text-xs font-semibold transition-colors"
                                 :class="
                                     activeTab === 'notes'
-                                        ? 'border-sky-500 text-sky-600 dark:text-sky-400'
-                                        : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                                        ? 'border-primary text-primary'
+                                        : 'border-transparent text-muted hover:text-foreground'
                                 "
                                 @click="activeTab = 'notes'"
                             >
@@ -287,7 +343,7 @@ function handleSelectChapter(item) {
                                 />
                                 <span
                                     v-else-if="edition?.notes_count > 0"
-                                    class="rounded-full bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-bold text-sky-600 dark:text-sky-400 leading-none"
+                                    class="rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary leading-none"
                                 >
                                     {{ edition.notes_count }}
                                 </span>
@@ -297,87 +353,170 @@ function handleSelectChapter(item) {
                         <!-- Pestaña 1: Índice Temático -->
                         <template v-if="activeTab === 'toc'">
                             <!-- Buscador interno y resumen de acceso -->
-                            <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 space-y-3 bg-white dark:bg-slate-900">
-                            <div class="relative">
-                                <Search class="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                                <input
-                                    v-model="tocSearch"
-                                    type="search"
-                                    placeholder="Buscar capítulo, tema o número de página..."
-                                    class="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 pl-9 pr-4 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 focus:outline-none transition"
-                                />
+                            <div class="px-5 py-3.5 border-b border-border space-y-2.5 bg-surface">
+                                <div class="relative">
+                                    <Search class="h-4 w-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                                    <input
+                                        v-model="tocSearch"
+                                        type="search"
+                                        placeholder="Buscar tema, subtema o página..."
+                                        class="w-full rounded-xl border border-border bg-background pl-9 pr-4 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition"
+                                    />
+                                </div>
+
+                                <div class="flex items-center justify-between gap-2 text-[11px] text-muted">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="tabular-nums">
+                                            {{ filteredTocItems.length }}
+                                            {{ filteredTocItems.length === 1 ? 'entrada' : 'entradas' }}
+                                        </span>
+                                        <button
+                                            v-if="hasHierarchy && !tocSearch.trim()"
+                                            type="button"
+                                            class="font-medium text-primary hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                                            @click="toggleAllTopics"
+                                        >
+                                            {{ allTopicsCollapsed ? 'Expandir todo' : 'Contraer todo' }}
+                                        </button>
+                                    </div>
+                                    <span
+                                        v-if="hasActiveMembership"
+                                        class="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400"
+                                    >
+                                        <CheckCircle2 class="h-3.5 w-3.5" />
+                                        Acceso completo
+                                    </span>
+                                    <span
+                                        v-else
+                                        class="inline-flex items-center gap-1 font-semibold text-amber-600 dark:text-amber-400"
+                                    >
+                                        <Unlock class="h-3.5 w-3.5" />
+                                        Muestra hasta pág. {{ samplePages }}
+                                    </span>
+                                </div>
                             </div>
 
-                            <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                                <span>
-                                    {{ filteredTocItems.length }}
-                                    {{ filteredTocItems.length === 1 ? 'entrada disponible' : 'entradas en el índice' }}
-                                </span>
-                                <span
-                                    v-if="hasActiveMembership"
-                                    class="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400"
-                                >
-                                    <CheckCircle2 class="h-3.5 w-3.5" />
-                                    Acceso Completo Desbloqueado
-                                </span>
-                                <span
-                                    v-else
-                                    class="inline-flex items-center gap-1 font-semibold text-amber-600 dark:text-amber-400"
-                                >
-                                    <Unlock class="h-3.5 w-3.5" />
-                                    Muestra libre hasta pág. {{ samplePages }}
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Cuerpo: Árbol de Capítulos y Subtemas -->
-                        <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-1.5">
+                        <!-- Cuerpo: Árbol Editorial de Temas, Subtemas y Subtítulos -->
+                        <div class="flex-1 overflow-y-auto p-4 sm:p-5">
                             <template v-if="filteredTocItems.length > 0">
-                                <button
-                                    v-for="item in filteredTocItems"
-                                    :key="item.id"
-                                    type="button"
-                                    class="group w-full text-left rounded-xl border transition-all duration-150 flex items-center justify-between gap-3 px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-                                    :class="[
-                                        item.level === 1
-                                            ? 'bg-slate-50/80 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800 font-semibold text-slate-900 dark:text-slate-100 hover:border-sky-500/40 hover:bg-sky-500/5'
-                                            : item.level === 2
-                                              ? 'ml-4 w-[calc(100%-1rem)] bg-transparent border-transparent hover:border-slate-200 dark:hover:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/30 text-slate-700 dark:text-slate-300 font-medium'
-                                              : 'ml-8 w-[calc(100%-2rem)] bg-transparent border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/20 text-slate-600 dark:text-slate-400 text-xs',
-                                    ]"
-                                    @click="handleSelectChapter(item)"
-                                >
-                                    <div class="flex items-center gap-2.5 min-w-0">
-                                        <span
-                                            class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs transition-colors"
-                                            :class="
-                                                isPageUnlocked(item.page)
-                                                    ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:bg-sky-500/15 group-hover:text-sky-500'
-                                                    : 'bg-amber-500/10 text-amber-600 dark:text-amber-400'
-                                            "
+                                <div class="space-y-1">
+                                    <div
+                                        v-for="(item, idx) in filteredTocItems"
+                                        :key="item.id"
+                                        :class="[
+                                            item.level === 1 && idx > 0 ? 'pt-2' : '',
+                                            item.level > 1 ? 'ml-5 border-l border-border' : '',
+                                        ]"
+                                    >
+                                        <!-- Nivel 1: Tema principal -->
+                                        <div
+                                            v-if="item.level === 1"
+                                            class="flex items-center gap-1.5 rounded-xl border border-border bg-background/80 hover:border-primary/40 hover:bg-primary/5 transition-all duration-150 pr-2"
                                         >
-                                            <Play v-if="isPageUnlocked(item.page)" class="h-3 w-3" />
-                                            <Lock v-else class="h-3 w-3" />
-                                        </span>
-                                        <span class="text-xs sm:text-sm truncate group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
-                                            {{ item.title }}
-                                        </span>
-                                    </div>
+                                            <button
+                                                type="button"
+                                                class="group flex-1 min-w-0 text-left flex items-center justify-between gap-3 px-3 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
+                                                @click="handleSelectChapter(item)"
+                                            >
+                                                <div class="flex items-center gap-2.5 min-w-0">
+                                                    <span
+                                                        class="flex h-6 min-w-6 px-1 shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-semibold tabular-nums transition-colors"
+                                                        :class="
+                                                            isPageUnlocked(item.page)
+                                                                ? 'bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground'
+                                                                : 'bg-amber-500/10 text-amber-600 dark:text-amber-400'
+                                                        "
+                                                    >
+                                                        <Lock v-if="!isPageUnlocked(item.page)" class="h-3 w-3" />
+                                                        <span v-else>{{ String(item.topicNumber || 1).padStart(2, '0') }}</span>
+                                                    </span>
+                                                    <span class="text-[13px] sm:text-sm font-semibold text-foreground truncate group-hover:text-primary transition-colors">
+                                                        {{ item.title }}
+                                                    </span>
+                                                </div>
 
-                                    <div class="flex items-center gap-2 shrink-0">
-                                        <span
-                                            class="inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-mono font-medium"
+                                                <span
+                                                    class="inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-mono font-medium tabular-nums shrink-0"
+                                                    :class="
+                                                        isPageUnlocked(item.page)
+                                                            ? 'bg-surface border border-border text-muted'
+                                                            : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
+                                                    "
+                                                >
+                                                    Pág. {{ item.page }}
+                                                </span>
+                                            </button>
+
+                                            <button
+                                                v-if="item.hasChildren && !tocSearch.trim()"
+                                                type="button"
+                                                class="p-1.5 rounded-lg text-muted hover:text-foreground hover:bg-surface transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0"
+                                                :aria-expanded="!isTopicCollapsed(item.topicKey)"
+                                                :aria-label="`${isTopicCollapsed(item.topicKey) ? 'Expandir' : 'Contraer'} subtemas de ${item.title}`"
+                                                @click.stop="toggleTopicCollapse(item.topicKey)"
+                                            >
+                                                <ChevronDown
+                                                    class="h-4 w-4 transition-transform duration-150"
+                                                    :class="isTopicCollapsed(item.topicKey) ? '-rotate-90' : ''"
+                                                />
+                                            </button>
+                                        </div>
+
+                                        <!-- Nivel 2 (Subtema) y Nivel 3 (Subtítulo) -->
+                                        <button
+                                            v-else
+                                            type="button"
+                                            class="group w-full text-left rounded-r-xl transition-colors duration-150 flex items-center justify-between gap-2.5 pr-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                             :class="
-                                                isPageUnlocked(item.page)
-                                                    ? 'bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
-                                                    : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
+                                                item.level === 2
+                                                    ? 'pl-3.5 py-2 hover:bg-background/80 text-foreground/90'
+                                                    : 'pl-6 py-1.5 hover:bg-background/60 text-muted hover:text-foreground'
                                             "
+                                            @click="handleSelectChapter(item)"
                                         >
-                                            Pág. {{ item.page }}
-                                        </span>
-                                        <ChevronRight class="h-4 w-4 text-slate-400 group-hover:translate-x-0.5 group-hover:text-sky-500 transition-transform" />
+                                            <div class="flex items-center gap-2.5 min-w-0">
+                                                <Lock
+                                                    v-if="!isPageUnlocked(item.page)"
+                                                    class="h-3 w-3 shrink-0 text-amber-500"
+                                                />
+                                                <span
+                                                    v-else-if="item.level === 2"
+                                                    class="h-1.5 w-1.5 rounded-full shrink-0 bg-primary/65 group-hover:bg-primary transition-colors"
+                                                />
+                                                <span
+                                                    v-else
+                                                    class="h-px w-2 shrink-0 bg-muted/60 group-hover:bg-primary transition-colors"
+                                                />
+
+                                                <div class="min-w-0">
+                                                    <p
+                                                        class="truncate transition-colors group-hover:text-primary"
+                                                        :class="item.level === 2 ? 'text-[13px] font-medium' : 'text-xs font-normal'"
+                                                    >
+                                                        {{ item.title }}
+                                                    </p>
+                                                    <p
+                                                        v-if="tocSearch.trim() && item.parentTopicTitle"
+                                                        class="text-[10.5px] text-muted truncate"
+                                                    >
+                                                        en {{ item.parentTopicTitle }}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <span
+                                                class="font-mono text-[11px] tabular-nums shrink-0"
+                                                :class="
+                                                    isPageUnlocked(item.page)
+                                                        ? 'text-muted group-hover:text-foreground'
+                                                        : 'text-amber-600 dark:text-amber-400'
+                                                "
+                                            >
+                                                p. {{ item.page }}
+                                            </span>
+                                        </button>
                                     </div>
-                                </button>
+                                </div>
                             </template>
 
                             <!-- Estado vacío del índice -->
@@ -385,17 +524,17 @@ function handleSelectChapter(item) {
                                 v-else
                                 class="h-64 flex flex-col items-center justify-center text-center px-6"
                             >
-                                <div class="h-12 w-12 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-400 mb-3">
+                                <div class="h-12 w-12 rounded-2xl bg-background border border-border flex items-center justify-center text-muted mb-3">
                                     <FileText class="h-6 w-6" />
                                 </div>
-                                <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                                <p class="text-sm font-semibold text-foreground">
                                     {{ tocSearch ? 'Sin coincidencias en el índice' : 'Índice temático en preparación' }}
                                 </p>
-                                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-xs">
+                                <p class="mt-1 text-xs text-muted max-w-xs">
                                     {{
                                         tocSearch
                                             ? 'Prueba con otro término de búsqueda o número de página.'
-                                            : 'El comité editorial aún no ha publicado el desglose de capítulos para esta edición.'
+                                            : 'El comité editorial aún no ha publicado el desglose de temas para esta edición.'
                                     }}
                                 </p>
                             </div>

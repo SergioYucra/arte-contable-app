@@ -278,6 +278,7 @@ const tocDrawerEdition = ref(null);
 const isReaderOpen = ref(false);
 const readerBook = ref(null);
 const readerEdition = ref(null);
+const readerTocSearch = ref('');
 const currentPage = ref(1);
 const zoomLevel = ref(100);
 const isFitToPage = ref(true);
@@ -476,29 +477,98 @@ const readerProgressPercent = computed(() => {
     return Math.min(100, Math.round((safePage / total) * 100));
 });
 
-const activeReaderChapter = computed(() => {
+function normalizeTocLevel(level) {
+    const parsed = Number(level);
+    return parsed === 2 || parsed === 3 ? parsed : 1;
+}
+
+const activeReaderChapterIndex = computed(() => {
     const toc = readerEdition.value?.toc || [];
-    if (!Array.isArray(toc) || toc.length === 0) return null;
-    let matched = toc[0];
-    for (const entry of toc) {
-        if (Number(entry.page || 1) <= currentPage.value) {
-            matched = entry;
+    if (!Array.isArray(toc) || toc.length === 0) return -1;
+    let matchedIndex = 0;
+    for (let i = 0; i < toc.length; i += 1) {
+        if (Number(toc[i].page || 1) <= currentPage.value) {
+            matchedIndex = i;
         }
     }
-    return matched;
+    return matchedIndex;
 });
 
-function isChapterActiveInReader(chapter, index, tocArray) {
-    const startPage = Number(chapter.page || 1);
-    const nextChapter = tocArray[index + 1];
-    const endPage = nextChapter ? Number(nextChapter.page || 999999) - 1 : 999999;
-    return currentPage.value >= startPage && currentPage.value <= endPage;
+const activeReaderChapter = computed(() => {
+    const toc = readerEdition.value?.toc || [];
+    if (activeReaderChapterIndex.value < 0) return null;
+    return toc[activeReaderChapterIndex.value] || null;
+});
+
+const activeReaderBreadcrumb = computed(() => {
+    const toc = readerEdition.value?.toc || [];
+    const idx = activeReaderChapterIndex.value;
+    if (idx < 0 || !toc[idx]) return '';
+
+    const active = toc[idx];
+    const activeLevel = normalizeTocLevel(active.level);
+    if (activeLevel === 1) {
+        return active.title || '';
+    }
+
+    let topicTitle = '';
+    let subtopicTitle = '';
+    for (let i = 0; i <= idx; i += 1) {
+        const entry = toc[i];
+        const lvl = normalizeTocLevel(entry?.level);
+        if (lvl === 1) {
+            topicTitle = entry.title || '';
+            subtopicTitle = '';
+        } else if (lvl === 2 && i < idx) {
+            subtopicTitle = entry.title || '';
+        }
+    }
+
+    const parts = [topicTitle, activeLevel === 3 ? subtopicTitle : '', active.title || ''].filter(Boolean);
+    return parts.join(' › ');
+});
+
+const filteredReaderTocEntries = computed(() => {
+    const toc = readerEdition.value?.toc || [];
+    if (!Array.isArray(toc)) return [];
+
+    const query = readerTocSearch.value.trim().toLowerCase();
+    return toc
+        .map((entry, idx) => ({ entry, idx }))
+        .filter(({ entry }) => {
+            if (!query) return true;
+            return (
+                String(entry?.title || '').toLowerCase().includes(query) ||
+                String(entry?.page || '').includes(query)
+            );
+        });
+});
+
+function isChapterActiveInReader(chapter, index) {
+    return index === activeReaderChapterIndex.value;
 }
 
 function isChapterCompletedInReader(chapter, index, tocArray) {
-    const nextChapter = tocArray[index + 1];
-    if (!nextChapter) return false;
-    return currentPage.value >= Number(nextChapter.page || 999999);
+    if (index === activeReaderChapterIndex.value) return false;
+    const level = normalizeTocLevel(chapter.level);
+    const startPage = Number(chapter.page || 1);
+    for (let i = index + 1; i < tocArray.length; i += 1) {
+        if (normalizeTocLevel(tocArray[i].level) <= level) {
+            const nextPage = Number(tocArray[i].page || 999999);
+            return nextPage > startPage && currentPage.value >= nextPage;
+        }
+    }
+    return false;
+}
+
+function readerTopicNumber(index, tocArray) {
+    let count = 0;
+    for (let i = 0; i <= index; i += 1) {
+        if (normalizeTocLevel(tocArray[i]?.level) === 1) {
+            count += 1;
+        }
+    }
+    return count || index + 1;
 }
 
 function isReaderPageUnlocked(page) {
@@ -520,6 +590,7 @@ function openReader({ book, edition, page = 1 }) {
 
     readerBook.value = book;
     readerEdition.value = targetEdition;
+    readerTocSearch.value = '';
 
     const total = Math.max(1, Number(targetEdition.total_pages || 1));
     const requestedPage = Math.max(1, Math.min(total, Number(page || 1)));
@@ -1345,10 +1416,10 @@ onBeforeUnmount(() => {
                                 </div>
                                 <p
                                     class="text-[11px] truncate"
-                                    :class="isDayReader ? 'text-slate-500' : 'text-slate-400'"
+                                    :class="isDayReader ? 'text-slate-600' : 'text-slate-400'"
                                 >
-                                    <template v-if="activeReaderChapter">
-                                        {{ activeReaderChapter.title }}
+                                    <template v-if="activeReaderBreadcrumb">
+                                        {{ activeReaderBreadcrumb }}
                                     </template>
                                     <template v-else>
                                         Lectura editorial protegida
@@ -1544,68 +1615,201 @@ onBeforeUnmount(() => {
                                 </button>
                             </div>
 
-                            <div class="flex-1 overflow-y-auto p-3 space-y-1.5">
-                                <template v-if="Array.isArray(readerEdition.toc) && readerEdition.toc.length > 0">
-                                    <button
-                                        v-for="(ch, idx) in readerEdition.toc"
-                                        :key="idx"
-                                        type="button"
-                                        class="w-full text-left rounded-xl p-3 text-xs flex items-start justify-between gap-2.5 border transition-all"
+                            <div
+                                v-if="Array.isArray(readerEdition.toc) && readerEdition.toc.length > 6"
+                                class="px-3 py-2.5 border-b"
+                                :class="isDayReader ? 'border-slate-200 bg-slate-50/70' : 'border-slate-800 bg-slate-950/40'"
+                            >
+                                <div class="relative">
+                                    <Search
+                                        class="h-3.5 w-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                                        :class="isDayReader ? 'text-slate-400' : 'text-slate-500'"
+                                    />
+                                    <input
+                                        v-model="readerTocSearch"
+                                        type="search"
+                                        placeholder="Filtrar tema o pág..."
+                                        aria-label="Filtrar temario del libro"
+                                        class="w-full rounded-lg border pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:ring-2 transition"
                                         :class="
-                                            isChapterActiveInReader(ch, idx, readerEdition.toc)
-                                                ? isDayReader
-                                                    ? 'bg-sky-50 border-sky-300 text-slate-900 shadow-sm'
-                                                    : 'bg-sky-500/15 border-sky-500/40 text-white shadow-sm'
-                                                : isDayReader
-                                                  ? 'bg-slate-50/70 border-transparent text-slate-700 hover:bg-slate-100 hover:border-slate-200'
-                                                  : 'bg-slate-950/40 border-transparent text-slate-300 hover:bg-slate-800/70 hover:border-slate-800'
+                                            isDayReader
+                                                ? 'border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:ring-sky-600/20'
+                                                : 'border-slate-800 bg-slate-900 text-slate-100 placeholder:text-slate-500 focus:border-sky-400 focus:ring-sky-400/20'
                                         "
-                                        @click="goToReaderPage(ch.page || 1)"
+                                    />
+                                </div>
+                            </div>
+
+                            <div class="flex-1 overflow-y-auto p-3 space-y-1">
+                                <template v-if="filteredReaderTocEntries.length > 0">
+                                    <div
+                                        v-for="({ entry: ch, idx }, listIdx) in filteredReaderTocEntries"
+                                        :key="idx"
+                                        :class="[
+                                            normalizeTocLevel(ch.level) === 1 && listIdx > 0 ? 'pt-1.5' : '',
+                                            normalizeTocLevel(ch.level) > 1
+                                                ? isDayReader
+                                                    ? 'ml-4 border-l border-slate-200'
+                                                    : 'ml-4 border-l border-slate-800'
+                                                : '',
+                                        ]"
                                     >
-                                        <div class="flex items-start gap-2.5 min-w-0">
+                                        <button
+                                            type="button"
+                                            class="w-full text-left text-xs flex items-start justify-between gap-2 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                                            :class="[
+                                                normalizeTocLevel(ch.level) === 1
+                                                    ? 'rounded-xl border p-2.5'
+                                                    : normalizeTocLevel(ch.level) === 2
+                                                      ? 'rounded-r-xl border border-transparent pl-3 pr-2.5 py-2'
+                                                      : 'rounded-r-xl border border-transparent pl-5 pr-2.5 py-1.5',
+                                                isChapterActiveInReader(ch, idx, readerEdition.toc)
+                                                    ? isDayReader
+                                                        ? 'bg-sky-50 border-sky-300 text-slate-900 shadow-xs'
+                                                        : 'bg-sky-500/15 border-sky-500/40 text-white shadow-xs'
+                                                    : normalizeTocLevel(ch.level) === 1
+                                                      ? isDayReader
+                                                          ? 'bg-slate-50/80 border-slate-200/80 text-slate-800 hover:bg-slate-100 hover:border-slate-300'
+                                                          : 'bg-slate-950/50 border-slate-800/80 text-slate-200 hover:bg-slate-800/70 hover:border-slate-700'
+                                                      : isDayReader
+                                                        ? 'text-slate-700 hover:bg-slate-100/80 hover:text-slate-900'
+                                                        : 'text-slate-300 hover:bg-slate-800/50 hover:text-white',
+                                            ]"
+                                            @click="goToReaderPage(ch.page || 1)"
+                                        >
+                                            <div class="flex items-start gap-2.5 min-w-0">
+                                                <!-- Indicador Nivel 1: número / check / candado -->
+                                                <span
+                                                    v-if="normalizeTocLevel(ch.level) === 1"
+                                                    class="mt-0.5 flex h-5 min-w-5 px-1 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-bold tabular-nums"
+                                                    :class="
+                                                        isChapterCompletedInReader(ch, idx, readerEdition.toc)
+                                                            ? isDayReader
+                                                                ? 'bg-emerald-100 text-emerald-700'
+                                                                : 'bg-emerald-500/20 text-emerald-400'
+                                                            : isChapterActiveInReader(ch, idx, readerEdition.toc)
+                                                              ? isDayReader
+                                                                  ? 'bg-sky-600 text-white'
+                                                                  : 'bg-sky-400 text-slate-950'
+                                                              : isReaderPageUnlocked(ch.page || 1)
+                                                                ? isDayReader
+                                                                    ? 'bg-slate-200 text-slate-700'
+                                                                    : 'bg-slate-800 text-slate-300'
+                                                                : isDayReader
+                                                                  ? 'bg-amber-100 text-amber-800'
+                                                                  : 'bg-amber-500/15 text-amber-400'
+                                                    "
+                                                >
+                                                    <CheckCircle2
+                                                        v-if="isChapterCompletedInReader(ch, idx, readerEdition.toc)"
+                                                        class="h-3 w-3"
+                                                    />
+                                                    <Lock
+                                                        v-else-if="!isReaderPageUnlocked(ch.page || 1)"
+                                                        class="h-2.5 w-2.5"
+                                                    />
+                                                    <span v-else>{{ String(readerTopicNumber(idx, readerEdition.toc)).padStart(2, '0') }}</span>
+                                                </span>
+
+                                                <!-- Indicador Nivel 2 y 3: punto/guion geométrico limpio -->
+                                                <span
+                                                    v-else
+                                                    class="mt-1.5 flex shrink-0 items-center justify-center"
+                                                >
+                                                    <CheckCircle2
+                                                        v-if="isChapterCompletedInReader(ch, idx, readerEdition.toc)"
+                                                        class="h-3 w-3"
+                                                        :class="isDayReader ? 'text-emerald-600' : 'text-emerald-400'"
+                                                    />
+                                                    <Lock
+                                                        v-else-if="!isReaderPageUnlocked(ch.page || 1)"
+                                                        class="h-2.5 w-2.5"
+                                                        :class="isDayReader ? 'text-amber-700' : 'text-amber-400'"
+                                                    />
+                                                    <span
+                                                        v-else-if="normalizeTocLevel(ch.level) === 2"
+                                                        class="h-1.5 w-1.5 rounded-full"
+                                                        :class="
+                                                            isChapterActiveInReader(ch, idx, readerEdition.toc)
+                                                                ? isDayReader
+                                                                    ? 'bg-sky-600'
+                                                                    : 'bg-sky-400'
+                                                                : isDayReader
+                                                                  ? 'bg-slate-400'
+                                                                  : 'bg-slate-500'
+                                                        "
+                                                    />
+                                                    <span
+                                                        v-else
+                                                        class="h-px w-2"
+                                                        :class="
+                                                            isChapterActiveInReader(ch, idx, readerEdition.toc)
+                                                                ? isDayReader
+                                                                    ? 'bg-sky-600'
+                                                                    : 'bg-sky-400'
+                                                                : isDayReader
+                                                                  ? 'bg-slate-400'
+                                                                  : 'bg-slate-600'
+                                                        "
+                                                    />
+                                                </span>
+
+                                                <div class="min-w-0">
+                                                    <p
+                                                        class="leading-snug line-clamp-2"
+                                                        :class="
+                                                            normalizeTocLevel(ch.level) === 1
+                                                                ? 'font-semibold'
+                                                                : normalizeTocLevel(ch.level) === 2
+                                                                  ? 'font-medium'
+                                                                  : isDayReader
+                                                                    ? 'font-normal text-[11.5px] text-slate-600'
+                                                                    : 'font-normal text-[11.5px] text-slate-400'
+                                                        "
+                                                    >
+                                                        {{ ch.title }}
+                                                    </p>
+                                                    <span
+                                                        v-if="isChapterActiveInReader(ch, idx, readerEdition.toc)"
+                                                        class="inline-flex items-center gap-1 mt-1 text-[10px] font-semibold"
+                                                        :class="isDayReader ? 'text-sky-700' : 'text-sky-300'"
+                                                    >
+                                                        <span
+                                                            class="h-1.5 w-1.5 rounded-full"
+                                                            :class="isDayReader ? 'bg-sky-600' : 'bg-sky-400'"
+                                                        />
+                                                        Leyendo ahora
+                                                    </span>
+                                                </div>
+                                            </div>
+
                                             <span
-                                                class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold"
+                                                class="font-mono text-[11px] tabular-nums shrink-0"
                                                 :class="
-                                                    isChapterCompletedInReader(ch, idx, readerEdition.toc)
-                                                        ? 'bg-emerald-500/20 text-emerald-400'
-                                                        : isChapterActiveInReader(ch, idx, readerEdition.toc)
-                                                          ? 'bg-sky-400 text-slate-950'
-                                                          : isReaderPageUnlocked(ch.page || 1)
-                                                            ? 'bg-slate-800 text-slate-400'
-                                                            : 'bg-amber-500/15 text-amber-400'
+                                                    isChapterActiveInReader(ch, idx, readerEdition.toc)
+                                                        ? isDayReader
+                                                            ? 'text-sky-700 font-semibold'
+                                                            : 'text-sky-300 font-semibold'
+                                                        : isDayReader
+                                                          ? 'text-slate-500'
+                                                          : 'text-slate-400'
                                                 "
                                             >
-                                                <CheckCircle2
-                                                    v-if="isChapterCompletedInReader(ch, idx, readerEdition.toc)"
-                                                    class="h-3.5 w-3.5"
-                                                />
-                                                <Lock
-                                                    v-else-if="!isReaderPageUnlocked(ch.page || 1)"
-                                                    class="h-3 w-3"
-                                                />
-                                                <span v-else>{{ idx + 1 }}</span>
+                                                p.{{ ch.page || 1 }}
                                             </span>
-
-                                            <div class="min-w-0">
-                                                <p class="font-semibold leading-snug line-clamp-2">
-                                                    {{ ch.title }}
-                                                </p>
-                                                <span
-                                                    v-if="isChapterActiveInReader(ch, idx, readerEdition.toc)"
-                                                    class="inline-block mt-1 text-[10px] font-semibold text-sky-400"
-                                                >
-                                                    • Leyendo ahora
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        <span class="font-mono text-[11px] text-slate-400 shrink-0">
-                                            P.{{ ch.page || 1 }}
-                                        </span>
-                                    </button>
+                                        </button>
+                                    </div>
                                 </template>
-                                <div v-else class="text-xs text-slate-500 py-10 text-center px-4">
-                                    Esta edición aún no tiene capítulos detallados en el índice.
+                                <div
+                                    v-else
+                                    class="text-xs py-10 text-center px-4"
+                                    :class="isDayReader ? 'text-slate-500' : 'text-slate-400'"
+                                >
+                                    {{
+                                        readerTocSearch.trim()
+                                            ? 'No hay coincidencias en el temario.'
+                                            : 'Esta edición aún no tiene capítulos detallados en el índice.'
+                                    }}
                                 </div>
                             </div>
                         </aside>

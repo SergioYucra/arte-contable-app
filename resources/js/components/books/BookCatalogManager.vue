@@ -190,7 +190,19 @@ const editionForm = ref({
 const editionFormErrors = ref({});
 const isSavingEdition = ref(false);
 
+const TOC_LEVEL_OPTIONS = [
+    { value: 1, label: 'Tema' },
+    { value: 2, label: 'Subtema' },
+    { value: 3, label: 'Subtítulo' },
+];
+
+function normalizeTocLevel(level) {
+    const parsed = Number(level);
+    return parsed === 2 || parsed === 3 ? parsed : 1;
+}
+
 const tocRows = ref([]);
+const newTocLevel = ref(1);
 const newTocTitle = ref('');
 const newTocPage = ref('');
 const tocErrors = ref({});
@@ -239,6 +251,7 @@ function hydrateEditionState(edition) {
         uid: `${edition.id}-${idx}-${Date.now()}`,
         title: row.title || '',
         page: row.page ?? 1,
+        level: normalizeTocLevel(row.level),
     }));
 }
 
@@ -805,11 +818,15 @@ function cancelPdfUpload() {
 
 // --- Índice de temas (TOC) ---
 function addTocRow() {
+    const level = normalizeTocLevel(newTocLevel.value);
     const title = newTocTitle.value.trim();
+    const lastRow = tocRows.value[tocRows.value.length - 1];
     const suggestedPage = newTocPage.value
         ? Number(newTocPage.value)
-        : tocRows.value.length > 0
-          ? Number(tocRows.value[tocRows.value.length - 1].page) + 1
+        : lastRow
+          ? level > normalizeTocLevel(lastRow.level)
+            ? Number(lastRow.page)
+            : Number(lastRow.page) + 1
           : 1;
 
     if (!title) {
@@ -828,6 +845,7 @@ function addTocRow() {
         uid: `new-${Date.now()}-${Math.random()}`,
         title,
         page: suggestedPage,
+        level,
     });
 
     newTocTitle.value = '';
@@ -839,7 +857,11 @@ function removeTocRow(index) {
 }
 
 function sortTocRows() {
-    tocRows.value.sort((a, b) => Number(a.page || 0) - Number(b.page || 0));
+    tocRows.value.sort((a, b) => {
+        const pageDiff = Number(a.page || 0) - Number(b.page || 0);
+        if (pageDiff !== 0) return pageDiff;
+        return normalizeTocLevel(a.level) - normalizeTocLevel(b.level);
+    });
 }
 
 async function saveToc() {
@@ -867,6 +889,7 @@ async function saveToc() {
         const payload = tocRows.value.map((row) => ({
             title: row.title.trim(),
             page: Number(row.page),
+            level: normalizeTocLevel(row.level),
         }));
 
         const { data } = await axios.put(edition.update_toc_url, { toc: payload });
@@ -1729,8 +1752,8 @@ onBeforeUnmount(() => {
                         <p class="text-xs text-muted mt-0.5">
                             {{
                                 selectedEdition.total_pages > 0
-                                    ? `Rango permitido: páginas 1 a ${selectedEdition.total_pages}. Al guardar se ordena automáticamente por página.`
-                                    : 'Agrega los capítulos y su página de inicio. Se ordenarán automáticamente al guardar.'
+                                    ? `Rango permitido: páginas 1 a ${selectedEdition.total_pages}. Organiza en Tema → Subtema → Subtítulo; al guardar se ordena automáticamente por página.`
+                                    : 'Agrega temas, subtemas y subtítulos con su página de inicio. Se ordenarán automáticamente al guardar.'
                             }}
                         </p>
                     </div>
@@ -1761,15 +1784,34 @@ onBeforeUnmount(() => {
                     {{ tocErrors.general }}
                 </BaseAlert>
 
-                <!-- Fila rápida para añadir temas -->
+                <!-- Fila rápida para añadir temas, subtemas o subtítulos -->
                 <div class="p-3 sm:p-3.5 rounded-brand bg-background border border-border space-y-2">
                     <div class="flex flex-col sm:flex-row gap-2 sm:gap-2.5">
+                        <select
+                            v-model.number="newTocLevel"
+                            aria-label="Nivel del índice"
+                            class="sm:w-32 px-3 py-2.5 sm:py-2 text-sm bg-surface border border-border rounded-brand text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                        >
+                            <option
+                                v-for="opt in TOC_LEVEL_OPTIONS"
+                                :key="opt.value"
+                                :value="opt.value"
+                            >
+                                {{ opt.label }}
+                            </option>
+                        </select>
                         <input
                             v-model="newTocTitle"
                             type="text"
                             maxlength="180"
                             enterkeyhint="next"
-                            placeholder="Ej. Capítulo 1: Ecuación contable fundamental"
+                            :placeholder="
+                                newTocLevel === 1
+                                    ? 'Ej. Tema 1: Ecuación contable fundamental'
+                                    : newTocLevel === 2
+                                      ? 'Ej. 1.1 Activo, pasivo y patrimonio'
+                                      : 'Ej. 1.1.1 Clasificación del activo corriente'
+                            "
                             class="flex-1 min-w-0 px-3 py-2.5 sm:py-2 text-sm bg-surface border border-border rounded-brand text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                             @keydown.enter.prevent="addTocRow"
                         />
@@ -1808,9 +1850,30 @@ onBeforeUnmount(() => {
                     <div
                         v-for="(row, idx) in tocRows"
                         :key="row.uid"
-                        class="p-3 bg-surface flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-2.5"
+                        class="p-3 flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-2.5 transition-colors"
+                        :class="
+                            normalizeTocLevel(row.level) === 2
+                                ? 'bg-surface/80 pl-5 sm:pl-8'
+                                : normalizeTocLevel(row.level) === 3
+                                  ? 'bg-surface/60 pl-8 sm:pl-14'
+                                  : 'bg-surface'
+                        "
                     >
                         <span class="text-xs font-semibold text-muted w-7 shrink-0">#{{ idx + 1 }}</span>
+
+                        <select
+                            v-model.number="row.level"
+                            aria-label="Nivel del tema"
+                            class="w-28 shrink-0 px-2.5 py-2 sm:py-1.5 text-xs font-medium bg-background border border-border rounded-brand text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                        >
+                            <option
+                                v-for="opt in TOC_LEVEL_OPTIONS"
+                                :key="opt.value"
+                                :value="opt.value"
+                            >
+                                {{ opt.label }}
+                            </option>
+                        </select>
 
                         <input
                             v-model="row.title"
@@ -1818,6 +1881,7 @@ onBeforeUnmount(() => {
                             maxlength="180"
                             aria-label="Título del tema"
                             class="flex-1 min-w-0 px-3 py-2 sm:py-1.5 text-sm bg-background border border-border rounded-brand text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                            :class="normalizeTocLevel(row.level) === 1 ? 'font-semibold' : normalizeTocLevel(row.level) === 2 ? 'font-medium' : 'text-xs sm:text-sm'"
                         />
 
                         <div class="w-full sm:w-auto pl-9 sm:pl-0 flex items-center justify-between sm:justify-start gap-2">

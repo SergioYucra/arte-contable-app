@@ -302,18 +302,33 @@ class LibraryController extends Controller
             return null;
         }
 
+        $topicTitle = '';
         $matchedTitle = null;
+        $matchedLevel = 1;
+
         foreach ($toc as $entry) {
             $entryPage = isset($entry['page']) ? (int) $entry['page'] : 0;
             $entryTitle = isset($entry['title']) && is_string($entry['title']) ? trim($entry['title']) : '';
+            $entryLevel = isset($entry['level']) ? (int) $entry['level'] : 1;
 
-            if ($entryTitle !== '' && $entryPage <= $page) {
-                $matchedTitle = $entryTitle;
+            if ($entryTitle === '' || $entryPage > $page) {
+                continue;
             }
+
+            if ($entryLevel <= 1) {
+                $topicTitle = $entryTitle;
+            }
+
+            $matchedTitle = $entryTitle;
+            $matchedLevel = $entryLevel;
         }
 
         if ($matchedTitle === null && isset($toc[0]['title']) && is_string($toc[0]['title'])) {
             return trim($toc[0]['title']);
+        }
+
+        if ($matchedTitle !== null && $matchedLevel > 1 && $topicTitle !== '' && $topicTitle !== $matchedTitle) {
+            return "{$topicTitle} · {$matchedTitle}";
         }
 
         return $matchedTitle;

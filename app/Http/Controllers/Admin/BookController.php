@@ -319,6 +319,9 @@ class BookController extends Controller
             $sanitized[] = [
                 'title' => $this->sanitizeSingleLine($item['title'] ?? ''),
                 'page' => $item['page'] ?? null,
+                'level' => array_key_exists('level', $item) && $item['level'] !== null && $item['level'] !== ''
+                    ? $item['level']
+                    : 1,
             ];
         }
 
@@ -328,9 +331,11 @@ class BookController extends Controller
             'toc' => ['present', 'array', 'max:250'],
             'toc.*.title' => ['required', 'string', 'min:1', 'max:180'],
             'toc.*.page' => ['required', 'integer', 'min:1', 'max:2000'],
+            'toc.*.level' => ['required', 'integer', 'in:1,2,3'],
         ], [
             'toc.*.title.required' => 'Cada fila del índice debe incluir el título del tema.',
             'toc.*.page.required' => 'Indica el número de página de inicio para cada tema.',
+            'toc.*.level.in' => 'Cada fila del índice debe ser Tema (1), Subtema (2) o Subtítulo (3).',
         ]);
 
         $normalized = [];
@@ -345,10 +350,11 @@ class BookController extends Controller
             $normalized[] = [
                 'title' => (string) $item['title'],
                 'page' => $page,
+                'level' => (int) $item['level'],
             ];
         }
 
-        usort($normalized, static fn (array $a, array $b): int => $a['page'] <=> $b['page']);
+        usort($normalized, static fn (array $a, array $b): int => [$a['page'], $a['level']] <=> [$b['page'], $b['level']]);
 
         $edition->update(['toc_json' => array_values($normalized)]);
 

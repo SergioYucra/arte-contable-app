@@ -300,15 +300,30 @@ class BookControllerTest extends TestCase
             base64_decode('UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==', true) ?: ''
         );
 
-        // 1. Ordenamiento automático del índice por página
+        // 1. Ordenamiento automático del índice por página y desempate por nivel (Tema -> Subtema -> Subtítulo)
         $this->actingAs($admin)->putJson(route('admin.books.editions.toc', $edition->id), [
             'toc' => [
+                ['title' => '1.1.1 Clasificación', 'page' => 3, 'level' => 3],
                 ['title' => 'Tema 2: Costos Indirectos', 'page' => 12],
-                ['title' => 'Tema 1: Materia Prima', 'page' => 3],
+                ['title' => 'Tema 1: Materia Prima', 'page' => 3, 'level' => 1],
+                ['title' => '1.1 Concepto', 'page' => 3, 'level' => 2],
             ],
         ])->assertOk()
-            ->assertJsonPath('edition.toc.0.page', 3)
-            ->assertJsonPath('edition.toc.1.page', 12);
+            ->assertJsonPath('edition.toc.0.title', 'Tema 1: Materia Prima')
+            ->assertJsonPath('edition.toc.0.level', 1)
+            ->assertJsonPath('edition.toc.1.title', '1.1 Concepto')
+            ->assertJsonPath('edition.toc.1.level', 2)
+            ->assertJsonPath('edition.toc.2.title', '1.1.1 Clasificación')
+            ->assertJsonPath('edition.toc.2.level', 3)
+            ->assertJsonPath('edition.toc.3.page', 12)
+            ->assertJsonPath('edition.toc.3.level', 1);
+
+        // 1b. Rechaza un nivel fuera de 1..3
+        $this->actingAs($admin)->putJson(route('admin.books.editions.toc', $edition->id), [
+            'toc' => [
+                ['title' => 'Nivel Inválido', 'page' => 1, 'level' => 4],
+            ],
+        ])->assertStatus(422);
 
         // 2. Rechaza página fuera del rango total cargado (25 > 20)
         $this->actingAs($admin)->putJson(route('admin.books.editions.toc', $edition->id), [

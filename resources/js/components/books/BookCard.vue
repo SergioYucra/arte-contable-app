@@ -77,9 +77,19 @@ const tocItems = computed(() => {
     return Array.isArray(toc) ? toc : [];
 });
 
-const tocItemsCount = computed(() => tocItems.value.length);
+const mainTopics = computed(() =>
+    tocItems.value.filter((item) => Number(item?.level || 1) === 1)
+);
 
-const previewChapters = computed(() => tocItems.value.slice(0, 2));
+const tocItemsCount = computed(() => tocItems.value.length);
+const mainTopicsCount = computed(() =>
+    mainTopics.value.length > 0 ? mainTopics.value.length : tocItemsCount.value
+);
+
+const previewChapters = computed(() => {
+    const source = mainTopics.value.length > 0 ? mainTopics.value : tocItems.value;
+    return source.slice(0, 3);
+});
 
 const estimatedHours = computed(() => {
     if (totalPages.value <= 0) return null;
@@ -337,8 +347,12 @@ function handleOpenReader() {
                         <ListTree class="h-3.5 w-3.5 text-primary" />
                         <span>Ver índice de contenidos</span>
                     </span>
-                    <span class="font-mono text-[10.5px] text-primary">
-                        {{ tocItemsCount > 0 ? `${tocItemsCount} temas` : 'Explorar' }} &rarr;
+                    <span class="font-mono text-[10.5px] text-primary tabular-nums">
+                        <template v-if="tocItemsCount > 0">
+                            {{ mainTopicsCount }} {{ mainTopicsCount === 1 ? 'tema' : 'temas' }}<template v-if="tocItemsCount > mainTopicsCount"> · {{ tocItemsCount }} apts.</template>
+                        </template>
+                        <template v-else>Explorar</template>
+                        &rarr;
                     </span>
                 </button>
 

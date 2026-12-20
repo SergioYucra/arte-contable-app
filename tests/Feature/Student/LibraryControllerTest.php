@@ -201,4 +201,23 @@ class LibraryControllerTest extends TestCase
         ]));
         $unlockedRes->assertOk();
     }
+
+    public function test_three_level_toc_resolves_topic_and_subtitle_in_current_chapter(): void
+    {
+        $this->edition->update([
+            'toc_json' => [
+                ['title' => 'Tema 1: Fundamentos', 'page' => 1, 'level' => 1],
+                ['title' => '1.1 Ecuación contable', 'page' => 3, 'level' => 2],
+                ['title' => '1.1.1 Activo corriente', 'page' => 5, 'level' => 3],
+            ],
+        ]);
+
+        $response = $this->actingAs($this->student)->postJson(
+            route('library.editions.progress', $this->edition->id),
+            ['last_page' => 6]
+        );
+
+        $response->assertOk()
+            ->assertJsonPath('reading_state.current_chapter', 'Tema 1: Fundamentos · 1.1.1 Activo corriente');
+    }
 }
