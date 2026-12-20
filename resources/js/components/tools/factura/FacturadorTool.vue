@@ -110,6 +110,12 @@ function imprimirPdf() {
         min-width: 0 !important;
         max-width: 100% !important;
         width: 100% !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .facturador-print-root .factura-sheet * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 }
 </style>

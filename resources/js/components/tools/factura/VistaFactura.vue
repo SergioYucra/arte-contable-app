@@ -104,7 +104,7 @@ const etiquetaReferencia = computed(() => {
             <!-- Tabla de ítems (7 columnas) -->
             <table class="w-full border-collapse border border-black text-[10px]">
                 <thead>
-                    <tr class="bg-[#002060] text-white font-bold text-center">
+                    <tr class="factura-items-head bg-[#002060] text-white font-bold text-center">
                         <th class="border border-black px-1.5 py-1.5 w-[13%]">CÓDIGO PRODUCTO / SERVICIO</th>
                         <th class="border border-black px-1.5 py-1.5 w-[9%]">CANTIDAD</th>
                         <th class="border border-black px-1.5 py-1.5 w-[15%]">UNIDAD DE MEDIDA</th>
@@ -222,3 +222,21 @@ const etiquetaReferencia = computed(() => {
         </div>
     </div>
 </template>
+
+<style scoped>
+.factura-sheet,
+.factura-sheet * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+@media print {
+    .factura-items-head,
+    .factura-items-head th {
+        background-color: #002060 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+</style>
