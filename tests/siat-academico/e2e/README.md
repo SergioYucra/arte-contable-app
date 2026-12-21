@@ -9,7 +9,7 @@ trae Node y con un `playwright-core` que ya esté instalado en la máquina.
 
 ## Qué prueban
 
-Son dos archivos. `simulador.e2e.cjs` (7 pruebas):
+Son tres archivos. `simulador.e2e.cjs` (7 pruebas):
 
 1. Quien no tiene membresía ve la invitación y no puede abrir la página, los archivos ni los datos.
 2. El circuito del mes: facturar, confirmar compras, consolidar, presentar los formularios 200 y
@@ -30,6 +30,18 @@ que aparecieron al comparar con el paquete original de Max. Mi Situación Tribut
 práctica, historial de procesos, campanas del buzón con su contador, avances archivados y
 "Retomar", direcciones directas y botón Atrás, y datos de usuario. Usa su propia cuenta
 (`siat.e2e.ceci`) para no cambiar lo que suponen las otras pruebas.
+
+`impresion.e2e.cjs` (2 pruebas): **lo que sale al imprimir**. Genera el PDF que saldría (con el
+medio de impresión, como el navegador) y lo lee con el `pdfjs-dist` del proyecto. Nació el
+20/12/2026, cuando la hoja del Balance de apertura salía en blanco sin que ninguna prueba lo
+notara: las pruebas pulsaban "Imprimir" pero nunca miraban la hoja.
+
+1. Simulador: extracto, certificado del RNC, constancia del RCV y certificación del F-200 tienen
+   su contenido y ningún texto a menos de 5 mm del borde del papel; la factura y el documento del
+   buzón salen en una sola hoja A4. Usa la cuenta `siat.e2e.beto` y le hace el circuito del mes.
+2. Herramientas de la app: la hoja del Balance de apertura trae el balance, la empresa y
+   "CUADRA", y la primera página trae los datos de la empresa (no solo el título). Esta prueba
+   necesita que `public/build` esté compilado con el código actual.
 
 Cada prueba falla también si hubo errores de la página, de la consola o respuestas 5xx del
 servidor (salvo los estados que la prueba provoca a propósito).
@@ -61,7 +73,13 @@ Contra una copia **local o de prueba** de la app, nunca contra producción.
    Si `playwright-core` está instalado de forma global o en el proyecto, `PLAYWRIGHT_CORE` se
    puede omitir. Necesita su Chromium (`npx playwright install chromium` con la misma versión).
 
-Tarda unos 4 minutos. Volver a correr el paso 2 antes de cada vuelta.
+Tarda unos 6 minutos. Volver a correr el paso 2 antes de cada vuelta.
+
+Hay pasos que esperan un tiempo fijo (por ejemplo, 1,5 s para el aviso de "Otra pestaña guardó
+cambios"). Con un servidor lento fallan sin que haya un error en la app: con el servidor de PHP
+sobre una carpeta de Windows montada en Docker, cada pedido tarda unos 2 s. Levantarlo con
+`-d opcache.validate_timestamps=0 -d realpath_cache_size=4096K` (unos 0,3 s por pedido) y
+reiniciarlo después de cambiar archivos PHP.
 
 ## Con SQLite en local
 
