@@ -1,10 +1,6 @@
 {
-  "_BalancePrintSheet-CQtlhyF7.css": {
-    "file": "assets/BalancePrintSheet-CQtlhyF7.css",
-    "src": "_BalancePrintSheet-CQtlhyF7.css"
-  },
-  "_BalancePrintSheet-W3dgXZ9-.js": {
-    "file": "assets/BalancePrintSheet-W3dgXZ9-.js",
+  "_BalancePrintSheet-BblbxO73.js": {
+    "file": "assets/BalancePrintSheet-BblbxO73.js",
     "name": "BalancePrintSheet",
     "isDynamicEntry": true,
     "imports": [
@@ -15,8 +11,12 @@
       "_vendor-vue-BFQ6euZo.js"
     ],
     "css": [
-      "assets/BalancePrintSheet-CQtlhyF7.css"
+      "assets/BalancePrintSheet-CujfRb_-.css"
     ]
+  },
+  "_BalancePrintSheet-CujfRb_-.css": {
+    "file": "assets/BalancePrintSheet-CujfRb_-.css",
+    "src": "_BalancePrintSheet-CujfRb_-.css"
   },
   "_ChequeDocumento-D3RQRuPl.css": {
     "file": "assets/ChequeDocumento-D3RQRuPl.css",
@@ -108,7 +108,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-B7Bolt46.js",
+    "file": "assets/app-BJwj44pL.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -159,7 +159,7 @@
       "resources/js/components/subscriptions/SubscriptionSummary.vue",
       "resources/js/components/tools/balance-apertura/BalanceAperturaTool.vue",
       "resources/js/components/tools/balance-apertura/BalanceDocument.vue",
-      "_BalancePrintSheet-W3dgXZ9-.js",
+      "_BalancePrintSheet-BblbxO73.js",
       "resources/js/components/tools/cheque/ChequeCalculadora.vue",
       "_ChequeDocumento-DEzx-R8B.js",
       "resources/js/components/tools/factura/FacturadorTool.vue",
@@ -203,7 +203,7 @@
     ]
   },
   "resources/js/components/StudentCalculatorsCatalog.vue": {
-    "file": "assets/StudentCalculatorsCatalog-DiKRRAQt.js",
+    "file": "assets/StudentCalculatorsCatalog-Wu4LfupD.js",
     "name": "StudentCalculatorsCatalog",
     "src": "resources/js/components/StudentCalculatorsCatalog.vue",
     "isDynamicEntry": true,
@@ -276,7 +276,7 @@
     ]
   },
   "resources/js/components/StudentToolsCatalog.vue": {
-    "file": "assets/StudentToolsCatalog-B9nJvODq.js",
+    "file": "assets/StudentToolsCatalog-D1vTKoZO.js",
     "name": "StudentToolsCatalog",
     "src": "resources/js/components/StudentToolsCatalog.vue",
     "isDynamicEntry": true,
@@ -353,7 +353,7 @@
     ]
   },
   "resources/js/components/books/BookCatalogManager.vue": {
-    "file": "assets/BookCatalogManager-BTTSndn8.js",
+    "file": "assets/BookCatalogManager-CZB326ru.js",
     "name": "BookCatalogManager",
     "src": "resources/js/components/books/BookCatalogManager.vue",
     "isDynamicEntry": true,
@@ -747,7 +747,7 @@
     ]
   },
   "resources/js/components/tools/balance-apertura/BalanceAperturaTool.vue": {
-    "file": "assets/BalanceAperturaTool-48EygvCY.js",
+    "file": "assets/BalanceAperturaTool-B374oZ9m.js",
     "name": "BalanceAperturaTool",
     "src": "resources/js/components/tools/balance-apertura/BalanceAperturaTool.vue",
     "isDynamicEntry": true,
@@ -756,14 +756,14 @@
       "resources/js/components/ui/BaseAlert.vue",
       "resources/js/components/calculators/shared/MoneyField.vue",
       "resources/js/components/tools/balance-apertura/BalanceDocument.vue",
-      "_BalancePrintSheet-W3dgXZ9-.js",
+      "_BalancePrintSheet-BblbxO73.js",
       "_formatters-CmfbUg6s.js",
       "_shared-bd9KutgM.js",
       "_vendor-icons-DRId6qQT.js",
       "__plugin-vue_export-helper-DlAUqK2U.js"
     ],
     "css": [
-      "assets/BalanceAperturaTool-pfzZncdQ.css"
+      "assets/BalanceAperturaTool-SNu-clii.css"
     ]
   },
   "resources/js/components/tools/balance-apertura/BalanceDocument.vue": {
