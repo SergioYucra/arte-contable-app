@@ -137,6 +137,37 @@ En el manual de uso aparecieron "Gestión 2025" y "Gestión 2026" pegados, y "Re
   trae código) y una e2e que mide la guía, el pie de las ventanas y la pantalla de pagos
   anticipados en 1440 y 390 px. Sin los arreglos, la e2e falla: "Gestión 2025 y Gestión 2026 a 0 px".
 
+## Impresión y descargas (20/12/2026)
+
+La hoja del **Balance de apertura** (Herramientas) salía en blanco al pulsar "Imprimir o guardar
+PDF", y ninguna revisión lo había notado. Se repasó todo lo que el PR imprime o descarga.
+
+- **Por qué se escapó:** las pruebas y los recorridos pulsaban "Imprimir", pero nunca miraban la
+  hoja. El recorrido de diseño del 18/12 cambiaba `window.print` por una función vacía para que no
+  se abriera la ventana. Además, la revisión completa cubrió el simulador, no Herramientas. El
+  balance se probó a mano el 18/11 a las 22:52; Factura, Recibo y Cheque se unieron a las 23:18 y
+  el PR se aceptó a las 23:19, sin volver a imprimir.
+- **Cómo se revisó ahora:** el mismo recorrido de todas las pantallas y ventanas, pero cada
+  "Imprimir" se convierte en el PDF que saldría (con el medio de impresión, como el navegador) y
+  cada descarga se guarda. Después se lee cada PDF: páginas, texto y distancia del texto al borde
+  del papel. Con el avance de un mes completo y con los cinco contribuyentes de la guía, como
+  estudiante y como docente; en modo claro y oscuro, con y sin "Gráficos de fondo".
+- **Qué se encontró y cómo quedó:**
+
+| # | Qué pasaba | Cómo quedó | Prueba |
+| --- | --- | --- | --- |
+| 7 | **Balance de apertura:** la hoja salía en blanco. Factura, Recibo y Cheque se cargan en la misma página y esconden todo al imprimir (`body * { visibility: hidden }`), también la hoja del balance. | La hoja del balance fuerza su propia visibilidad. No se tocan los archivos de esas herramientas. | `impresion.e2e.cjs` |
+| 8 | **Balance de apertura:** ya con contenido, la primera página salía solo con el título; el recuadro de datos no se podía partir y pasaba entero a la segunda. | El recuadro continúa en la hoja siguiente; campos, filas y grupos no se cortan. | `impresion.e2e.cjs` |
+| 9 | **Simulador:** el extracto tributario y el certificado del RNC salían con el texto a 0 mm del borde del papel, que la impresora corta. La regla "A4 sin margen" del buzón valía para todo. | Vuelven los 10 mm de Max; las hojas A4 que dibuja el simulador siguen sin margen (`ajustes-app.css`, `PARCHES.md`). | `impresion.e2e.cjs` (falla sin el ajuste: "0.0 mm del borde izquierdo") y `SimulatorPageTest` |
+
+- **Lo que está bien:** cada botón "Imprimir" del simulador abre la impresión y la hoja trae su
+  contenido; el modo oscuro imprime el mismo texto que el claro. Las descargas abren y traen datos:
+  PDF de formularios, constancias y reportes; Excel; y CSV en UTF-8 con su marca inicial, que Excel
+  necesita para mostrar bien las tildes.
+- **Pruebas e2e frágiles (no es una falla de la app):** con un servidor lento (unos 2 s por pedido)
+  fallaron dos pruebas que esperan un tiempo fijo; con el servidor normal pasan las 16. Anotado en
+  `tests/siat-academico/e2e/README.md`.
+
 ## Lo que queda anotado, sin arreglar
 
 - **"Salir" con un pedido en curso:** si una revisión de la cuenta termina justo después de "Salir",
@@ -148,6 +179,16 @@ En el manual de uso aparecieron "Gestión 2025" y "Gestión 2026" pegados, y "Re
 - **Para Max** (sus pantallas no se cambian):
   - El aviso "Guardado en mi cuenta" tapa la esquina inferior derecha unos 2 s.
   - Los espacios vacíos de favoritos tienen poco contraste (axe).
+  - En modo oscuro y con "Gráficos de fondo" activado, el extracto se imprime con el fondo oscuro
+    de la pantalla. Esa opción viene apagada en el navegador; apagada, sale bien.
+  - Las hojas A4 del buzón y de la factura se dibujan de borde a borde; la impresora puede cortar
+    unos milímetros del recuadro. "Descargar PDF" entrega la misma hoja completa.
+- **Para Sergio** (Herramientas y Calculadoras, fuera de este módulo):
+  - Factura, Recibo, Cheque y las tres calculadoras que imprimen usan `body * { visibility: hidden }`
+    sin limitarlo a cuando están abiertas. Cualquier hoja nueva de esas páginas tiene que forzar su
+    visibilidad, como hace ahora el balance.
+  - Con "Gráficos de fondo" activado, detrás de Recibo, Cheque y las calculadoras sale el gris claro
+    del fondo de la app.
 
 ## Cómo repetir esta revisión
 
