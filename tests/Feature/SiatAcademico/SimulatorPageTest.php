@@ -231,13 +231,20 @@ class SimulatorPageTest extends SiatTestCase
         $this->get('/siat-academico/LEEME.md')->assertNotFound();
     }
 
-    public function test_the_design_adjustments_are_only_styles_for_the_screen(): void
+    public function test_the_design_adjustments_are_only_style_rules(): void
     {
         $css = (string) file_get_contents(SiatScreens::root().'/ajustes/'.SiatScreens::ADJUSTMENTS);
 
         // Sin pedidos a otros sitios ni código: solo reglas de diseño.
         $this->assertDoesNotMatchRegularExpression('/@import|url\s*\(|expression\s*\(|javascript:/i', $css);
         $this->assertStringContainsString('@media screen', $css);
+
+        // Para la impresión, solo el margen del papel: los 10 mm de Max para todo y la página A4 sin
+        // margen para las hojas que dibuja el simulador (lo comprueba impresion.e2e.cjs con el PDF).
+        $this->assertSame(1, preg_match('/@media print\s*\{(.*)\}\s*$/s', $css, $print));
+        $this->assertMatchesRegularExpression('/@page\s*\{[^}]*margin:\s*10mm/', $print[1]);
+        $this->assertMatchesRegularExpression('/@page hoja-a4\s*\{[^}]*margin:\s*0/', $print[1]);
+        $this->assertMatchesRegularExpression('/body:has\(\.bzViewer\)\s*\{\s*page:\s*hoja-a4;\s*\}/', $print[1]);
     }
 
     public function test_the_screens_are_the_ones_max_delivered_plus_the_noted_patch(): void

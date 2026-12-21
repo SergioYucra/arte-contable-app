@@ -37,7 +37,7 @@ cambia.
 
 Nació de la revisión de diseño del 18/12/2026: se recorrieron todas las pantallas y ventanas en
 1440, 1024, 768 y 360 px de ancho, midiendo la distancia entre botones y lo que se salía de la
-pantalla. Solo cambia separaciones y anchos:
+pantalla. En pantalla solo cambia separaciones y anchos:
 
 | Dónde | Qué pasaba | Ajuste |
 | --- | --- | --- |
@@ -52,6 +52,12 @@ pantalla. Solo cambia separaciones y anchos:
 | RC-IVA, pantallas de referencia, en el celular | La lista de opciones se salía por la derecha | Se ajusta al ancho |
 | Compras y Ventas en el celular | Botones apilados a 7 px, también entre la última lista del filtro y "Buscar" o "Verificar" | 10 a 11 px |
 | Guía de práctica en el celular | Los cinco contribuyentes a 5 px | 8 px |
+
+Y una para la impresión (revisión del 20/12/2026), al final de la hoja:
+
+| Dónde | Qué pasaba | Ajuste |
+| --- | --- | --- |
+| Todo lo que se imprime en el simulador | Max pide 10 mm de margen (`app.css`), pero la hoja del buzón pide "A4 sin margen" (`buzon.css`) y una regla de página vale para todo el simulador. El extracto tributario y el certificado del RNC salían con el texto a 0 mm del borde del papel, que la impresora corta | Vuelven los 10 mm para todo. Las hojas A4 que dibuja el simulador (documentos del buzón, factura, reporte de emisiones) usan una página propia, A4 y sin margen, como antes |
 
 Se dejaron como estaban, a propósito: las pestañas y los números de página, que van juntos como
 en el SIAT; los renglones de los menús laterales; y las tablas anchas, que en el celular se
