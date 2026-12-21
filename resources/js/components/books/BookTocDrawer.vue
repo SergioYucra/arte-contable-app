@@ -11,11 +11,13 @@ import {
     Lock,
     Search,
     Sparkles,
+    Star,
     StickyNote,
     Unlock,
     X,
 } from 'lucide-vue-next';
 import StudyNotebookPanel from '../notes/StudyNotebookPanel.vue';
+import BookReviewsPanel from './BookReviewsPanel.vue';
 
 const props = defineProps({
     modelValue: {
@@ -44,7 +46,7 @@ const props = defineProps({
     },
 });
 
-const emit = defineEmits(['update:modelValue', 'open-reader', 'notes-count-changed']);
+const emit = defineEmits(['update:modelValue', 'open-reader', 'notes-count-changed', 'review-updated']);
 
 const tocSearch = ref('');
 const activeTab = ref('toc');
@@ -82,7 +84,7 @@ watch(
         if (isOpen) {
             tocSearch.value = '';
             collapsedTopicKeys.value = [];
-            activeTab.value = props.initialTab === 'notes' ? 'notes' : 'toc';
+            activeTab.value = ['notes', 'reviews'].includes(props.initialTab) ? props.initialTab : 'toc';
             document.body.classList.add('overflow-hidden');
         } else {
             document.body.classList.remove('overflow-hidden');
@@ -348,6 +350,28 @@ function handleSelectChapter(item) {
                                     {{ edition.notes_count }}
                                 </span>
                             </button>
+
+                            <button
+                                type="button"
+                                role="tab"
+                                :aria-selected="activeTab === 'reviews'"
+                                class="inline-flex items-center gap-1.5 border-b-2 px-3 pb-2.5 text-xs font-semibold transition-colors"
+                                :class="
+                                    activeTab === 'reviews'
+                                        ? 'border-primary text-primary'
+                                        : 'border-transparent text-muted hover:text-foreground'
+                                "
+                                @click="activeTab = 'reviews'"
+                            >
+                                <Star class="h-3.5 w-3.5" />
+                                <span>Reseñas</span>
+                                <span
+                                    v-if="Number(book?.rating_count || 0) > 0"
+                                    class="rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary leading-none tabular-nums"
+                                >
+                                    {{ book.rating_count }}
+                                </span>
+                            </button>
                         </div>
 
                         <!-- Pestaña 1: Índice Temático -->
@@ -542,7 +566,7 @@ function handleSelectChapter(item) {
                         </template>
 
                         <!-- Pestaña 2: Mi cuaderno (StudyNotebookPanel) -->
-                        <div v-else-if="edition" class="flex-1 min-h-0 flex flex-col overflow-hidden">
+                        <div v-else-if="activeTab === 'notes' && edition" class="flex-1 min-h-0 flex flex-col overflow-hidden">
                             <StudyNotebookPanel
                                 :edition-id="edition.id"
                                 :current-page="edition.last_page > 0 ? edition.last_page : 0"
@@ -556,6 +580,15 @@ function handleSelectChapter(item) {
                                 @notes-count-changed="(payload) => emit('notes-count-changed', payload)"
                             />
                         </div>
+
+                        <!-- Pestaña 3: Reseñas y calificaciones -->
+                        <BookReviewsPanel
+                            v-else-if="activeTab === 'reviews' && book"
+                            :book="book"
+                            :edition="edition"
+                            @open-reader="(payload) => { emit('open-reader', payload); closeDrawer(); }"
+                            @review-updated="(payload) => emit('review-updated', payload)"
+                        />
 
                         <!-- Footer con CTA Paywall-Aware -->
                         <div class="p-4 sm:p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 flex flex-col sm:flex-row items-center gap-2.5">

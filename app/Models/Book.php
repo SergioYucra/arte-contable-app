@@ -73,6 +73,14 @@ class Book extends Model
     }
 
     /**
+     * Reseñas y calificaciones de estudiantes sobre el libro.
+     */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(BookReview::class);
+    }
+
+    /**
      * Configuración de auditoría inmutable (spatie/laravel-activitylog).
      */
     public function getActivitylogOptions(): LogOptions

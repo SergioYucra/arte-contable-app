@@ -269,10 +269,11 @@ const searchQuery = ref('');
 const catalogSearchRef = ref(null);
 const activeFilter = ref('all'); // 'all' | 'in_progress' | 'with_notes'
 
-// Slide-over Drawer del Índice de Contenidos (TOC)
+// Slide-over Drawer del Índice de Contenidos (TOC) y Reseñas
 const isTocDrawerOpen = ref(false);
 const tocDrawerBook = ref(null);
 const tocDrawerEdition = ref(null);
+const tocDrawerInitialTab = ref('toc');
 
 // Visor de Lectura Protegido Integrado (Reader Studio)
 const isReaderOpen = ref(false);
@@ -398,7 +399,34 @@ const heroRemainingMinutes = computed(() => {
 function openTocDrawer({ book, edition }) {
     tocDrawerBook.value = book;
     tocDrawerEdition.value = edition || getActiveEdition(book);
+    tocDrawerInitialTab.value = 'toc';
     isTocDrawerOpen.value = true;
+}
+
+function openReviewsDrawer({ book, edition }) {
+    tocDrawerBook.value = book;
+    tocDrawerEdition.value = edition || getActiveEdition(book);
+    tocDrawerInitialTab.value = 'reviews';
+    isTocDrawerOpen.value = true;
+}
+
+function handleReviewUpdated({ bookId, summary, my_review }) {
+    const target = catalogBooks.value.find((b) => Number(b.id) === Number(bookId));
+    if (target) {
+        target.rating_avg = summary?.rating_avg ?? 0;
+        target.rating_count = summary?.rating_count ?? 0;
+        target.rating_breakdown = summary?.breakdown ?? { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+        target.my_review = my_review ?? null;
+    }
+    if (tocDrawerBook.value && Number(tocDrawerBook.value.id) === Number(bookId)) {
+        tocDrawerBook.value = {
+            ...tocDrawerBook.value,
+            rating_avg: summary?.rating_avg ?? 0,
+            rating_count: summary?.rating_count ?? 0,
+            rating_breakdown: summary?.breakdown ?? { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 },
+            my_review: my_review ?? null,
+        };
+    }
 }
 
 function openHeroTocDrawer() {
@@ -1230,6 +1258,7 @@ onBeforeUnmount(() => {
                     :membership-url="membershipUrl"
                     @select-edition="handleSelectEdition"
                     @open-toc="openTocDrawer"
+                    @open-reviews="openReviewsDrawer"
                     @open-reader="openReader"
                 />
             </section>
@@ -1288,10 +1317,12 @@ onBeforeUnmount(() => {
             v-model="isTocDrawerOpen"
             :book="tocDrawerBook"
             :edition="tocDrawerEdition"
+            :initial-tab="tocDrawerInitialTab"
             :has-active-membership="hasActiveMembership"
             :membership-url="membershipUrl"
             @open-reader="openReader"
             @notes-count-changed="handleNotesCountChanged"
+            @review-updated="handleReviewUpdated"
         />
 
         <!-- ===============================================================

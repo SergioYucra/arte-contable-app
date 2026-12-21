@@ -24,10 +24,12 @@ import {
     ArrowUpDown,
     Sparkles,
     AlertTriangle,
+    MessageSquare,
 } from 'lucide-vue-next';
 import BaseModal from '../ui/BaseModal.vue';
 import BaseAlert from '../ui/BaseAlert.vue';
 import BaseToast from '../ui/BaseToast.vue';
+import AdminBookReviewsPanel from './AdminBookReviewsPanel.vue';
 import {
     inspectPdfFile,
     convertAndUploadPdfBatches,
@@ -1153,6 +1155,13 @@ onBeforeUnmount(() => {
                                 <span>{{ currentEditionOfBook(book).stored_pages_count }} págs.</span>
                                 <span>·</span>
                                 <span>{{ currentEditionOfBook(book).storage_human }}</span>
+                                <template v-if="Number(book.pending_reviews_count || 0) > 0">
+                                    <span>·</span>
+                                    <span class="inline-flex items-center gap-1 text-primary font-semibold">
+                                        <MessageSquare class="h-3 w-3" />
+                                        {{ book.pending_reviews_count }} sin responder
+                                    </span>
+                                </template>
                             </div>
                         </div>
                     </div>
@@ -1263,6 +1272,13 @@ onBeforeUnmount(() => {
                                 badge: selectedEdition ? selectedEdition.toc.length : 0,
                             },
                             { id: 'details', label: 'Ficha del libro', short: 'Ficha', icon: Settings2 },
+                            {
+                                id: 'reviews',
+                                label: 'Reseñas',
+                                short: 'Reseñas',
+                                icon: MessageSquare,
+                                badge: activeBook.pending_reviews_count || 0,
+                            },
                         ]"
                         :key="tab.id"
                         type="button"
@@ -2093,6 +2109,19 @@ onBeforeUnmount(() => {
                     </div>
                 </div>
             </form>
+
+            <!-- ============================================================ -->
+            <!-- PESTAÑA 4: RESEÑAS Y RESPUESTAS                             -->
+            <!-- ============================================================ -->
+            <AdminBookReviewsPanel
+                v-else-if="activeTab === 'reviews'"
+                :book="activeBook"
+                @pending-count-changed="({ bookId, pending_reviews_count }) => {
+                    const target = books.find((b) => Number(b.id) === Number(bookId));
+                    if (target) target.pending_reviews_count = pending_reviews_count;
+                }"
+                @notify="notify"
+            />
         </section>
 
         <!-- ================================================================ -->

@@ -33,6 +33,9 @@ class BookController extends Controller
             ->with([
                 'editions' => fn ($q) => $q->orderByDesc('is_current')->latest('id'),
             ])
+            ->withCount([
+                'reviews as pending_reviews_count' => fn ($q) => $q->whereNull('hidden_at')->whereNull('admin_reply'),
+            ])
             ->orderByRaw('deleted_at IS NOT NULL')
             ->latest('updated_at')
             ->get()
@@ -625,6 +628,8 @@ class BookController extends Controller
             'destroy_url' => route('admin.books.destroy', $book->id),
             'restore_url' => route('admin.books.restore', $book->id),
             'create_edition_url' => route('admin.books.editions.store', $book->id),
+            'reviews_index_url' => route('admin.books.reviews.index', $book->id),
+            'pending_reviews_count' => (int) ($book->pending_reviews_count ?? 0),
             'editions' => $book->editions
                 ->map(fn (BookEdition $ed): array => $this->formatEdition($ed))
                 ->values()

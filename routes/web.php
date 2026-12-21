@@ -2,12 +2,14 @@
 
 use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\BookController;
+use App\Http\Controllers\Admin\BookReviewController as AdminBookReviewController;
 use App\Http\Controllers\Admin\MembershipMemberController;
 use App\Http\Controllers\Admin\QuickLinkCategoryController;
 use App\Http\Controllers\Admin\QuickLinkController;
 use App\Http\Controllers\Admin\SubscriptionAdminController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Student\BookReviewController as StudentBookReviewController;
 use App\Http\Controllers\Student\CalculatorController;
 use App\Http\Controllers\Student\LibraryController;
 use App\Http\Controllers\Student\MembershipController;
@@ -87,6 +89,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware('throttle:30,1')
         ->name('library.notes.destroy');
 
+    // Reseñas y calificaciones de libros
+    Route::get('/biblioteca/libros/{book}/resenas', [StudentBookReviewController::class, 'index'])
+        ->whereNumber('book')
+        ->middleware('throttle:60,1,book-reviews-read')
+        ->name('library.books.reviews.index');
+    Route::put('/biblioteca/libros/{book}/resenas', [StudentBookReviewController::class, 'upsert'])
+        ->whereNumber('book')
+        ->middleware('throttle:20,1,book-reviews-write')
+        ->name('library.books.reviews.upsert');
+    Route::delete('/biblioteca/libros/{book}/resenas', [StudentBookReviewController::class, 'destroy'])
+        ->whereNumber('book')
+        ->middleware('throttle:20,1,book-reviews-delete')
+        ->name('library.books.reviews.destroy');
+
     // Membresía del estudiante. Cada límite lleva su propio nombre (tercer valor de throttle): sin él,
     // Laravel cuenta juntas todas las rutas con throttle de una misma persona, y quien acababa de leer
     // varias páginas de un libro recibía "demasiados intentos" al canjear un código o enviar su pago.
@@ -140,6 +156,24 @@ Route::middleware(['auth', 'verified', 'permission:manage-users'])
         Route::delete('/ediciones/{edition}/paginas', [BookController::class, 'purgePages'])->middleware('throttle:30,1')->name('books.editions.purge-pages');
         Route::delete('/ediciones/{edition}', [BookController::class, 'destroyEdition'])->middleware('throttle:30,1')->name('books.editions.destroy');
         Route::get('/ediciones/{edition}/paginas/{page}', [BookController::class, 'previewPage'])->whereNumber('page')->middleware('throttle:120,1')->name('books.editions.preview-page');
+
+        // Reseñas y respuestas del administrador
+        Route::get('/libros/{book}/resenas', [AdminBookReviewController::class, 'index'])
+            ->whereNumber('book')
+            ->middleware('throttle:60,1,admin-book-reviews-read')
+            ->name('books.reviews.index');
+        Route::put('/resenas/{review}/respuesta', [AdminBookReviewController::class, 'reply'])
+            ->whereNumber('review')
+            ->middleware('throttle:30,1,admin-book-reviews-reply')
+            ->name('books.reviews.reply');
+        Route::delete('/resenas/{review}/respuesta', [AdminBookReviewController::class, 'destroyReply'])
+            ->whereNumber('review')
+            ->middleware('throttle:30,1,admin-book-reviews-reply-delete')
+            ->name('books.reviews.reply.destroy');
+        Route::patch('/resenas/{review}/visibilidad', [AdminBookReviewController::class, 'toggleVisibility'])
+            ->whereNumber('review')
+            ->middleware('throttle:30,1,admin-book-reviews-visibility')
+            ->name('books.reviews.visibility');
 
         // Gestión de Suscripciones, Planes de Acceso y Solicitudes de Pago
         Route::get('/suscripciones', [SubscriptionAdminController::class, 'index'])->name('subscriptions.index');

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Student;
 use App\Http\Controllers\Controller;
 use App\Models\Book;
 use App\Models\BookEdition;
+use App\Models\BookReview;
 use App\Models\ReadingState;
 use App\Models\StudyNote;
 use App\Models\Subscription;
@@ -69,6 +70,17 @@ class LibraryController extends Controller
                 ->all();
         }
 
+        $bookIds = $booksCollection->pluck('id')->all();
+        $reviewSummaries = BookReview::summariesForBooks($bookIds);
+        $myReviewsByBook = empty($bookIds)
+            ? collect()
+            : BookReview::with(['user:id,name', 'replier:id,name'])
+                ->where('user_id', $user->id)
+                ->whereIn('book_id', $bookIds)
+                ->visible()
+                ->get()
+                ->keyBy('book_id');
+
         // 3. Formatear catálogo y detectar el libro en curso más reciente (Hero "Continuar Lectura")
         $continueReading = null;
         $latestReadingTimestamp = null;
@@ -78,6 +90,8 @@ class LibraryController extends Controller
             $readingStatesByEdition,
             $notesCountByEdition,
             $hasFullAccess,
+            $reviewSummaries,
+            $myReviewsByBook,
             &$continueReading,
             &$latestReadingTimestamp
         ): array {
@@ -163,6 +177,13 @@ class LibraryController extends Controller
                 ];
             })->values()->all();
 
+            $reviewSummary = $reviewSummaries[$book->id] ?? [
+                'rating_avg' => 0.0,
+                'rating_count' => 0,
+                'breakdown' => [5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0],
+            ];
+            $myReview = $myReviewsByBook->get($book->id);
+
             return [
                 'id' => $book->id,
                 'title' => $book->title,
@@ -171,6 +192,11 @@ class LibraryController extends Controller
                 'author_name' => $book->author_name,
                 'description' => $book->description ?? '',
                 'cover_url' => $coverUrl,
+                'rating_avg' => $reviewSummary['rating_avg'],
+                'rating_count' => $reviewSummary['rating_count'],
+                'rating_breakdown' => $reviewSummary['breakdown'],
+                'my_review' => $myReview?->toStudentArray($user->id),
+                'reviews_url' => route('library.books.reviews.index', $book->id),
                 'editions' => $formattedEditions,
             ];
         })->values()->all();

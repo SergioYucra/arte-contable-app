@@ -14,6 +14,7 @@ import {
     Sparkles,
     StickyNote,
 } from 'lucide-vue-next';
+import StarRating from './StarRating.vue';
 
 const props = defineProps({
     book: {
@@ -34,7 +35,7 @@ const props = defineProps({
     },
 });
 
-const emit = defineEmits(['select-edition', 'open-toc', 'open-reader']);
+const emit = defineEmits(['select-edition', 'open-toc', 'open-reviews', 'open-reader']);
 
 const editionsList = computed(() => {
     if (Array.isArray(props.book.editions) && props.book.editions.length > 0) {
@@ -259,6 +260,24 @@ function handleOpenReader() {
                 >
                     {{ book.title }}
                 </h3>
+
+                <!-- Calificación y reseñas -->
+                <button
+                    type="button"
+                    class="inline-flex items-center gap-1.5 text-[11px] text-muted hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                    @click="emit('open-reviews', { book, edition: activeEdition })"
+                >
+                    <StarRating :model-value="Number(book.rating_avg || 0)" readonly size="xs" />
+                    <span v-if="Number(book.rating_count || 0) > 0" class="font-mono tabular-nums font-medium text-foreground">
+                        {{ Number(book.rating_avg || 0).toFixed(1).replace('.', ',') }}
+                    </span>
+                    <span v-if="Number(book.rating_count || 0) > 0" class="tabular-nums">
+                        · {{ book.rating_count }} {{ Number(book.rating_count) === 1 ? 'reseña' : 'reseñas' }}
+                    </span>
+                    <span v-else class="underline decoration-border underline-offset-2">
+                        Sé el primero en opinar
+                    </span>
+                </button>
 
                 <!-- Breve descripción del libro (clamp de 2 líneas) -->
                 <p class="text-xs text-muted line-clamp-2 leading-relaxed min-h-[2.25rem]">
