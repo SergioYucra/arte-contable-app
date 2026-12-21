@@ -182,7 +182,14 @@ const stats = computed(() => [
 .hero p { margin: 7px 0 0; font-family: 'Lora', Georgia, serif; font-size: 16px; color: #5b6b82; line-height: 1.55; }
 
 .tool-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
-.card { background: #fff; border: 1px solid #e6ecf4; border-radius: 14px; overflow: hidden; break-inside: avoid; }
+/*
+ * El recuadro de datos es más alto que lo que queda de la primera hoja: si no se deja partir,
+ * el navegador lo pasa entero a la hoja siguiente y la primera queda casi en blanco.
+ * Se parte entre filas; lo que no se parte son los campos, las filas y los grupos de activos.
+ */
+.card { background: #fff; border: 1px solid #e6ecf4; border-radius: 14px; overflow: hidden; }
+.card__h { break-after: avoid; }
+.fld, .row2, .barow, .note { break-inside: avoid; }
 .card__h { padding: 16px 20px; border-bottom: 1px solid #eef2f7; font-size: 16px; font-weight: 700; color: #16305a; }
 .card__h.sub { border: 0; }
 .card__b { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
