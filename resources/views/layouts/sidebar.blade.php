@@ -85,6 +85,15 @@
                     <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
                 </x-slot:icon>
             </x-sidebar-link>
+
+            {{-- Simulador SIAT Académico: aparece según el interruptor de estreno (config/siat.php). --}}
+            @if (app(\App\Modules\SiatAcademico\Services\SiatAccess::class)->isVisibleTo($user))
+                <x-sidebar-link :href="route('siat.index')" :label="__('SIAT Académico')" :active="request()->routeIs('siat.*')">
+                    <x-slot:icon>
+                        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18" /><path d="M5 21V10" /><path d="M19 21V10" /><path d="M9.5 21V10" /><path d="M14.5 21V10" /><path d="M12 3 3 8v2h18V8z" /></svg>
+                    </x-slot:icon>
+                </x-sidebar-link>
+            @endif
         </div>
 
         @can('manage-users')

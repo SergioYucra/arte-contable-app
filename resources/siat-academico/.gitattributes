@@ -1,0 +1,2 @@
+# Las pantallas se guardan byte por byte, como las entregó Max: sin convertir saltos de línea.
+* -text

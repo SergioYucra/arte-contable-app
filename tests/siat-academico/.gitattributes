@@ -1,0 +1,2 @@
+# Son archivos de Max, sin cambios: se guardan byte por byte.
+*.cjs -text

@@ -526,5 +526,16 @@ const addBtn =
     body.con-balance-apertura .balance-print {
         display: block;
     }
+
+    /*
+     * Factura, Recibo y Cheque (que se cargan en la misma página de Herramientas) y algunas
+     * calculadoras traen un estilo global de impresión `body * { visibility: hidden }` para
+     * mostrar solo su propia hoja. Sin esto, ese estilo también escondía la hoja del balance
+     * y "Imprimir o guardar PDF" salía en blanco.
+     */
+    body.con-balance-apertura .balance-print,
+    body.con-balance-apertura .balance-print * {
+        visibility: visible !important;
+    }
 }
 </style>
