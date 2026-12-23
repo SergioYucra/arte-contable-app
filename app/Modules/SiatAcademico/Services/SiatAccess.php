@@ -18,10 +18,17 @@ class SiatAccess
 
     public const MEMBERS = 'miembros';
 
-    /** Posición del interruptor de estreno (config/siat.php). */
+    /**
+     * Posición del interruptor de estreno (config/siat.php). Vacío es lo mismo que no tenerlo:
+     * "miembros". Una palabra desconocida deja solo al personal.
+     */
     public function mode(): string
     {
         $mode = mb_strtolower(trim((string) config('siat.acceso')));
+
+        if ($mode === '') {
+            return self::MEMBERS;
+        }
 
         return in_array($mode, [self::OFF, self::STAFF, self::MEMBERS], true) ? $mode : self::STAFF;
     }

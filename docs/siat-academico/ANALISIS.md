@@ -263,7 +263,7 @@ Lista completa para ir marcando. Las tareas de "Contenido" dependen de lo que re
 | Pantallas | Las de Max, sin cambios, en `resources/siat-academico/` (fuera de la carpeta pública) | Max puede seguir mandando versiones nuevas. Solo se entregan a quien tiene acceso. |
 | Quién entra | Membresía vigente o personal administrativo | Respuesta por defecto a la pregunta 1 de Max. |
 | Docente | Quien tiene `manage-users` (SuperAdmin y Admin). Sin permiso nuevo. | Hay un solo administrador, y un permiso nuevo obligaba a tocar `CoreSecuritySeeder`, que modifica la rama `fix/revision-3`. Si hacen falta docentes que no sean administradores, se cambia en `SiatAccess::isTeacher()`. |
-| Estreno | Interruptor `SIAT_ACADEMICO_ACCESO`: `nadie`, `personal` o `miembros` | Por defecto `personal`: Max lo revisa en producción antes de abrirlo a los estudiantes. |
+| Estreno | Interruptor `SIAT_ACADEMICO_ACCESO`: `miembros`, `personal` o `nadie` | Por defecto `miembros` (cambió el 22/12/2026): con `personal`, una copia sin la variable no les mostraba el simulador a los estudiantes. `personal` sigue sirviendo para que solo lo vea el equipo. |
 | Logos y opciones "en desarrollo" | Como los mandó Max | Pedido del equipo: integrarlo igual. Queda pendiente lo que responda Max. |
 
 ### Qué hace cada parte
@@ -316,8 +316,10 @@ navegador:
 ### Para desplegar
 
 1. `php artisan migrate`: crea las dos tablas `siat_`. No toca tablas existentes.
-2. Variable `SIAT_ACADEMICO_ACCESO` en el `.env`. Sin ella queda en `personal` (solo
-   administradores). Para abrirlo a los estudiantes con membresía: `miembros`. Para apagarlo: `nadie`.
+2. Variable `SIAT_ACADEMICO_ACCESO` en el `.env` (opcional). Sin ella, o vacía, queda en `miembros`:
+   entran el personal y los estudiantes con membresía. Solo administradores: `personal`. Apagado:
+   `nadie`. Después de cambiarla, `php artisan config:clear` (con `config:cache` el `.env` no se relee).
+   Paso a paso para una copia local: `ACTIVAR.md`.
 3. Regenerar la compilación (`npm run build`) por los estilos de la página de presentación.
 4. `php artisan siat:verificar` tiene que decir que las pantallas coinciden.
 5. Revisar en el hosting:

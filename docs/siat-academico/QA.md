@@ -168,6 +168,32 @@ PDF", y ninguna revisión lo había notado. Se repasó todo lo que el PR imprime
   fallaron dos pruebas que esperan un tiempo fijo; con el servidor normal pasan las 16. Anotado en
   `tests/siat-academico/e2e/README.md`.
 
+## Estudiantes con membresía sin acceso en una copia local (22/12/2026)
+
+- **Qué pasó:** en una copia local, el administrador veía el simulador y un estudiante con membresía
+  no veía ni la entrada del menú. La presentación y el simulador le daban 404.
+- **Causa:** el interruptor `SIAT_ACADEMICO_ACCESO` no estaba en el `.env` de esa copia, y sin él
+  quedaba en `personal`, solo administradores. Era una decisión del plan: que Max lo viera antes que
+  los estudiantes. La membresía no tenía nada que ver; se revisa igual que en la biblioteca.
+- **Por qué no apareció en esta revisión:**
+  - todas las pruebas con navegador corrieron con `SIAT_ACADEMICO_ACCESO=miembros` puesto a mano en
+    el servidor de prueba;
+  - nadie miró, como estudiante, una copia con la configuración por defecto;
+  - la advertencia estaba solo en la descripción del PR, en "Antes de publicar en el hosting";
+  - con `personal`, el estudiante no ve ningún aviso, así que parecía una falla.
+- **Arreglo:** sin la variable, o vacía, ahora queda en `miembros`. `personal` y `nadie` siguen
+  sirviendo para cerrarlo. Una palabra mal escrita sigue dejándolo solo para el personal.
+- **Comprobado:** se reprodujo levantando la app sin la variable: el estudiante, sin menú y con 404.
+  Con el arreglo y sin la variable:
+  - el estudiante ve el menú y abre el simulador;
+  - la cuenta gratuita ve la invitación;
+  - el administrador entra como docente;
+  - la suite e2e completa pasa contra ese servidor.
+
+  Dos pruebas nuevas en `AccessTest` fallaban antes del arreglo. Una de ellas lee `config/siat.php`
+  sin la variable, sin importar el `.env` de la máquina.
+- **Para quien ya tiene una copia:** `ACTIVAR.md`.
+
 ## Lo que queda anotado, sin arreglar
 
 - **"Salir" con un pedido en curso:** si una revisión de la cuenta termina justo después de "Salir",

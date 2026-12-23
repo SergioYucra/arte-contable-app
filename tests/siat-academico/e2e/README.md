@@ -50,7 +50,8 @@ servidor (salvo los estados que la prueba provoca a propósito).
 
 Contra una copia **local o de prueba** de la app, nunca contra producción.
 
-1. El servidor tiene que tener `SIAT_ACADEMICO_ACCESO=miembros` y la base migrada.
+1. El servidor tiene que tener el simulador abierto a miembros (es lo que queda si `SIAT_ACADEMICO_ACCESO`
+   no está en el `.env`) y la base migrada.
 2. Preparar las cuentas de prueba (las crea o las reinicia y deja en cero su trabajo; se niega a
    correr con `APP_ENV=production`):
 

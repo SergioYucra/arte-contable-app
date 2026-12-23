@@ -135,6 +135,41 @@ class AccessTest extends SiatTestCase
         $this->api('GET', 'sesion')->assertNotFound();
     }
 
+    /**
+     * Una copia recién instalada no tiene SIAT_ACADEMICO_ACCESO en su .env. Antes quedaba en
+     * "personal" y los estudiantes con membresía no veían el simulador (reportado el 22/12/2026).
+     */
+    public function test_a_copy_without_the_switch_in_its_env_lets_members_in(): void
+    {
+        $mode = $this->switchFromConfigFile(null);
+        $this->assertSame(SiatAccess::MEMBERS, $mode);
+        config()->set('siat.acceso', $mode);
+
+        $member = $this->student();
+        $this->actingAs($member)->get('/dashboard')->assertOk()
+            ->assertSee(route('siat.index'))
+            ->assertSee('SIAT Académico');
+        $this->actingAs($member)->get('/siat-academico')->assertOk()->assertSee('Abrir el simulador');
+        $this->assertFalse($this->initialState($this->actingAs($member)->get('/siat-academico/abrir')->assertOk())['docente']);
+
+        $free = $this->student(member: false);
+        $this->actingAs($free)->get('/siat-academico')->assertOk()->assertSee('El simulador viene con la membresía.');
+        $this->actingAs($free)->get('/siat-academico/abrir')->assertRedirect(route('siat.index'));
+
+        $teacher = $this->teacher();
+        $this->assertTrue($this->initialState($this->actingAs($teacher)->get('/siat-academico/abrir')->assertOk())['docente']);
+    }
+
+    public function test_an_empty_switch_value_also_means_members(): void
+    {
+        $this->assertSame('', $this->switchFromConfigFile(''));
+
+        foreach (['', '  ', null] as $value) {
+            config()->set('siat.acceso', $value);
+            $this->assertSame(SiatAccess::MEMBERS, app(SiatAccess::class)->mode(), var_export($value, true));
+        }
+    }
+
     public function test_an_unknown_switch_value_falls_back_to_staff_only(): void
     {
         config()->set('siat.acceso', 'todos');
@@ -149,5 +184,38 @@ class AccessTest extends SiatTestCase
             ->assertSee(route('siat.index'))
             ->assertSee('SIAT Académico');
         $this->actingAs($this->student(member: false))->get('/dashboard')->assertOk()->assertSee(route('siat.index'));
+    }
+
+    /**
+     * Valor de "acceso" que da config/siat.php con la variable ausente (null) o con el valor dado,
+     * sin importar lo que tenga el .env de la máquina donde corren las pruebas.
+     */
+    private function switchFromConfigFile(?string $value): mixed
+    {
+        $name = 'SIAT_ACADEMICO_ACCESO';
+        $saved = [getenv($name), $_ENV[$name] ?? null, $_SERVER[$name] ?? null];
+
+        putenv($name);
+        unset($_ENV[$name], $_SERVER[$name]);
+
+        if ($value !== null) {
+            putenv($name.'='.$value);
+            $_ENV[$name] = $_SERVER[$name] = $value;
+        }
+
+        try {
+            return (require config_path('siat.php'))['acceso'];
+        } finally {
+            putenv($saved[0] === false ? $name : $name.'='.$saved[0]);
+            unset($_ENV[$name], $_SERVER[$name]);
+
+            if ($saved[1] !== null) {
+                $_ENV[$name] = $saved[1];
+            }
+
+            if ($saved[2] !== null) {
+                $_SERVER[$name] = $saved[2];
+            }
+        }
     }
 }
