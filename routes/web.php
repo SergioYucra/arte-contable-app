@@ -17,10 +17,13 @@ use App\Http\Controllers\Student\QuickLinkStudentController;
 use App\Http\Controllers\Student\StudyNoteController;
 use App\Http\Controllers\Student\ToolController;
 use App\Http\Controllers\Student\UfvController;
+use App\Modules\Dreams\Services\DreamBoardService;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', function (DreamBoardService $dreamBoardService) {
+    return view('welcome', [
+        'dreamBoard' => $dreamBoardService->getDailyBoard(auth()->id()),
+    ]);
 });
 
 Route::get('/sitemap.xml', function () {

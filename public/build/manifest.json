@@ -1,22 +1,22 @@
 {
-  "_BalancePrintSheet-CQtlhyF7.css": {
-    "file": "assets/BalancePrintSheet-CQtlhyF7.css",
-    "src": "_BalancePrintSheet-CQtlhyF7.css"
-  },
-  "_BalancePrintSheet-W3dgXZ9-.js": {
-    "file": "assets/BalancePrintSheet-W3dgXZ9-.js",
+  "_BalancePrintSheet-5G1iJA4C.js": {
+    "file": "assets/BalancePrintSheet-5G1iJA4C.js",
     "name": "BalancePrintSheet",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/components/tools/balance-apertura/BalanceDocument.vue",
       "_formatters-CmfbUg6s.js",
       "__plugin-vue_export-helper-DlAUqK2U.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-vue-BFQ6euZo.js"
     ],
     "css": [
       "assets/BalancePrintSheet-CQtlhyF7.css"
     ]
+  },
+  "_BalancePrintSheet-CQtlhyF7.css": {
+    "file": "assets/BalancePrintSheet-CQtlhyF7.css",
+    "src": "_BalancePrintSheet-CQtlhyF7.css"
   },
   "_ChequeDocumento-D3RQRuPl.css": {
     "file": "assets/ChequeDocumento-D3RQRuPl.css",
@@ -39,16 +39,16 @@
     "file": "assets/_plugin-vue_export-helper-DlAUqK2U.js",
     "name": "_plugin-vue_export-helper"
   },
-  "_catalogos-DPtUETmJ.js": {
-    "file": "assets/catalogos-DPtUETmJ.js",
+  "_catalogos-BrKettKX.js": {
+    "file": "assets/catalogos-BrKettKX.js",
     "name": "catalogos"
   },
   "_formatters-CmfbUg6s.js": {
     "file": "assets/formatters-CmfbUg6s.js",
     "name": "formatters"
   },
-  "_lazyItem-DAgmxj9F.js": {
-    "file": "assets/lazyItem-DAgmxj9F.js",
+  "_lazyItem-DUmPJWbG.js": {
+    "file": "assets/lazyItem-DUmPJWbG.js",
     "name": "lazyItem",
     "imports": [
       "resources/js/components/utilities/ItemLoadState.vue",
@@ -58,6 +58,17 @@
   "_parametros-DWqYOtko.js": {
     "file": "assets/parametros-DWqYOtko.js",
     "name": "parametros"
+  },
+  "_pdfProcessor-BQy-ZYEC.js": {
+    "file": "assets/pdfProcessor-BQy-ZYEC.js",
+    "name": "pdfProcessor",
+    "imports": [
+      "resources/js/app.js"
+    ],
+    "dynamicImports": [
+      "_vendor-pdf-CXrgPYz4.js",
+      "_vendor-pdf-CXrgPYz4.js"
+    ]
   },
   "_reciboHelpers-DHqRUzff.js": {
     "file": "assets/reciboHelpers-DHqRUzff.js",
@@ -71,8 +82,8 @@
     "file": "assets/ui-BXW-N31W.js",
     "name": "ui"
   },
-  "_vendor-icons-DRId6qQT.js": {
-    "file": "assets/vendor-icons-DRId6qQT.js",
+  "_vendor-icons-CtL0JMJU.js": {
+    "file": "assets/vendor-icons-CtL0JMJU.js",
     "name": "vendor-icons",
     "imports": [
       "_vendor-vue-BFQ6euZo.js"
@@ -99,7 +110,7 @@
     "src": "node_modules/pdfjs-dist/build/pdf.worker.min.mjs"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DKdiQylc.css",
+    "file": "assets/app-xFuf3XQx.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -108,7 +119,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-B7Bolt46.js",
+    "file": "assets/app-DO0WG7KO.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -126,11 +137,14 @@
       "resources/js/components/StudentToolsCatalog.vue",
       "resources/js/components/SubscriptionManager.vue",
       "resources/js/components/UserManagementTable.vue",
+      "resources/js/components/books/AdminBookReviewsPanel.vue",
       "resources/js/components/books/BookCard.vue",
       "resources/js/components/books/BookCatalogManager.vue",
       "resources/js/components/books/BookProtectionPanel.vue",
+      "resources/js/components/books/BookReviewsPanel.vue",
       "resources/js/components/books/BookTocDrawer.vue",
       "resources/js/components/books/LibrarySkeleton.vue",
+      "resources/js/components/books/StarRating.vue",
       "resources/js/components/calculators/actualizacion/ActualizacionCalculadora.vue",
       "resources/js/components/calculators/bono-antiguedad/BonoAntiguedadCalculator.vue",
       "resources/js/components/calculators/dep-amort/DepAmortCalculadora.vue",
@@ -139,6 +153,7 @@
       "resources/js/components/calculators/shared/CalculationSteps.vue",
       "resources/js/components/calculators/shared/MoneyField.vue",
       "resources/js/components/calculators/shared/SmnField.vue",
+      "resources/js/components/dreams/StudentDreamsJournal.vue",
       "resources/js/components/membership/MembershipFaq.vue",
       "resources/js/components/membership/MembershipHero.vue",
       "resources/js/components/membership/MembershipHistory.vue",
@@ -148,6 +163,12 @@
       "resources/js/components/membership/MembershipPlanCard.vue",
       "resources/js/components/membership/MembershipRedeemModal.vue",
       "resources/js/components/notes/StudyNotebookPanel.vue",
+      "resources/js/components/practices/AdminPracticeReviewsPanel.vue",
+      "resources/js/components/practices/PracticeAdminManager.vue",
+      "resources/js/components/practices/PracticeReviewsDrawer.vue",
+      "resources/js/components/practices/StudentPracticesCatalog.vue",
+      "resources/js/components/regulations/RegulationAdminManager.vue",
+      "resources/js/components/regulations/StudentRegulationsCatalog.vue",
       "resources/js/components/subscriptions/CodeGeneratorModal.vue",
       "resources/js/components/subscriptions/CodesPanel.vue",
       "resources/js/components/subscriptions/MemberHistoryModal.vue",
@@ -159,7 +180,7 @@
       "resources/js/components/subscriptions/SubscriptionSummary.vue",
       "resources/js/components/tools/balance-apertura/BalanceAperturaTool.vue",
       "resources/js/components/tools/balance-apertura/BalanceDocument.vue",
-      "_BalancePrintSheet-W3dgXZ9-.js",
+      "_BalancePrintSheet-5G1iJA4C.js",
       "resources/js/components/tools/cheque/ChequeCalculadora.vue",
       "_ChequeDocumento-DEzx-R8B.js",
       "resources/js/components/tools/factura/FacturadorTool.vue",
@@ -176,7 +197,7 @@
     ]
   },
   "resources/js/components/ActivityLogViewer.vue": {
-    "file": "assets/ActivityLogViewer-CuUDl6ko.js",
+    "file": "assets/ActivityLogViewer-C4pbJq_4.js",
     "name": "ActivityLogViewer",
     "src": "resources/js/components/ActivityLogViewer.vue",
     "isDynamicEntry": true,
@@ -185,11 +206,11 @@
       "_vendor-utils-C1IEmc78.js",
       "resources/js/components/ui/BaseModal.vue",
       "resources/js/components/ui/BaseAlert.vue",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/QuickLinkAdminManager.vue": {
-    "file": "assets/QuickLinkAdminManager-CGnLdimT.js",
+    "file": "assets/QuickLinkAdminManager-kl3Ogci0.js",
     "name": "QuickLinkAdminManager",
     "src": "resources/js/components/QuickLinkAdminManager.vue",
     "isDynamicEntry": true,
@@ -199,19 +220,19 @@
       "resources/js/components/ui/BaseModal.vue",
       "resources/js/components/ui/BaseAlert.vue",
       "resources/js/components/ui/BaseToast.vue",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/StudentCalculatorsCatalog.vue": {
-    "file": "assets/StudentCalculatorsCatalog-DiKRRAQt.js",
+    "file": "assets/StudentCalculatorsCatalog-hQqE1QMY.js",
     "name": "StudentCalculatorsCatalog",
     "src": "resources/js/components/StudentCalculatorsCatalog.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
       "resources/js/components/utilities/UtilityModuleCatalog.vue",
-      "_lazyItem-DAgmxj9F.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_lazyItem-DUmPJWbG.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-vue-BFQ6euZo.js",
       "_vendor-utils-C1IEmc78.js",
       "resources/js/components/utilities/ItemLoadState.vue",
@@ -226,7 +247,7 @@
     ]
   },
   "resources/js/components/StudentLibraryCatalog.vue": {
-    "file": "assets/StudentLibraryCatalog-CSJECLZ1.js",
+    "file": "assets/StudentLibraryCatalog-DQETD6E_.js",
     "name": "StudentLibraryCatalog",
     "src": "resources/js/components/StudentLibraryCatalog.vue",
     "isDynamicEntry": true,
@@ -238,11 +259,13 @@
       "resources/js/components/books/LibrarySkeleton.vue",
       "resources/js/components/notes/StudyNotebookPanel.vue",
       "resources/js/components/ui/BaseToast.vue",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js",
+      "resources/js/components/books/StarRating.vue",
+      "resources/js/components/books/BookReviewsPanel.vue"
     ]
   },
   "resources/js/components/StudentMembershipManager.vue": {
-    "file": "assets/StudentMembershipManager-Bnp3UI34.js",
+    "file": "assets/StudentMembershipManager-M-9e1sU9.js",
     "name": "StudentMembershipManager",
     "src": "resources/js/components/StudentMembershipManager.vue",
     "isDynamicEntry": true,
@@ -260,34 +283,34 @@
       "resources/js/components/membership/MembershipRedeemModal.vue",
       "_shared-bd9KutgM.js",
       "_ui-BXW-N31W.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-vue-BFQ6euZo.js",
       "resources/js/components/ui/BaseAlert.vue"
     ]
   },
   "resources/js/components/StudentQuickLinksCatalog.vue": {
-    "file": "assets/StudentQuickLinksCatalog-CCt_alAg.js",
+    "file": "assets/StudentQuickLinksCatalog-PY2YMuc_.js",
     "name": "StudentQuickLinksCatalog",
     "src": "resources/js/components/StudentQuickLinksCatalog.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-vue-BFQ6euZo.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/StudentToolsCatalog.vue": {
-    "file": "assets/StudentToolsCatalog-B9nJvODq.js",
+    "file": "assets/StudentToolsCatalog-DiIjcZ7y.js",
     "name": "StudentToolsCatalog",
     "src": "resources/js/components/StudentToolsCatalog.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
       "resources/js/components/utilities/UtilityModuleCatalog.vue",
-      "_lazyItem-DAgmxj9F.js",
+      "_lazyItem-DUmPJWbG.js",
       "resources/js/components/tools/factura/FacturadorTool.vue",
       "resources/js/components/tools/recibo/ReciboCalculadora.vue",
       "resources/js/components/tools/cheque/ChequeCalculadora.vue",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-vue-BFQ6euZo.js",
       "_vendor-utils-C1IEmc78.js",
       "resources/js/components/utilities/ItemLoadState.vue",
@@ -295,9 +318,9 @@
       "_formatters-CmfbUg6s.js",
       "resources/js/components/tools/factura/FormularioFactura.vue",
       "resources/js/components/tools/factura/VistaFactura.vue",
+      "__plugin-vue_export-helper-DlAUqK2U.js",
       "resources/js/components/tools/recibo/ReciboDocumento.vue",
       "_reciboHelpers-DHqRUzff.js",
-      "__plugin-vue_export-helper-DlAUqK2U.js",
       "_ChequeDocumento-DEzx-R8B.js"
     ],
     "dynamicImports": [
@@ -305,7 +328,7 @@
     ]
   },
   "resources/js/components/SubscriptionManager.vue": {
-    "file": "assets/SubscriptionManager-uZPB2eEr.js",
+    "file": "assets/SubscriptionManager-CaBwSf9z.js",
     "name": "SubscriptionManager",
     "src": "resources/js/components/SubscriptionManager.vue",
     "isDynamicEntry": true,
@@ -318,7 +341,7 @@
       "resources/js/components/subscriptions/PlansPanel.vue",
       "resources/js/components/subscriptions/CodesPanel.vue",
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-utils-C1IEmc78.js",
       "resources/js/components/subscriptions/PaymentReviewModal.vue",
       "resources/js/components/ui/BaseModal.vue",
@@ -329,7 +352,7 @@
     ]
   },
   "resources/js/components/UserManagementTable.vue": {
-    "file": "assets/UserManagementTable-BMa9Z-8-.js",
+    "file": "assets/UserManagementTable-COe7f5eZ.js",
     "name": "UserManagementTable",
     "src": "resources/js/components/UserManagementTable.vue",
     "isDynamicEntry": true,
@@ -339,21 +362,34 @@
       "resources/js/components/ui/BaseModal.vue",
       "resources/js/components/ui/BaseAlert.vue",
       "resources/js/components/ui/BaseToast.vue",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
+    ]
+  },
+  "resources/js/components/books/AdminBookReviewsPanel.vue": {
+    "file": "assets/AdminBookReviewsPanel-DoIYJ-yt.js",
+    "name": "AdminBookReviewsPanel",
+    "src": "resources/js/components/books/AdminBookReviewsPanel.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-vue-BFQ6euZo.js",
+      "_vendor-utils-C1IEmc78.js",
+      "resources/js/components/books/StarRating.vue",
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/books/BookCard.vue": {
-    "file": "assets/BookCard-Bm9RthXW.js",
+    "file": "assets/BookCard-IWwfMUWw.js",
     "name": "BookCard",
     "src": "resources/js/components/books/BookCard.vue",
     "isDynamicEntry": true,
     "imports": [
+      "resources/js/components/books/StarRating.vue",
       "_vendor-vue-BFQ6euZo.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/books/BookCatalogManager.vue": {
-    "file": "assets/BookCatalogManager-BTTSndn8.js",
+    "file": "assets/BookCatalogManager-CBNv6Fu0.js",
     "name": "BookCatalogManager",
     "src": "resources/js/components/books/BookCatalogManager.vue",
     "isDynamicEntry": true,
@@ -363,16 +399,15 @@
       "resources/js/components/ui/BaseModal.vue",
       "resources/js/components/ui/BaseAlert.vue",
       "resources/js/components/ui/BaseToast.vue",
-      "resources/js/app.js",
-      "_vendor-icons-DRId6qQT.js"
-    ],
-    "dynamicImports": [
-      "_vendor-pdf-CXrgPYz4.js",
-      "_vendor-pdf-CXrgPYz4.js"
+      "resources/js/components/books/AdminBookReviewsPanel.vue",
+      "_pdfProcessor-BQy-ZYEC.js",
+      "_vendor-icons-CtL0JMJU.js",
+      "resources/js/components/books/StarRating.vue",
+      "resources/js/app.js"
     ]
   },
   "resources/js/components/books/BookProtectionPanel.vue": {
-    "file": "assets/BookProtectionPanel-CGcDw4Hq.js",
+    "file": "assets/BookProtectionPanel-Dj6xREhc.js",
     "name": "BookProtectionPanel",
     "src": "resources/js/components/books/BookProtectionPanel.vue",
     "isDynamicEntry": true,
@@ -383,19 +418,33 @@
       "resources/js/components/ui/BaseModal.vue",
       "resources/js/components/ui/BaseToast.vue",
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
+    ]
+  },
+  "resources/js/components/books/BookReviewsPanel.vue": {
+    "file": "assets/BookReviewsPanel-D6HmtwhQ.js",
+    "name": "BookReviewsPanel",
+    "src": "resources/js/components/books/BookReviewsPanel.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-vue-BFQ6euZo.js",
+      "_vendor-utils-C1IEmc78.js",
+      "resources/js/components/books/StarRating.vue",
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/books/BookTocDrawer.vue": {
-    "file": "assets/BookTocDrawer-KV-5nbgl.js",
+    "file": "assets/BookTocDrawer--MDy_IxV.js",
     "name": "BookTocDrawer",
     "src": "resources/js/components/books/BookTocDrawer.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-vue-BFQ6euZo.js",
       "resources/js/components/notes/StudyNotebookPanel.vue",
-      "_vendor-icons-DRId6qQT.js",
-      "_vendor-utils-C1IEmc78.js"
+      "resources/js/components/books/BookReviewsPanel.vue",
+      "_vendor-icons-CtL0JMJU.js",
+      "_vendor-utils-C1IEmc78.js",
+      "resources/js/components/books/StarRating.vue"
     ]
   },
   "resources/js/components/books/LibrarySkeleton.vue": {
@@ -407,22 +456,32 @@
       "_vendor-vue-BFQ6euZo.js"
     ]
   },
+  "resources/js/components/books/StarRating.vue": {
+    "file": "assets/StarRating-BbMhgXLz.js",
+    "name": "StarRating",
+    "src": "resources/js/components/books/StarRating.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-icons-CtL0JMJU.js",
+      "_vendor-vue-BFQ6euZo.js"
+    ]
+  },
   "resources/js/components/calculators/actualizacion/ActualizacionCalculadora.vue": {
-    "file": "assets/ActualizacionCalculadora-C4e3fkGQ.js",
+    "file": "assets/ActualizacionCalculadora-BDLfOB3g.js",
     "name": "ActualizacionCalculadora",
     "src": "resources/js/components/calculators/actualizacion/ActualizacionCalculadora.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-vue-BFQ6euZo.js",
-      "_catalogos-DPtUETmJ.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_catalogos-BrKettKX.js",
+      "_vendor-icons-CtL0JMJU.js"
     ],
     "css": [
       "assets/ActualizacionCalculadora-BihBFk5K.css"
     ]
   },
   "resources/js/components/calculators/bono-antiguedad/BonoAntiguedadCalculator.vue": {
-    "file": "assets/BonoAntiguedadCalculator-M_sm6lH4.js",
+    "file": "assets/BonoAntiguedadCalculator-DsRdn31z.js",
     "name": "BonoAntiguedadCalculator",
     "src": "resources/js/components/calculators/bono-antiguedad/BonoAntiguedadCalculator.vue",
     "isDynamicEntry": true,
@@ -435,26 +494,26 @@
       "_parametros-DWqYOtko.js",
       "_formatters-CmfbUg6s.js",
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/calculators/dep-amort/DepAmortCalculadora.vue": {
-    "file": "assets/DepAmortCalculadora-CMcG4fZ0.js",
+    "file": "assets/DepAmortCalculadora-DsUqcROU.js",
     "name": "DepAmortCalculadora",
     "src": "resources/js/components/calculators/dep-amort/DepAmortCalculadora.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-vue-BFQ6euZo.js",
-      "_catalogos-DPtUETmJ.js",
+      "_catalogos-BrKettKX.js",
       "_formatters-CmfbUg6s.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ],
     "css": [
       "assets/DepAmortCalculadora-CxUeZRwO.css"
     ]
   },
   "resources/js/components/calculators/rc-iva/RcIvaCalculator.vue": {
-    "file": "assets/RcIvaCalculator-CB1v8IFL.js",
+    "file": "assets/RcIvaCalculator-TptMqe1t.js",
     "name": "RcIvaCalculator",
     "src": "resources/js/components/calculators/rc-iva/RcIvaCalculator.vue",
     "isDynamicEntry": true,
@@ -466,19 +525,19 @@
       "resources/js/components/calculators/shared/SmnField.vue",
       "_parametros-DWqYOtko.js",
       "_formatters-CmfbUg6s.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_shared-bd9KutgM.js"
     ]
   },
   "resources/js/components/calculators/reexpresion/ReexpresionCalculadora.vue": {
-    "file": "assets/ReexpresionCalculadora-BJ2kGIly.js",
+    "file": "assets/ReexpresionCalculadora-B6RQyfmT.js",
     "name": "ReexpresionCalculadora",
     "src": "resources/js/components/calculators/reexpresion/ReexpresionCalculadora.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-vue-BFQ6euZo.js",
       "_formatters-CmfbUg6s.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ],
     "css": [
       "assets/ReexpresionCalculadora-B_FiHh8k.css"
@@ -514,64 +573,76 @@
       "_vendor-vue-BFQ6euZo.js"
     ]
   },
+  "resources/js/components/dreams/StudentDreamsJournal.vue": {
+    "file": "assets/StudentDreamsJournal-B1on2eTq.js",
+    "name": "StudentDreamsJournal",
+    "src": "resources/js/components/dreams/StudentDreamsJournal.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-vue-BFQ6euZo.js",
+      "_vendor-utils-C1IEmc78.js",
+      "resources/js/components/ui/BaseToast.vue",
+      "_vendor-icons-CtL0JMJU.js"
+    ]
+  },
   "resources/js/components/membership/MembershipFaq.vue": {
-    "file": "assets/MembershipFaq-CZXzEAf2.js",
+    "file": "assets/MembershipFaq-BvfJf7uR.js",
     "name": "MembershipFaq",
     "src": "resources/js/components/membership/MembershipFaq.vue",
     "isDynamicEntry": true,
     "imports": [
       "_ui-BXW-N31W.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-vue-BFQ6euZo.js"
     ]
   },
   "resources/js/components/membership/MembershipHero.vue": {
-    "file": "assets/MembershipHero-CF3_Way-.js",
+    "file": "assets/MembershipHero--eh6MySZ.js",
     "name": "MembershipHero",
     "src": "resources/js/components/membership/MembershipHero.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-vue-BFQ6euZo.js"
     ]
   },
   "resources/js/components/membership/MembershipHistory.vue": {
-    "file": "assets/MembershipHistory-a0aVY3X3.js",
+    "file": "assets/MembershipHistory-CW2qGolr.js",
     "name": "MembershipHistory",
     "src": "resources/js/components/membership/MembershipHistory.vue",
     "isDynamicEntry": true,
     "imports": [
       "_shared-bd9KutgM.js",
       "_ui-BXW-N31W.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-vue-BFQ6euZo.js"
     ]
   },
   "resources/js/components/membership/MembershipIncludes.vue": {
-    "file": "assets/MembershipIncludes-CGB0SZZB.js",
+    "file": "assets/MembershipIncludes-BugyqGpQ.js",
     "name": "MembershipIncludes",
     "src": "resources/js/components/membership/MembershipIncludes.vue",
     "isDynamicEntry": true,
     "imports": [
       "_ui-BXW-N31W.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-vue-BFQ6euZo.js"
     ]
   },
   "resources/js/components/membership/MembershipNotices.vue": {
-    "file": "assets/MembershipNotices-ChzwYwOI.js",
+    "file": "assets/MembershipNotices-W3WqSXDo.js",
     "name": "MembershipNotices",
     "src": "resources/js/components/membership/MembershipNotices.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/components/ui/BaseAlert.vue",
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-vue-BFQ6euZo.js"
     ]
   },
   "resources/js/components/membership/MembershipPaymentModal.vue": {
-    "file": "assets/MembershipPaymentModal-CjBj8TCj.js",
+    "file": "assets/MembershipPaymentModal-Cvq37iHQ.js",
     "name": "MembershipPaymentModal",
     "src": "resources/js/components/membership/MembershipPaymentModal.vue",
     "isDynamicEntry": true,
@@ -581,22 +652,22 @@
       "resources/js/components/ui/BaseAlert.vue",
       "resources/js/components/ui/BaseModal.vue",
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/membership/MembershipPlanCard.vue": {
-    "file": "assets/MembershipPlanCard-Ds117DJe.js",
+    "file": "assets/MembershipPlanCard-C2w7OG6R.js",
     "name": "MembershipPlanCard",
     "src": "resources/js/components/membership/MembershipPlanCard.vue",
     "isDynamicEntry": true,
     "imports": [
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-vue-BFQ6euZo.js"
     ]
   },
   "resources/js/components/membership/MembershipRedeemModal.vue": {
-    "file": "assets/MembershipRedeemModal-xE00tg4B.js",
+    "file": "assets/MembershipRedeemModal-B3NmVdtW.js",
     "name": "MembershipRedeemModal",
     "src": "resources/js/components/membership/MembershipRedeemModal.vue",
     "isDynamicEntry": true,
@@ -605,22 +676,104 @@
       "_vendor-utils-C1IEmc78.js",
       "resources/js/components/ui/BaseModal.vue",
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/notes/StudyNotebookPanel.vue": {
-    "file": "assets/StudyNotebookPanel-CUAMmVKa.js",
+    "file": "assets/StudyNotebookPanel-C0RAZB5x.js",
     "name": "StudyNotebookPanel",
     "src": "resources/js/components/notes/StudyNotebookPanel.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-vue-BFQ6euZo.js",
       "_vendor-utils-C1IEmc78.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
+    ]
+  },
+  "resources/js/components/practices/AdminPracticeReviewsPanel.vue": {
+    "file": "assets/AdminPracticeReviewsPanel-BLSVDOcA.js",
+    "name": "AdminPracticeReviewsPanel",
+    "src": "resources/js/components/practices/AdminPracticeReviewsPanel.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-vue-BFQ6euZo.js",
+      "_vendor-utils-C1IEmc78.js",
+      "resources/js/components/books/StarRating.vue",
+      "_vendor-icons-CtL0JMJU.js"
+    ]
+  },
+  "resources/js/components/practices/PracticeAdminManager.vue": {
+    "file": "assets/PracticeAdminManager-BsnNMIFO.js",
+    "name": "PracticeAdminManager",
+    "src": "resources/js/components/practices/PracticeAdminManager.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-vue-BFQ6euZo.js",
+      "_vendor-utils-C1IEmc78.js",
+      "resources/js/components/ui/BaseAlert.vue",
+      "resources/js/components/ui/BaseModal.vue",
+      "resources/js/components/ui/BaseToast.vue",
+      "resources/js/components/practices/AdminPracticeReviewsPanel.vue",
+      "_vendor-icons-CtL0JMJU.js",
+      "resources/js/components/books/StarRating.vue"
+    ]
+  },
+  "resources/js/components/practices/PracticeReviewsDrawer.vue": {
+    "file": "assets/PracticeReviewsDrawer-DmYCOJa_.js",
+    "name": "PracticeReviewsDrawer",
+    "src": "resources/js/components/practices/PracticeReviewsDrawer.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-vue-BFQ6euZo.js",
+      "_vendor-utils-C1IEmc78.js",
+      "resources/js/components/books/StarRating.vue",
+      "_vendor-icons-CtL0JMJU.js"
+    ]
+  },
+  "resources/js/components/practices/StudentPracticesCatalog.vue": {
+    "file": "assets/StudentPracticesCatalog-PJdp31oX.js",
+    "name": "StudentPracticesCatalog",
+    "src": "resources/js/components/practices/StudentPracticesCatalog.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-vue-BFQ6euZo.js",
+      "resources/js/components/books/StarRating.vue",
+      "resources/js/components/ui/BaseModal.vue",
+      "resources/js/components/ui/BaseToast.vue",
+      "resources/js/components/practices/PracticeReviewsDrawer.vue",
+      "_vendor-icons-CtL0JMJU.js",
+      "_vendor-utils-C1IEmc78.js"
+    ]
+  },
+  "resources/js/components/regulations/RegulationAdminManager.vue": {
+    "file": "assets/RegulationAdminManager-QPEQ9tKa.js",
+    "name": "RegulationAdminManager",
+    "src": "resources/js/components/regulations/RegulationAdminManager.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-vue-BFQ6euZo.js",
+      "_vendor-utils-C1IEmc78.js",
+      "_pdfProcessor-BQy-ZYEC.js",
+      "resources/js/components/ui/BaseAlert.vue",
+      "resources/js/components/ui/BaseModal.vue",
+      "resources/js/components/ui/BaseToast.vue",
+      "_vendor-icons-CtL0JMJU.js",
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/components/regulations/StudentRegulationsCatalog.vue": {
+    "file": "assets/StudentRegulationsCatalog-Cs4dNIqW.js",
+    "name": "StudentRegulationsCatalog",
+    "src": "resources/js/components/regulations/StudentRegulationsCatalog.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-vue-BFQ6euZo.js",
+      "resources/js/components/ui/BaseModal.vue",
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/subscriptions/CodeGeneratorModal.vue": {
-    "file": "assets/CodeGeneratorModal-D_GkjZIr.js",
+    "file": "assets/CodeGeneratorModal-BHegYR2C.js",
     "name": "CodeGeneratorModal",
     "src": "resources/js/components/subscriptions/CodeGeneratorModal.vue",
     "isDynamicEntry": true,
@@ -630,11 +783,11 @@
       "resources/js/components/ui/BaseModal.vue",
       "resources/js/components/ui/BaseAlert.vue",
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/subscriptions/CodesPanel.vue": {
-    "file": "assets/CodesPanel-CkUMmBhH.js",
+    "file": "assets/CodesPanel-nNnrt1wD.js",
     "name": "CodesPanel",
     "src": "resources/js/components/subscriptions/CodesPanel.vue",
     "isDynamicEntry": true,
@@ -644,12 +797,12 @@
       "resources/js/components/ui/BaseModal.vue",
       "resources/js/components/subscriptions/CodeGeneratorModal.vue",
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "resources/js/components/ui/BaseAlert.vue"
     ]
   },
   "resources/js/components/subscriptions/MemberHistoryModal.vue": {
-    "file": "assets/MemberHistoryModal-Biz3htL4.js",
+    "file": "assets/MemberHistoryModal-Ctmp-cSR.js",
     "name": "MemberHistoryModal",
     "src": "resources/js/components/subscriptions/MemberHistoryModal.vue",
     "isDynamicEntry": true,
@@ -659,11 +812,11 @@
       "resources/js/components/ui/BaseModal.vue",
       "resources/js/components/ui/BaseAlert.vue",
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/subscriptions/MembersPanel.vue": {
-    "file": "assets/MembersPanel-EA9VWMF9.js",
+    "file": "assets/MembersPanel-tfJZy8b8.js",
     "name": "MembersPanel",
     "src": "resources/js/components/subscriptions/MembersPanel.vue",
     "isDynamicEntry": true,
@@ -673,12 +826,12 @@
       "resources/js/components/ui/BaseAlert.vue",
       "resources/js/components/subscriptions/MemberHistoryModal.vue",
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "resources/js/components/ui/BaseModal.vue"
     ]
   },
   "resources/js/components/subscriptions/PaymentInbox.vue": {
-    "file": "assets/PaymentInbox-BI9BQ5l6.js",
+    "file": "assets/PaymentInbox-C6cseO4b.js",
     "name": "PaymentInbox",
     "src": "resources/js/components/subscriptions/PaymentInbox.vue",
     "isDynamicEntry": true,
@@ -686,14 +839,14 @@
       "_vendor-utils-C1IEmc78.js",
       "resources/js/components/subscriptions/PaymentReviewModal.vue",
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-vue-BFQ6euZo.js",
       "resources/js/components/ui/BaseModal.vue",
       "resources/js/components/ui/BaseAlert.vue"
     ]
   },
   "resources/js/components/subscriptions/PaymentReviewModal.vue": {
-    "file": "assets/PaymentReviewModal-CCJ7QfrD.js",
+    "file": "assets/PaymentReviewModal-BFkmlL4Z.js",
     "name": "PaymentReviewModal",
     "src": "resources/js/components/subscriptions/PaymentReviewModal.vue",
     "isDynamicEntry": true,
@@ -703,11 +856,11 @@
       "resources/js/components/ui/BaseModal.vue",
       "resources/js/components/ui/BaseAlert.vue",
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/subscriptions/PlanFormModal.vue": {
-    "file": "assets/PlanFormModal-INaWsB1j.js",
+    "file": "assets/PlanFormModal-va1aPwkC.js",
     "name": "PlanFormModal",
     "src": "resources/js/components/subscriptions/PlanFormModal.vue",
     "isDynamicEntry": true,
@@ -717,11 +870,11 @@
       "resources/js/components/ui/BaseModal.vue",
       "resources/js/components/ui/BaseAlert.vue",
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/subscriptions/PlansPanel.vue": {
-    "file": "assets/PlansPanel-CG_Cn7qy.js",
+    "file": "assets/PlansPanel-B9synus6.js",
     "name": "PlansPanel",
     "src": "resources/js/components/subscriptions/PlansPanel.vue",
     "isDynamicEntry": true,
@@ -730,24 +883,24 @@
       "resources/js/components/ui/BaseModal.vue",
       "resources/js/components/subscriptions/PlanFormModal.vue",
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-vue-BFQ6euZo.js",
       "resources/js/components/ui/BaseAlert.vue"
     ]
   },
   "resources/js/components/subscriptions/SubscriptionSummary.vue": {
-    "file": "assets/SubscriptionSummary-D7xTJesi.js",
+    "file": "assets/SubscriptionSummary-CvqPjZMl.js",
     "name": "SubscriptionSummary",
     "src": "resources/js/components/subscriptions/SubscriptionSummary.vue",
     "isDynamicEntry": true,
     "imports": [
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-vue-BFQ6euZo.js"
     ]
   },
   "resources/js/components/tools/balance-apertura/BalanceAperturaTool.vue": {
-    "file": "assets/BalanceAperturaTool-48EygvCY.js",
+    "file": "assets/BalanceAperturaTool-BWUNCDgE.js",
     "name": "BalanceAperturaTool",
     "src": "resources/js/components/tools/balance-apertura/BalanceAperturaTool.vue",
     "isDynamicEntry": true,
@@ -756,10 +909,10 @@
       "resources/js/components/ui/BaseAlert.vue",
       "resources/js/components/calculators/shared/MoneyField.vue",
       "resources/js/components/tools/balance-apertura/BalanceDocument.vue",
-      "_BalancePrintSheet-W3dgXZ9-.js",
+      "_BalancePrintSheet-5G1iJA4C.js",
       "_formatters-CmfbUg6s.js",
       "_shared-bd9KutgM.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "__plugin-vue_export-helper-DlAUqK2U.js"
     ],
     "css": [
@@ -777,7 +930,7 @@
     ]
   },
   "resources/js/components/tools/cheque/ChequeCalculadora.vue": {
-    "file": "assets/ChequeCalculadora-didzGGSY.js",
+    "file": "assets/ChequeCalculadora-B7zJaiYr.js",
     "name": "ChequeCalculadora",
     "src": "resources/js/components/tools/cheque/ChequeCalculadora.vue",
     "isDynamicEntry": true,
@@ -785,7 +938,7 @@
       "_vendor-vue-BFQ6euZo.js",
       "_ChequeDocumento-DEzx-R8B.js",
       "_reciboHelpers-DHqRUzff.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "__plugin-vue_export-helper-DlAUqK2U.js"
     ],
     "css": [
@@ -793,7 +946,7 @@
     ]
   },
   "resources/js/components/tools/factura/FacturadorTool.vue": {
-    "file": "assets/FacturadorTool-C2eoXrLA.js",
+    "file": "assets/FacturadorTool-D4Z9chff.js",
     "name": "FacturadorTool",
     "src": "resources/js/components/tools/factura/FacturadorTool.vue",
     "isDynamicEntry": true,
@@ -802,34 +955,39 @@
       "_vendor-vue-BFQ6euZo.js",
       "resources/js/components/tools/factura/FormularioFactura.vue",
       "resources/js/components/tools/factura/VistaFactura.vue",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js",
+      "__plugin-vue_export-helper-DlAUqK2U.js"
     ],
     "css": [
-      "assets/FacturadorTool-vRs61OZ3.css"
+      "assets/FacturadorTool-CgGFLzPJ.css"
     ]
   },
   "resources/js/components/tools/factura/FormularioFactura.vue": {
-    "file": "assets/FormularioFactura-Z845dxOE.js",
+    "file": "assets/FormularioFactura-Dv7L8F3y.js",
     "name": "FormularioFactura",
     "src": "resources/js/components/tools/factura/FormularioFactura.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-vue-BFQ6euZo.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/tools/factura/VistaFactura.vue": {
-    "file": "assets/VistaFactura-jnWFIT-R.js",
+    "file": "assets/VistaFactura-CV4Vp9Vi.js",
     "name": "VistaFactura",
     "src": "resources/js/components/tools/factura/VistaFactura.vue",
     "isDynamicEntry": true,
     "imports": [
       "_formatters-CmfbUg6s.js",
+      "__plugin-vue_export-helper-DlAUqK2U.js",
       "_vendor-vue-BFQ6euZo.js"
+    ],
+    "css": [
+      "assets/VistaFactura-B8XlaYh_.css"
     ]
   },
   "resources/js/components/tools/recibo/ReciboCalculadora.vue": {
-    "file": "assets/ReciboCalculadora-CotFxy-Q.js",
+    "file": "assets/ReciboCalculadora-BFyqHK4I.js",
     "name": "ReciboCalculadora",
     "src": "resources/js/components/tools/recibo/ReciboCalculadora.vue",
     "isDynamicEntry": true,
@@ -837,7 +995,7 @@
       "_vendor-vue-BFQ6euZo.js",
       "resources/js/components/tools/recibo/ReciboDocumento.vue",
       "_reciboHelpers-DHqRUzff.js",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "__plugin-vue_export-helper-DlAUqK2U.js"
     ],
     "css": [
@@ -859,12 +1017,12 @@
     ]
   },
   "resources/js/components/ui/BaseAlert.vue": {
-    "file": "assets/BaseAlert-DguM295V.js",
+    "file": "assets/BaseAlert-D5sy2Y3I.js",
     "name": "BaseAlert",
     "src": "resources/js/components/ui/BaseAlert.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-vue-BFQ6euZo.js"
     ]
   },
@@ -878,44 +1036,44 @@
     ]
   },
   "resources/js/components/ui/BaseModal.vue": {
-    "file": "assets/BaseModal-BavjlIzz.js",
+    "file": "assets/BaseModal-AcXXUlmn.js",
     "name": "BaseModal",
     "src": "resources/js/components/ui/BaseModal.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-vue-BFQ6euZo.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/ui/BaseToast.vue": {
-    "file": "assets/BaseToast-CelTUFNL.js",
+    "file": "assets/BaseToast-BItzhDMo.js",
     "name": "BaseToast",
     "src": "resources/js/components/ui/BaseToast.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-vue-BFQ6euZo.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ]
   },
   "resources/js/components/utilities/ItemLoadState.vue": {
-    "file": "assets/ItemLoadState-vD8iF_rB.js",
+    "file": "assets/ItemLoadState-461ARE3Z.js",
     "name": "ItemLoadState",
     "src": "resources/js/components/utilities/ItemLoadState.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/components/ui/BaseAlert.vue",
-      "_vendor-icons-DRId6qQT.js",
+      "_vendor-icons-CtL0JMJU.js",
       "_vendor-vue-BFQ6euZo.js"
     ]
   },
   "resources/js/components/utilities/UtilityModuleCatalog.vue": {
-    "file": "assets/UtilityModuleCatalog-m3J9tOtl.js",
+    "file": "assets/UtilityModuleCatalog-6Ed8Wkd8.js",
     "name": "UtilityModuleCatalog",
     "src": "resources/js/components/utilities/UtilityModuleCatalog.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-vue-BFQ6euZo.js",
-      "_vendor-icons-DRId6qQT.js"
+      "_vendor-icons-CtL0JMJU.js"
     ]
   }
 }

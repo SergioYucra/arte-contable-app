@@ -643,49 +643,231 @@
                 </div>
             </section>
 
-            {{-- ============ 6. COMUNIDAD / METAS ============ --}}
-            <section class="mx-auto max-w-[1000px] px-4 pb-20 pt-4 sm:px-8" data-purpose="community-goals">
-                <div class="mb-7 flex flex-col items-center gap-2 text-center">
-                    <span class="inline-flex items-center gap-2 font-mono text-[10px] tracking-wider text-muted">
-                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                        UNA META EN CAMINO
+            {{-- ============ 6. COMUNIDAD / LIBRO DIARIO DE SUEÑOS ============ --}}
+            @php
+                $featuredDream = $dreamBoard['featured'] ?? null;
+                $communityDreams = $dreamBoard['community'] ?? [];
+                $dreamEntryUrl = auth()->check() ? route('dreams.index') : $registerOrLoginUrl;
+            @endphp
+            <section id="suenos" class="mx-auto max-w-[1040px] px-4 pb-20 pt-4 sm:px-8" data-purpose="community-goals">
+                <div class="mb-6 flex flex-col items-start gap-1.5">
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-400">
+                        UN SUEÑO TAMBIÉN SE CONSTRUYE ESTUDIANDO
                     </span>
                     <h2 class="font-serif text-3xl font-normal tracking-tight text-foreground sm:text-[42px]">
-                        Todos empezamos con un sueño.
+                        Libro Diario de Sueños
                     </h2>
+                    <p class="text-sm text-muted">
+                        Todo gran logro comienza con un primer registro.
+                    </p>
                 </div>
 
-                <article class="relative flex flex-col items-center justify-center gap-5 overflow-hidden rounded-[18px] border border-gold/60 bg-[#1a3b37] p-8 text-center text-white dark:bg-[#102925] sm:p-10">
-                    <span class="pointer-events-none absolute left-6 top-0 font-serif text-[88px] leading-none text-gold/35" aria-hidden="true">“</span>
-
-                    <div class="relative z-10 flex flex-col items-center">
-                        <span class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-amber-200/90">
-                            <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
-                            En progreso
-                        </span>
-
-                        <blockquote class="my-4 max-w-[720px] font-serif text-2xl italic leading-[1.2] tracking-tight text-white sm:text-[32px]">
-                            Quiero entender la contabilidad para ayudar a crecer el negocio de mi familia.
-                        </blockquote>
-
-                        <div class="flex items-center gap-2.5">
-                            <span class="flex h-8 w-8 items-center justify-center rounded-full border border-gold/80 font-serif text-base text-gold">A</span>
-                            <div class="text-left">
-                                <strong class="block text-xs font-semibold text-white">Ana</strong>
-                                <small class="block text-[11px] text-emerald-100/75">Estudiante de contabilidad <span class="text-gold">·</span> Meta compartida</small>
+                @if ($featuredDream)
+                    <article class="relative overflow-hidden rounded-[18px] border-2 border-gold/80 bg-[#0d3b36] text-white shadow-lg dark:bg-[#0a2b27]">
+                        {{-- Cabecera del asiento --}}
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gold/30 px-6 py-4 sm:px-8">
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/70 bg-white/10 font-serif text-base font-semibold text-white">
+                                    {{ $featuredDream['author_initial'] }}
+                                </span>
+                                <div>
+                                    <strong class="block text-sm font-semibold text-white">{{ $featuredDream['author_name'] }}</strong>
+                                    <span class="block font-mono text-xs text-emerald-100/80">{{ $featuredDream['entry_code'] }}</span>
+                                </div>
+                            </div>
+                            <div class="inline-flex items-center gap-2 text-xs text-emerald-100/85">
+                                <svg class="h-4 w-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                                    <path d="M16 2v4M8 2v4M3 10h18" />
+                                </svg>
+                                <span>{{ $featuredDream['created_date_label'] }}</span>
                             </div>
                         </div>
-                    </div>
 
+                        {{-- Partida doble: DEBE | HABER --}}
+                        <div class="grid grid-cols-1 divide-y divide-gold/30 md:grid-cols-2 md:divide-x md:divide-y-0">
+                            <div class="flex flex-col items-center justify-center px-6 py-8 text-center sm:px-10 sm:py-10">
+                                <span class="font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#e5c16c]">DEBE</span>
+                                <span class="mt-0.5 text-xs text-emerald-100/80">Mi compromiso</span>
+                                <blockquote class="mt-4 font-serif text-xl leading-snug text-white sm:text-2xl">
+                                    “{{ $featuredDream['commitment'] }}”
+                                </blockquote>
+                            </div>
+                            <div class="flex flex-col items-center justify-center px-6 py-8 text-center sm:px-10 sm:py-10">
+                                <span class="font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#e5c16c]">HABER</span>
+                                <span class="mt-0.5 text-xs text-emerald-100/80">Mi sueño</span>
+                                <blockquote class="mt-4 font-serif text-xl leading-snug text-white sm:text-2xl">
+                                    “{{ $featuredDream['dream'] }}”
+                                </blockquote>
+                            </div>
+                        </div>
+
+                        {{-- Pie de apoyos --}}
+                        <div class="flex flex-wrap items-center justify-between gap-4 border-t border-gold/30 px-6 py-4 sm:px-8">
+                            <div class="inline-flex items-center gap-2 text-sm text-white">
+                                <svg class="h-5 w-5 text-rose-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                                </svg>
+                                <span class="font-semibold tabular-nums" id="featured-dream-support-count">{{ $featuredDream['supports_count'] }}</span>
+                                <span class="text-emerald-100/90">personas apoyan este sueño</span>
+                            </div>
+
+                            @auth
+                                <button
+                                    type="button"
+                                    id="featured-dream-support-btn"
+                                    data-support-url="{{ route('dreams.toggle-support', $featuredDream['id']) }}"
+                                    data-supported="{{ $featuredDream['is_supported'] ? '1' : '0' }}"
+                                    class="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-gold/60 px-4 py-2 text-xs font-semibold transition {{ $featuredDream['is_supported'] ? 'bg-gold text-[#0d3b36]' : 'bg-white text-[#0d3b36] hover:bg-paper' }}"
+                                >
+                                    <svg class="h-4 w-4 {{ $featuredDream['is_supported'] ? 'text-rose-600' : 'text-[#0d3b36]' }}" viewBox="0 0 24 24" fill="{{ $featuredDream['is_supported'] ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                    </svg>
+                                    <span id="featured-dream-support-label">{{ $featuredDream['is_supported'] ? 'Sueño apoyado' : 'Apoyar este sueño' }}</span>
+                                </button>
+                            @else
+                                <a
+                                    href="{{ route('login') }}"
+                                    class="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-gold/60 bg-white px-4 py-2 text-xs font-semibold text-[#0d3b36] transition hover:bg-paper"
+                                >
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                    </svg>
+                                    <span>Apoyar este sueño</span>
+                                </a>
+                            @endauth
+                        </div>
+                    </article>
+                @else
+                    <article class="relative flex flex-col items-center justify-center gap-5 overflow-hidden rounded-[18px] border border-gold/60 bg-[#0d3b36] p-8 text-center text-white dark:bg-[#0a2b27] sm:p-10">
+                        <div class="grid w-full grid-cols-1 divide-y divide-gold/30 md:grid-cols-2 md:divide-x md:divide-y-0">
+                            <div class="px-6 py-4">
+                                <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#e5c16c]">DEBE · Mi compromiso</span>
+                                <blockquote class="mt-3 font-serif text-xl text-white sm:text-2xl">
+                                    “Seguir capacitándome y ganar experiencia profesional.”
+                                </blockquote>
+                            </div>
+                            <div class="px-6 py-4">
+                                <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#e5c16c]">HABER · Mi sueño</span>
+                                <blockquote class="mt-3 font-serif text-xl text-white sm:text-2xl">
+                                    “Tener mi propia oficina contable.”
+                                </blockquote>
+                            </div>
+                        </div>
+                    </article>
+                @endif
+
+                {{-- Franja de invitación --}}
+                <div class="mt-4 flex flex-col items-start justify-between gap-4 rounded-2xl border border-border bg-surface px-5 py-4 shadow-xs sm:flex-row sm:items-center">
+                    <div class="flex items-center gap-3.5">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="text-sm font-semibold text-foreground">Cada sueño merece compañía.</p>
+                            <p class="text-xs text-muted">Con tu cuenta gratuita puedes compartir tu sueño en el libro diario y apoyar a otros lectores.</p>
+                        </div>
+                    </div>
                     <a
-                        href="{{ auth()->check() ? route('membership.index') : $registerOrLoginUrl }}"
-                        class="relative z-10 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-[#1a3b37] transition hover:-translate-y-0.5 hover:bg-paper"
+                        href="{{ $dreamEntryUrl }}"
+                        class="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0d3b36] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0d3b36]/90"
                     >
-                        <span>{{ auth()->check() ? 'Ir a membresía' : 'Únete con tu cuenta gratis' }}</span>
+                        <span>Registrar mi sueño</span>
                         <span aria-hidden="true">→</span>
                     </a>
-                </article>
+                </div>
+
+                {{-- Sueños de la comunidad --}}
+                @if (count($communityDreams) > 0)
+                    @php
+                        $cardTints = [
+                            'bg-[#faf6ef] dark:bg-surface',
+                            'bg-[#f2f6fa] dark:bg-surface',
+                            'bg-[#f2f8f3] dark:bg-surface',
+                        ];
+                    @endphp
+                    <div class="mt-8">
+                        <div class="mb-4 flex items-center justify-between gap-2">
+                            <h3 class="font-sans text-lg font-bold text-foreground">Sueños de la comunidad</h3>
+                            <a
+                                href="{{ $dreamEntryUrl }}"
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground hover:text-primary transition-colors"
+                            >
+                                <span>Ver todos los asientos</span>
+                                <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                            @foreach ($communityDreams as $idx => $item)
+                                <article class="relative flex flex-col justify-between rounded-2xl border border-border p-5 pt-6 shadow-xs {{ $cardTints[$idx % 3] }}">
+                                    <span class="pointer-events-none absolute left-1/2 top-0 h-3 w-12 -translate-x-1/2 -translate-y-1/2 rotate-[-2deg] rounded-xs bg-[#e5dcc5]/90 dark:bg-border" aria-hidden="true"></span>
+
+                                    <div>
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-border/60 font-sans text-xs font-semibold text-foreground">
+                                                {{ $item['author_initial'] }}
+                                            </span>
+                                            <div class="min-w-0">
+                                                <strong class="block truncate text-xs font-semibold text-foreground">{{ $item['author_first_name'] }}</strong>
+                                                <span class="block font-mono text-[11px] text-muted">{{ $item['entry_code'] }}</span>
+                                            </div>
+                                        </div>
+
+                                        <p class="mt-4 font-serif text-base leading-snug text-foreground">
+                                            “{{ $item['dream'] }}”
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-5 flex items-center gap-1.5 text-xs text-muted">
+                                        <svg class="h-4 w-4 {{ $item['is_supported'] ? 'text-rose-500' : 'text-muted' }}" viewBox="0 0 24 24" fill="{{ $item['is_supported'] ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="1.8">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                        </svg>
+                                        <span class="tabular-nums">{{ $item['supports_count'] }} {{ $item['supports_count'] === 1 ? 'apoyo' : 'apoyos' }}</span>
+                                    </div>
+                                </article>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             </section>
+
+            @auth
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const btn = document.getElementById('featured-dream-support-btn');
+                        const countEl = document.getElementById('featured-dream-support-count');
+                        const labelEl = document.getElementById('featured-dream-support-label');
+                        if (!btn || !countEl || !labelEl) return;
+
+                        btn.addEventListener('click', async () => {
+                            btn.disabled = true;
+                            try {
+                                const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+                                const res = await fetch(btn.dataset.supportUrl, {
+                                    method: 'POST',
+                                    headers: {
+                                        'Accept': 'application/json',
+                                        'X-CSRF-TOKEN': token,
+                                    },
+                                });
+                                if (!res.ok) return;
+                                const data = await res.json();
+                                countEl.textContent = String(data.supports_count ?? 0);
+                                labelEl.textContent = data.supported ? 'Sueño apoyado' : 'Apoyar este sueño';
+                                btn.dataset.supported = data.supported ? '1' : '0';
+                                btn.classList.toggle('bg-gold', !!data.supported);
+                                btn.classList.toggle('bg-white', !data.supported);
+                            } finally {
+                                btn.disabled = false;
+                            }
+                        });
+                    });
+                </script>
+            @endauth
 
             {{-- ============ 7. FUNDADOR ============ --}}
             <section class="border-y border-border bg-primary/[0.03] py-20 dark:bg-surface/50" data-purpose="author-profile">
